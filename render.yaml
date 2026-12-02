@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: whsto-site
+    runtime: node
+    plan: starter            # القرص الدائم (Persistent Disk) غير متاح في الخطة المجانية
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: whsto-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_PASSWORD
+        sync: false          # اكتبها أنت في لوحة Render (لا تضعها في GitHub)
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,64 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة تحكم WHSTO</title>
+<style>
+:root{--b:#0b0d12;--c:#151925;--l:#262c3d;--t:#e8ebf3;--m:#8a93a8;--a:#7c5cff}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,Tahoma,sans-serif;background:var(--b);color:var(--t)}
+header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--c);border-bottom:1px solid var(--l);position:sticky;top:0;z-index:5}
+header b{margin-inline-end:auto}main{padding:14px;max-width:1100px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--c);border:1px solid var(--l);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}button.on,button.p{background:var(--a);border-color:var(--a)}input,textarea{width:100%}
+.r{display:grid;grid-template-columns:minmax(90px,200px) 1fr auto;gap:8px;align-items:center;margin:6px 0}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.k div,.bx{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px}.bx{margin:8px 0}
+.k b{display:block;font-size:24px}.m{color:var(--m);font-size:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--l);text-align:start;font-size:13px}
+.bar{display:flex;gap:2px;align-items:flex-end;height:90px}.bar i{flex:1;background:var(--a);min-width:3px;border-radius:3px 3px 0 0}
+h3{margin:18px 0 8px}.w{max-width:340px;margin:12vh auto;display:grid;gap:10px}
+</style>
+<header><b>🛠 لوحة تحكم WHSTO</b><span id="nav"></span></header><main id="m"></main>
+<script>
+var $=function(s){return document.querySelector(s)},M=$('#m'),D={};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+async function api(u,m,b){var r=await fetch(u,{method:m||'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});if(r.status===401){login();throw 0}var j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('خطأ '+r.status));return j}
+function login(){$('#nav').innerHTML='';M.innerHTML='<div class="w bx"><h3>تسجيل الدخول</h3><input id="pw" type="password" placeholder="كلمة المرور"><button class="p" id="go">دخول</button><span class="m" id="er"></span></div>';$('#go').onclick=async function(){try{await api('/api/admin/login','POST',{password:$('#pw').value});show('stats')}catch(e){$('#er').textContent=e.message||''}};$('#pw').onkeydown=function(e){if(e.key==='Enter')$('#go').click()}}
+function show(t){$('#nav').innerHTML=[['stats','📊 الإحصائيات'],['cfg','⚙️ الإعدادات'],['pg','🧩 محتوى الصفحات']].map(function(x){return'<button class="'+(x[0]===t?'on':'')+'" onclick="show(\''+x[0]+'\')">'+x[1]+'</button>'}).join(' ');({stats:stats,cfg:cfg,pg:pg})[t]().catch(function(e){if(e)M.innerHTML='<p>'+esc(e.message)+'</p>'})}
+/* ---------- الإحصائيات ---------- */
+var RN=window.Intl&&Intl.DisplayNames?new Intl.DisplayNames(['ar'],{type:'region'}):null;
+function cn(c){try{return c&&RN?RN.of(c):(c||'غير معروف')}catch(e){return c||'غير معروف'}}
+function tb(h,rows){return'<div style="overflow:auto"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join(''):'<tr><td colspan="'+h.length+'" class="m">لا توجد بيانات بعد</td></tr>')+'</table></div>'}
+function top(o,n){return Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,n||10)}
+function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+'د '+s%60+'ث'}
+async function stats(d){d=d==null?7:d;var s=await api('/api/admin/stats?days='+d),days=Object.keys(s.days).sort(),mx=Math.max.apply(null,days.map(function(k){return s.days[k]}).concat(1));
+var vids=Object.keys(s.videos).map(function(k){var v=s.videos[k];return'<div class="bx"><b dir="ltr">'+esc(k)+'</b> <span class="m">— مشاهدون: '+v.viewers+' · إجمالي المشاهدة: '+fmt(v.total)+' · المتوسط: '+fmt(v.avg)+(v.dur?' · مدة الفيديو: '+fmt(v.dur):'')+'</span>'+tb(['الزائر','الدولة / المدينة','مدة المشاهدة','النسبة'],v.per.map(function(p){return['#'+p.v.slice(0,6),cn(p.cc)+(p.ct?' / '+p.ct:''),fmt(p.sec),v.dur?Math.min(100,Math.round(p.sec/v.dur*100))+'%':'-']}))+'</div>'}).join('');
+M.innerHTML='<select id="dd" style="width:auto"><option value="1">آخر 24 ساعة</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option><option value="0">كل الوقت</option></select>'
++'<div class="k">'+[['الزوار',s.visitors],['الجلسات',s.sessions],['مشاهدات الصفحات',s.pv],['تنزيلات التطبيق',s.dlTotal],['مشاهدو الفيديو',s.vidViewers],['نقرات الأزرار',s.clkTotal]].map(function(x){return'<div><b>'+x[1]+'</b><span class="m">'+x[0]+'</span></div>'}).join('')+'</div>'
++'<div class="bx"><span class="m">الزيارات اليومية</span><div class="bar">'+days.map(function(k){return'<i title="'+k+': '+s.days[k]+'" style="height:'+Math.max(4,s.days[k]/mx*100)+'%"></i>'}).join('')+'</div></div>'
++'<h3>⬇️ تنزيلات كل تطبيق</h3>'+tb(['التطبيق','تنزيلات','أشخاص مختلفون'],Object.keys(s.dl).map(function(k){return[k,s.dl[k].n,s.dl[k].u]}))
++'<h3>🎬 الفيديوهات: من شاهد وكم مدة مشاهدة كل شخص</h3>'+(vids||'<p class="m">لا توجد مشاهدات بعد</p>')
++'<h3>📄 أكثر الصفحات زيارة</h3>'+tb(['الصفحة','مشاهدات'],top(s.pages))
++'<h3>🚪 صفحات الدخول</h3>'+tb(['الصفحة','جلسات'],top(s.entry))
++'<h3>➡️ إلى أين يذهبون (الانتقال بين الصفحات)</h3>'+tb(['الانتقال','مرات'],top(s.flow))
++'<h3>🌍 الدول</h3>'+tb(['الدولة','زوار'],top(s.countries).map(function(x){return[cn(x[0]),x[1]]}))
++'<h3>🏙 المدن</h3>'+tb(['المدينة','زوار'],top(s.cities))
++'<h3>🔗 من أين يدخلون</h3>'+tb(['المصدر','جلسات'],top(s.refs))
++'<h3>👆 النقرات (واتساب، تنزيل، روابط)</h3>'+tb(['الزر / الرابط','نقرات'],top(s.clicks,20))
++'<h3>📱 الأجهزة</h3>'+tb(['الجهاز','زوار'],top(s.devices));
+$('#dd').value=String(d);$('#dd').onchange=function(){stats(+this.value).catch(function(){})}}
+/* ---------- الإعدادات ---------- */
+function flat(o,p,out){for(var k in o){var v=o[k],q=p?p+'.'+k:k;if(v&&typeof v=='object')flat(v,q,out);else out.push([q,v])}return out}
+function setp(o,p,v){var a=p.split('.');for(var i=0;i<a.length-1;i++){if(o[a[i]]==null)o[a[i]]=/^\d+$/.test(a[i+1])?[]:{};o=o[a[i]]}o[a[a.length-1]]=v}
+function upl(inp){if(!inp)return;var f=document.createElement('input');f.type='file';f.onchange=async function(){var fd=new FormData();fd.append('file',f.files[0]);inp.disabled=true;try{var r=await fetch('/api/admin/upload',{method:'POST',body:fd}),j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||'فشل الرفع');inp.value=j.url;inp.dispatchEvent(new Event('input',{bubbles:true}));if(j.sha256)alert('تم رفع الـ APK ✅\nSHA-256:\n'+j.sha256)}catch(e){alert(e.message)}inp.disabled=false};f.click()}
+async function cfg(){D=await api('/api/admin/content');M.innerHTML='<p class="m">كل بيانات الموقع هنا: الاتصال، السوشيال، روابط المتاجر، الحالة، الأرقام. حقل <b>apk</b> يمرّ عبر <code>/dl/اسم-التطبيق</code> لعدّ التنزيلات (ألصق رابطًا أو اضغط ⬆ لرفع ملف APK). اترك الحقل فارغًا لإخفاء الزر.</p><div id="f">'+flat(D.config,'',[]).map(function(r){return'<div class="r"><span class="m" dir="ltr">'+esc(r[0])+'</span><input data-p="'+esc(r[0])+'" value="'+esc(r[1])+'"><button data-u3="1">⬆</button></div>'}).join('')+'</div><button id="af">+ حقل جديد</button> <button class="p" id="sc">حفظ</button>';
+$('#af').onclick=function(){var p=prompt('مسار الحقل (مثال: stores.myapp.apk)');if(!p)return;var d=document.createElement('div');d.className='r';d.innerHTML='<span class="m" dir="ltr">'+esc(p)+'</span><input data-p="'+esc(p)+'"><button data-u3="1">⬆</button>';$('#f').appendChild(d)};
+$('#sc').onclick=async function(){document.querySelectorAll('#f input').forEach(function(i){setp(D.config,i.dataset.p,i.value)});try{await api('/api/admin/content','PUT',D);alert('تم الحفظ ✅')}catch(e){alert(e.message)}}}
+/* ---------- محتوى الصفحات ---------- */
+function sec(t,k,fs){return'<div class="bx"><b>'+t+'</b>'+D.pg.ex[k].map(function(o,i){return'<div class="r" style="grid-template-columns:repeat('+fs.length+',1fr) auto auto">'+fs.map(function(f){return'<input data-k="'+k+'" data-i="'+i+'" data-f="'+f[0]+'" placeholder="'+f[1]+'" value="'+esc(o[f[0]])+'">'}).join('')+'<button data-up="1">⬆</button><button data-del="'+k+':'+i+'">🗑</button></div>'}).join('')+'<button data-add="'+k+'">+ إضافة</button></div>'}
+function exr(){$('#ex').innerHTML=sec('🔘 أزرار وروابط وأزرار تنزيل (مثال الرابط: /dl/tikboost)','buttons',[['l','نص الزر'],['u','الرابط']])+sec('🎬 فيديوهات','videos',[['u','رابط الفيديو (أو ⬆ لرفعه)'],['poster','صورة الغلاف']])+sec('🖼 صور','images',[['u','رابط الصورة (أو ⬆ لرفعها)']])+'<div class="bx"><b>📝 نص إضافي (كل سطر فقرة)</b><textarea rows="3" data-t="1">'+esc(D.pg.ex.text||'')+'</textarea></div>'}
+async function pg(p){var l=await api('/api/admin/pages');p=p||l[0];var r=await api('/api/admin/page?path='+encodeURIComponent(p)),ex=r.pg.extra||{};ex.buttons=ex.buttons||[];ex.videos=ex.videos||[];ex.images=ex.images||[];D.pg={path:p,ov:r.pg.items||{},ex:ex};
+var its=r.items.map(function(x){var o=D.pg.ov[x.i]||{},f=[['text','النص',x.text],['href','الرابط',x.href],['src','الملف/الصورة',x.src]].filter(function(a){return a[2]});if(!f.length)return'';return'<div class="bx"><span class="m">&lt;'+x.tag+'&gt;</span>'+f.map(function(a){var v=o[a[0]]!=null?o[a[0]]:a[2];return'<div class="r" style="grid-template-columns:90px 1fr auto"><span class="m">'+a[1]+'</span><input data-i="'+x.i+'" data-f="'+a[0]+'" data-o="'+esc(a[2])+'" data-fp="'+esc(x.o)+'" value="'+esc(v)+'">'+(a[0]==='text'?'<span></span>':'<button data-u3="1">⬆</button>')+'</div>'}).join('')+'</div>'}).join('');
+M.innerHTML='<select id="ps" style="width:auto">'+l.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')+'</select> <a href="'+esc(p)+'" target="_blank" style="color:var(--a)">فتح الصفحة ↗</a><h3>➕ إضافات للصفحة</h3><div id="ex"></div><h3>✏️ نصوص وروابط وصور الصفحة الحالية</h3><div id="it">'+its+'</div><button class="p" id="sp">حفظ الصفحة</button>';
+$('#ps').value=p;$('#ps').onchange=function(){pg(this.value).catch(function(){})};exr();
+$('#sp').onclick=async function(){var ov={};document.querySelectorAll('#it input').forEach(function(i){var d=i.dataset;if(i.value!==d.o)(ov[d.i]=ov[d.i]||{o:d.fp})[d.f]=i.value});var e=D.pg.ex;['buttons','videos','images'].forEach(function(k){e[k]=e[k].filter(function(o){return o.u})});try{await api('/api/admin/page','PUT',{path:D.pg.path,items:ov,extra:e});alert('تم الحفظ ✅')}catch(x){alert(x.message)}}}
+M.addEventListener('input',function(e){var d=e.target.dataset;if(d.k!=null)D.pg.ex[d.k][+d.i][d.f]=e.target.value;if(d.t)D.pg.ex.text=e.target.value});
+M.addEventListener('click',function(e){var t=e.target,d=t.dataset;if(d.add){D.pg.ex[d.add].push({});exr()}if(d.del){var a=d.del.split(':');D.pg.ex[a[0]].splice(+a[1],1);exr()}if(d.up)upl(t.parentNode.querySelector('[data-f="u"]'));if(d.u3)upl(t.previousElementSibling)});
+show('stats');
+</script>
