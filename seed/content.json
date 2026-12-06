@@ -1,0 +1,1075 @@
+{
+ "schema": 1,
+ "site": {
+  "stats": [
+   {
+    "n": "5",
+    "ar": "تطبيقات مبتكرة",
+    "en": "Innovative apps"
+   },
+   {
+    "n": "3",
+    "ar": "لغات في TIKBOZ",
+    "en": "Languages in TIKBOZ"
+   },
+   {
+    "n": "WHSTO",
+    "ar": "علامة واحدة",
+    "en": "One brand"
+   },
+   {
+    "n": "100%",
+    "ar": "تصميم وتطوير داخلي",
+    "en": "In-house design & development"
+   }
+  ],
+  "contact": {
+   "email": "whstoofficial@gmail.com",
+   "whatsapp": "+33753490100",
+   "tiktok": "https://www.tiktok.com/@whsto.official",
+   "instagram": "https://www.instagram.com/whsto.official/",
+   "facebook": "https://www.facebook.com/whsto.official"
+  },
+  "theme": {
+   "bg": "#040818",
+   "bg2": "#0a1040",
+   "acc": "#7c4dff",
+   "acc2": "#3b82f6",
+   "gold": "#ffd166",
+   "ok": "#47e6a1",
+   "txt": "#f3f5ff",
+   "mut": "#aab2e0"
+  },
+  "home_sections": [
+   {
+    "id": "hero",
+    "visible": true
+   },
+   {
+    "id": "apps",
+    "visible": true
+   },
+   {
+    "id": "about",
+    "visible": true
+   },
+   {
+    "id": "news",
+    "visible": true
+   },
+   {
+    "id": "support",
+    "visible": true
+   }
+  ],
+  "demo_video": "",
+  "demo_poster": ""
+ },
+ "meta": {
+  "home": {
+   "title": {
+    "ar": "WHSTO | تطبيقات مبتكرة لمستقبل أذكى",
+    "en": "WHSTO | Innovative Apps for a Smarter Future"
+   },
+   "description": {
+    "ar": "WHSTO شركة تقنية تقدم تطبيقات مبتكرة: TIKBOZ وSocialNova وKawn Library وSawt Al-Jazair وWarheX.",
+    "en": "WHSTO is a technology company building innovative apps: TIKBOZ, SocialNova, Kawn Library, Sawt Al-Jazair and WarheX."
+   }
+  },
+  "legal": {
+   "title": {
+    "ar": "سياسات التطبيقات | WHSTO",
+    "en": "Apps policies | WHSTO"
+   },
+   "description": {
+    "ar": "روابط سياسات الخصوصية والشروط لتطبيقات WHSTO",
+    "en": "Privacy policy and terms links for WHSTO apps"
+   }
+  },
+  "contact": {
+   "title": {
+    "ar": "تواصل معنا | WHSTO",
+    "en": "Contact us | WHSTO"
+   },
+   "description": {
+    "ar": "تواصل مع فريق WHSTO عبر البريد أو واتساب أو الشبكات الاجتماعية أو أرسل لنا رسالة.",
+    "en": "Contact the WHSTO team by email, WhatsApp, social media or send us a message."
+   }
+  }
+ },
+ "slots": {},
+ "apps": [
+  {
+   "id": "tikboz",
+   "slug": "tikboz",
+   "url_mode": "root",
+   "old_slugs": [
+    "tikboost"
+   ],
+   "name": "TIKBOZ",
+   "tagline": {
+    "ar": "زد متابعيك، اربح المزيد من المكافآت والجوائز",
+    "en": "Grow your reach, earn more rewards and prizes"
+   },
+   "sub": {
+    "ar": "",
+    "en": ""
+   },
+   "description": {
+    "ar": "تطبيق يجمع المهام والحملات والمكافآت في مكان واحد: أنجز المهام لتكسب النقاط، وأنشئ حملاتك، وجرّب عجلة الحظ، وارتقِ بين المستويات.",
+    "en": "An app that brings tasks, campaigns and rewards together: complete tasks to earn points, create your campaigns, try the lucky wheel and level up."
+   },
+   "bullets": [
+    {
+     "ar": "مهام متنوعة",
+     "en": "Varied tasks"
+    },
+    {
+     "ar": "نظام نقاط مميز",
+     "en": "A points system"
+    },
+    {
+     "ar": "مكافآت داخل التطبيق",
+     "en": "In-app rewards"
+    }
+   ],
+   "category": "",
+   "version": "1.4",
+   "status": {
+    "ar": "الإصدار 1.4",
+    "en": "Version 1.4"
+   },
+   "icon": "/assets/img/tikboz-icon.webp",
+   "poster": "/assets/img/tikboz-hero.webp",
+   "card_image": "/assets/img/tikboz-hero.webp",
+   "og_image": "",
+   "screenshots": [],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 0,
+   "card_class": "tik",
+   "features": [
+    {
+     "icon": "✅",
+     "title": {
+      "ar": "مهام تفاعل",
+      "en": "Engagement tasks"
+     },
+     "desc": {
+      "ar": "متابعة وإعجاب ومشاهدة وتعليق مقابل نقاط، مع التحقق من التنفيذ.",
+      "en": "Follow, like, watch and comment tasks that earn points, with verification."
+     }
+    },
+    {
+     "icon": "🚀",
+     "title": {
+      "ar": "حملاتك الخاصة",
+      "en": "Your own campaigns"
+     },
+     "desc": {
+      "ar": "أنشئ حملة وحدّد النوع والكمية، والاستهداف بالجنس والدولة لمشتركي VIP.",
+      "en": "Create a campaign, choose type and quantity; gender and country targeting for VIP subscribers."
+     }
+    },
+    {
+     "icon": "🎡",
+     "title": {
+      "ar": "عجلة الحظ",
+      "en": "Lucky wheel"
+     },
+     "desc": {
+      "ar": "لفّات يومية داخل التطبيق ولفة إضافية بمشاهدة إعلان.",
+      "en": "Daily spins in the app and an extra spin by watching an ad."
+     }
+    },
+    {
+     "icon": "🏆",
+     "title": {
+      "ar": "مستويات ومهام",
+      "en": "Levels & missions"
+     },
+     "desc": {
+      "ar": "ارتقِ بين المستويات وأنجز المهام اليومية والأسبوعية والإنجازات.",
+      "en": "Level up and complete daily and weekly missions and achievements."
+     }
+    },
+    {
+     "icon": "👑",
+     "title": {
+      "ar": "اشتراكات VIP",
+      "en": "VIP subscriptions"
+     },
+     "desc": {
+      "ar": "مزايا إضافية حسب الخطة المعروضة داخل التطبيق.",
+      "en": "Extra benefits depending on the plan shown in the app."
+     }
+    },
+    {
+     "icon": "🛒",
+     "title": {
+      "ar": "المتجر والدفع",
+      "en": "Store & payments"
+     },
+     "desc": {
+      "ar": "باقات نقاط عبر Google Play وطرق أخرى تُفعَّل من الإدارة مع تتبع حالة كل طلب.",
+      "en": "Point packages via Google Play and other methods enabled by the admins, with order status tracking."
+     }
+    },
+    {
+     "icon": "🔔",
+     "title": {
+      "ar": "إشعارات فورية",
+      "en": "Instant notifications"
+     },
+     "desc": {
+      "ar": "تنبيهات بالمكافآت ونتائج الدفع.",
+      "en": "Alerts for rewards and payment results."
+     }
+    },
+    {
+     "icon": "🌍",
+     "title": {
+      "ar": "ثلاث لغات",
+      "en": "Three languages"
+     },
+     "desc": {
+      "ar": "العربية، English، Français بتبديل فوري.",
+      "en": "Arabic, English and Français with instant switching."
+     }
+    },
+    {
+     "icon": "🔐",
+     "title": {
+      "ar": "دخول محفوظ",
+      "en": "Saved sign-in"
+     },
+     "desc": {
+      "ar": "يبقى حسابك مسجلاً على جهازك بأمان.",
+      "en": "Your account stays signed in securely on your device."
+     }
+    }
+   ],
+   "note": {
+    "ar": "الأسعار والمزايا وطرق الدفع المتاحة تظهر داخل التطبيق وقد تتغير. تيك توك علامة تجارية لأصحابها والتطبيق مستقل وغير تابع لها.",
+    "en": "Prices, benefits and available payment methods are shown in the app and may change. TikTok is a trademark of its owner; the app is independent and not affiliated with it."
+   },
+   "seo": {
+    "title": {
+     "ar": "TIKBOZ | WHSTO",
+     "en": "TIKBOZ | WHSTO"
+    },
+    "description": {
+     "ar": "تعرف على تطبيق TIKBOZ: مهام ونقاط وحملات وعجلة حظ ومستويات.",
+     "en": "Meet TIKBOZ: tasks, points, campaigns, lucky wheel and levels."
+    }
+   }
+  },
+  {
+   "id": "socialnova",
+   "slug": "socialnova",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "SocialNova",
+   "tagline": {
+    "ar": "تواصل مع أصدقائك واكتشف مجتمعاً جديداً",
+    "en": "Connect with friends and discover a new community"
+   },
+   "sub": {
+    "ar": "تواصل · شارك · اكتشف",
+    "en": "Connect · Share · Discover"
+   },
+   "description": {
+    "ar": "منتج من WHX Labs ضمن علامة WHSTO: تطبيق لمجتمعك الرقمي في مكان واحد.",
+    "en": "A WHX Labs product under the WHSTO brand: your digital community in one app."
+   },
+   "bullets": [
+    {
+     "ar": "محادثات آمنة",
+     "en": "Secure chats"
+    },
+    {
+     "ar": "قصص وريلز",
+     "en": "Stories & reels"
+    },
+    {
+     "ar": "محتوى مميز",
+     "en": "Great content"
+    }
+   ],
+   "category": "",
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon"
+   },
+   "icon": "/assets/img/socialnova-icon.webp",
+   "poster": "/assets/img/poster-socialnova.webp",
+   "card_image": "/assets/img/socialnova-phone.webp",
+   "og_image": "",
+   "screenshots": [],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 1,
+   "card_class": "soc",
+   "features": [
+    {
+     "icon": "💬",
+     "title": {
+      "ar": "محادثات",
+      "en": "Chat"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🎥",
+     "title": {
+      "ar": "مكالمات فيديو وصوت",
+      "en": "Video & audio calls"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "👥",
+     "title": {
+      "ar": "مجموعات",
+      "en": "Groups"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🎬",
+     "title": {
+      "ar": "Reels",
+      "en": "Reels"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "📡",
+     "title": {
+      "ar": "بث مباشر",
+      "en": "Live"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "👑",
+     "title": {
+      "ar": "VIP",
+      "en": "VIP"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    }
+   ],
+   "note": {
+    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
+    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels."
+   },
+   "seo": {
+    "title": {
+     "ar": "SocialNova | WHSTO",
+     "en": "SocialNova | WHSTO"
+    },
+    "description": {
+     "ar": "منتج من WHX Labs ضمن علامة WHSTO: تطبيق لمجتمعك الرقمي في مكان واحد.",
+     "en": "A WHX Labs product under the WHSTO brand: your digital community in one app."
+    }
+   }
+  },
+  {
+   "id": "kawn-library",
+   "slug": "kawn-library",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "Kawn Library",
+   "tagline": {
+    "ar": "اكتشف عالماً من الكتب والروايات والمعرفة",
+    "en": "Discover a world of books, novels and knowledge"
+   },
+   "sub": {
+    "ar": "مكتبة الكون",
+    "en": "The universe of books"
+   },
+   "description": {
+    "ar": "اكتشف عالماً من الكتب والروايات والمعرفة، واقرأ وانشر مؤلفاتك.",
+    "en": "Discover a world of books, novels and knowledge; read and publish your own works."
+   },
+   "bullets": [
+    {
+     "ar": "مكتبة ضخمة",
+     "en": "A large library"
+    },
+    {
+     "ar": "قراءة ممتعة",
+     "en": "Enjoyable reading"
+    },
+    {
+     "ar": "نشر مؤلفاتك",
+     "en": "Publish your works"
+    }
+   ],
+   "category": "",
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon"
+   },
+   "icon": "/assets/img/kawn-icon.svg",
+   "poster": "/assets/img/kawn-icon.svg",
+   "card_image": "/assets/img/kawn-phone.webp",
+   "og_image": "",
+   "screenshots": [],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 2,
+   "card_class": "kwn",
+   "features": [
+    {
+     "icon": "📚",
+     "title": {
+      "ar": "مكتبة ضخمة",
+      "en": "A large library"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "📖",
+     "title": {
+      "ar": "قراءة ممتعة",
+      "en": "Enjoyable reading"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "✍️",
+     "title": {
+      "ar": "نشر مؤلفاتك",
+      "en": "Publish your works"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    }
+   ],
+   "note": {
+    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
+    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels."
+   },
+   "seo": {
+    "title": {
+     "ar": "Kawn Library | WHSTO",
+     "en": "Kawn Library | WHSTO"
+    },
+    "description": {
+     "ar": "اكتشف عالماً من الكتب والروايات والمعرفة، واقرأ وانشر مؤلفاتك.",
+     "en": "Discover a world of books, novels and knowledge; read and publish your own works."
+    }
+   }
+  },
+  {
+   "id": "sawt-aljazair",
+   "slug": "sawt-aljazair",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "Sawt Al-Jazair",
+   "tagline": {
+    "ar": "منصة اجتماعية جزائرية: أبلغ، شارك، احمِ وطنك",
+    "en": "An Algerian social platform: report, share, protect your country"
+   },
+   "sub": {
+    "ar": "أبلغ · شارك · احمِ وطنك",
+    "en": "Report · Share · Protect your country"
+   },
+   "description": {
+    "ar": "منصة اجتماعية للإبلاغ عن المشاكل والجريمة والمفقودات في الجزائر.",
+    "en": "A social platform for reporting problems, crime and missing items in Algeria."
+   },
+   "bullets": [
+    {
+     "ar": "بلاغات وخريطة",
+     "en": "Reports & map"
+    },
+    {
+     "ar": "منشورات وReels",
+     "en": "Posts & Reels"
+    },
+    {
+     "ar": "مجتمع جزائري",
+     "en": "Algerian community"
+    }
+   ],
+   "category": "",
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon"
+   },
+   "icon": "/assets/img/sawt-icon.webp",
+   "poster": "/assets/img/poster-sawt.webp",
+   "card_image": "/assets/img/sawt-phone.webp",
+   "og_image": "",
+   "screenshots": [],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 3,
+   "card_class": "sw",
+   "features": [
+    {
+     "icon": "🗺️",
+     "title": {
+      "ar": "خريطة الجزائر وتحديد الموقع",
+      "en": "Algeria map & location"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "📸",
+     "title": {
+      "ar": "رفع الصور والفيديوهات",
+      "en": "Photo & video upload"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "💬",
+     "title": {
+      "ar": "محادثات مباشرة وإشعارات",
+      "en": "Live chat & notifications"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🔎",
+     "title": {
+      "ar": "بحث متقدم وتصفية",
+      "en": "Advanced search & filters"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🛡️",
+     "title": {
+      "ar": "حماية الخصوصية وإخفاء المصدر",
+      "en": "Privacy & source protection"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "✔️",
+     "title": {
+      "ar": "توثيق الحسابات الرسمية",
+      "en": "Verified official accounts"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    }
+   ],
+   "note": {
+    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
+    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels."
+   },
+   "seo": {
+    "title": {
+     "ar": "Sawt Al-Jazair | WHSTO",
+     "en": "Sawt Al-Jazair | WHSTO"
+    },
+    "description": {
+     "ar": "منصة اجتماعية للإبلاغ عن المشاكل والجريمة والمفقودات في الجزائر.",
+     "en": "A social platform for reporting problems, crime and missing items in Algeria."
+    }
+   }
+  },
+  {
+   "id": "warhex",
+   "slug": "warhex",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "WarheX",
+   "tagline": {
+    "ar": "لعبة شطرنج استراتيجية بمواجهات مباشرة",
+    "en": "A strategy chess game with live matches"
+   },
+   "sub": {
+    "ar": "استراتيجية · قوة · نصر",
+    "en": "Strategy · Power · Victory"
+   },
+   "description": {
+    "ar": "لعبة شطرنج استراتيجية بمواجهات مباشرة بين اللاعبين.",
+    "en": "A strategy chess game with live matches between players."
+   },
+   "bullets": [
+    {
+     "ar": "لعب جماعي مباشر",
+     "en": "Real-time multiplayer"
+    },
+    {
+     "ar": "دردشة صوتية",
+     "en": "Voice chat"
+    },
+    {
+     "ar": "مكافآت يومية",
+     "en": "Daily rewards"
+    }
+   ],
+   "category": "",
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon"
+   },
+   "icon": "/assets/img/warhex-icon.webp",
+   "poster": "/assets/img/poster-warhex.webp",
+   "card_image": "/assets/img/warhex-phone.webp",
+   "og_image": "",
+   "screenshots": [],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 4,
+   "card_class": "wr",
+   "features": [
+    {
+     "icon": "⚔️",
+     "title": {
+      "ar": "لعب جماعي مباشر",
+      "en": "Real-time multiplayer"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🎙️",
+     "title": {
+      "ar": "دردشة صوتية",
+      "en": "Voice chat"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🎁",
+     "title": {
+      "ar": "مكافآت ومهام يومية",
+      "en": "Daily rewards & quests"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🎨",
+     "title": {
+      "ar": "تخصيص الرقعة والقطع",
+      "en": "Board & piece customization"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🛡️",
+     "title": {
+      "ar": "نظام العشائر",
+      "en": "Clan system"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    },
+    {
+     "icon": "🏆",
+     "title": {
+      "ar": "لوحات الصدارة",
+      "en": "Leaderboards"
+     },
+     "desc": {
+      "ar": "",
+      "en": ""
+     }
+    }
+   ],
+   "note": {
+    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
+    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels."
+   },
+   "seo": {
+    "title": {
+     "ar": "WarheX | WHSTO",
+     "en": "WarheX | WHSTO"
+    },
+    "description": {
+     "ar": "لعبة شطرنج استراتيجية بمواجهات مباشرة بين اللاعبين.",
+     "en": "A strategy chess game with live matches between players."
+    }
+   }
+  }
+ ],
+ "buttons": [
+  {
+   "id": "b-tikboz-contact",
+   "scope": "app:tikboz",
+   "placement": "hero",
+   "label": {
+    "ar": "الدعم",
+    "en": "Support"
+   },
+   "icon": "",
+   "url": "{{contact.email_link}}",
+   "mode": "same",
+   "enabled": true,
+   "order": 1,
+   "primary": false,
+   "kind": "support"
+  },
+  {
+   "id": "b-socialnova-contact",
+   "scope": "app:socialnova",
+   "placement": "hero",
+   "label": {
+    "ar": "تواصل معنا",
+    "en": "Contact us"
+   },
+   "icon": "",
+   "url": "/contact/",
+   "mode": "same",
+   "enabled": true,
+   "order": 1,
+   "primary": true,
+   "kind": "support"
+  },
+  {
+   "id": "b-socialnova-all",
+   "scope": "app:socialnova",
+   "placement": "hero",
+   "label": {
+    "ar": "كل التطبيقات",
+    "en": "All apps"
+   },
+   "icon": "",
+   "url": "/#apps",
+   "mode": "same",
+   "enabled": true,
+   "order": 2,
+   "primary": false,
+   "kind": "details"
+  },
+  {
+   "id": "b-kawn-library-contact",
+   "scope": "app:kawn-library",
+   "placement": "hero",
+   "label": {
+    "ar": "تواصل معنا",
+    "en": "Contact us"
+   },
+   "icon": "",
+   "url": "/contact/",
+   "mode": "same",
+   "enabled": true,
+   "order": 1,
+   "primary": true,
+   "kind": "support"
+  },
+  {
+   "id": "b-kawn-library-all",
+   "scope": "app:kawn-library",
+   "placement": "hero",
+   "label": {
+    "ar": "كل التطبيقات",
+    "en": "All apps"
+   },
+   "icon": "",
+   "url": "/#apps",
+   "mode": "same",
+   "enabled": true,
+   "order": 2,
+   "primary": false,
+   "kind": "details"
+  },
+  {
+   "id": "b-sawt-aljazair-contact",
+   "scope": "app:sawt-aljazair",
+   "placement": "hero",
+   "label": {
+    "ar": "تواصل معنا",
+    "en": "Contact us"
+   },
+   "icon": "",
+   "url": "/contact/",
+   "mode": "same",
+   "enabled": true,
+   "order": 1,
+   "primary": true,
+   "kind": "support"
+  },
+  {
+   "id": "b-sawt-aljazair-all",
+   "scope": "app:sawt-aljazair",
+   "placement": "hero",
+   "label": {
+    "ar": "كل التطبيقات",
+    "en": "All apps"
+   },
+   "icon": "",
+   "url": "/#apps",
+   "mode": "same",
+   "enabled": true,
+   "order": 2,
+   "primary": false,
+   "kind": "details"
+  },
+  {
+   "id": "b-warhex-contact",
+   "scope": "app:warhex",
+   "placement": "hero",
+   "label": {
+    "ar": "تواصل معنا",
+    "en": "Contact us"
+   },
+   "icon": "",
+   "url": "/contact/",
+   "mode": "same",
+   "enabled": true,
+   "order": 1,
+   "primary": true,
+   "kind": "support"
+  },
+  {
+   "id": "b-warhex-all",
+   "scope": "app:warhex",
+   "placement": "hero",
+   "label": {
+    "ar": "كل التطبيقات",
+    "en": "All apps"
+   },
+   "icon": "",
+   "url": "/#apps",
+   "mode": "same",
+   "enabled": true,
+   "order": 2,
+   "primary": false,
+   "kind": "details"
+  }
+ ],
+ "news": [
+  {
+   "id": "n-tikboz-14",
+   "label": "TIKBOZ 1.4",
+   "date": "2026-11-21",
+   "title": {
+    "ar": "تحديث TIKBOZ 1.4",
+    "en": "TIKBOZ 1.4 update"
+   },
+   "items": [
+    {
+     "ar": "عجلة الحظ بحركة وأصوات جديدة",
+     "en": "Lucky wheel with new motion and sounds"
+    },
+    {
+     "ar": "نظام المستويات والمهام اليومية والأسبوعية",
+     "en": "Levels system with daily and weekly missions"
+    },
+    {
+     "ar": "ثلاث لغات: العربية، English، Français",
+     "en": "Three languages: Arabic, English, Français"
+    },
+    {
+     "ar": "حفظ تسجيل الدخول وتحسين الاستقرار",
+     "en": "Saved sign-in and improved stability"
+    }
+   ],
+   "published": true
+  }
+ ],
+ "banners": [],
+ "docs": {
+  "privacy": {
+   "id": "privacy",
+   "title": {
+    "ar": "سياسة خصوصية الموقع",
+    "en": "Website Privacy Policy"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 5 ديسمبر 2026",
+    "en": "Last updated: December 5, 2026"
+   },
+   "note": {
+    "ar": "تخص موقع WHSTO.com فقط. لكل تطبيق سياسته الخاصة.",
+    "en": "Applies to the WHSTO.com website only. Each app has its own policy."
+   },
+   "body": {
+    "ar": "<div class=\"toc\"><a href=\"#s1\">1. ما نجمعه</a><a href=\"#s2\">2. روابط خارجية</a><a href=\"#s3\">3. سياسات تطبيقاتنا</a><a href=\"#s4\">4. التواصل</a></div><h2 id=\"s1\">1. ما نجمعه</h2><p>موقع WHSTO.com موقع تعريفي. <b>لا يعرض إعلانات ولا يستخدم أدوات تتبع طرف ثالث أو ملفات تعريف ارتباط إعلانية.</b> لكنه يجمع إحصاءات زيارات بسيطة من طرفنا: عند فتحك صفحة نسجّل حدث زيارة مجهول الهوية (الصفحة، الموقع المُحيل، نوع جهازك، وبلدك ومدينتك التقريبيان اللذان يُستنتجان من عنوان IP — ولا يُحفظ عنوان IP نفسه)، والنقرات على روابط التنزيل والتواصل، ومدة مشاهدة فيديو العرض.</p><p>للتمييز بين الزيارات يحفظ الموقع في متصفحك معرّفًا عشوائيًا (ملف تعريف ارتباط وعنصر localStorage باسم <code>wv</code> لمدة تصل إلى سنة، ومعرّف جلسة في sessionStorage) ولا يحوي بيانات شخصية. كما يحفظ تفضيل اللغة في localStorage. وقد تسجّل خوادم الاستضافة بيانات تقنية قياسية (عنوان IP، نوع المتصفح) في سجلاتها لأغراض الأمان والتشغيل.</p><p>إذا استخدمت نموذج التواصل فنحفظ اسمك وبريدك ورسالتك (وعنوان IP مقتطعًا) على خادمنا للرد عليك فقط. وإذا راسلتنا بالبريد أو واتساب فسنستخدم بياناتك للرد عليك فقط.</p><h2 id=\"s2\">2. روابط خارجية</h2><p>يحتوي الموقع على روابط لمواقع ومنصات أخرى (مثل واتساب وإنستغرام وفيسبوك) ولسنا مسؤولين عن سياساتها.</p><h2 id=\"s3\">3. سياسات تطبيقاتنا</h2><p>لكل تطبيق سياسة خصوصية وشروط خاصة به. سياسة وشروط تطبيق TIKBOZ: <a href='/tikboz/privacy/'>سياسة الخصوصية</a> · <a href='/tikboz/terms/'>الشروط والأحكام</a>.</p><h2 id=\"s4\">4. التواصل</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "en": "<div class=\"toc\"><a href=\"#s1\">1. What we collect</a><a href=\"#s2\">2. External links</a><a href=\"#s3\">3. Our apps' policies</a><a href=\"#s4\">4. Contact</a></div><h2 id=\"s1\">1. What we collect</h2><p>WHSTO.com is an informational website. <b>It shows no ads and uses no third-party trackers or advertising cookies.</b> It does run simple first-party visit statistics: when you open a page we record an anonymous visit event (the page, the referring site, your device type, and your approximate country and city, which are looked up from your IP address — the IP address itself is not saved), clicks on download and contact links, and how long the demo video is watched.</p><p>To tell visits apart the site keeps a random identifier in your browser (a cookie and a localStorage entry named <code>wv</code>, kept for up to one year, and a session identifier in sessionStorage). It contains no personal data. The site also stores your language preference in localStorage. Hosting servers may record standard technical data (IP address, browser type) in their logs for security and operation.</p><p>If you use the contact form, we store your name, e-mail address and message (and a shortened IP address) on our server only to reply to you. If you email or message us on WhatsApp, we use your details only to reply.</p><h2 id=\"s2\">2. External links</h2><p>The site links to other sites and platforms (such as WhatsApp, Instagram and Facebook); we are not responsible for their policies.</p><h2 id=\"s3\">3. Our apps' policies</h2><p>Each app has its own privacy policy and terms. For TIKBOZ: <a href='/tikboz/privacy/'>Privacy Policy</a> · <a href='/tikboz/terms/'>Terms &amp; Conditions</a>.</p><h2 id=\"s4\">4. Contact</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة خصوصية الموقع | WHSTO",
+     "en": "Website Privacy Policy | WHSTO"
+    },
+    "description": {
+     "ar": "سياسة خصوصية الموقع",
+     "en": "Website Privacy Policy"
+    }
+   }
+  },
+  "terms": {
+   "id": "terms",
+   "title": {
+    "ar": "شروط استخدام الموقع",
+    "en": "Website Terms of Use"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 21 نوفمبر 2026",
+    "en": "Last updated: November 21, 2026"
+   },
+   "note": {
+    "ar": "تخص موقع WHSTO.com فقط. لكل تطبيق شروطه الخاصة.",
+    "en": "Applies to the WHSTO.com website only. Each app has its own terms."
+   },
+   "body": {
+    "ar": "<div class=\"toc\"><a href=\"#s1\">1. استخدام الموقع</a><a href=\"#s2\">2. حدود المسؤولية</a><a href=\"#s3\">3. شروط التطبيقات</a><a href=\"#s4\">4. التواصل</a></div><h2 id=\"s1\">1. استخدام الموقع</h2><p>باستخدامك WHSTO.com توافق على استخدامه بشكل قانوني. المحتوى (الشعارات والتصاميم والنصوص) ملك لـ WHSTO ولا يجوز نسخه أو إعادة نشره دون إذن. المعلومات مقدمة للتعريف وقد تتغير دون إشعار، ولا تُعد عرضاً ملزماً.</p><h2 id=\"s2\">2. حدود المسؤولية</h2><p>يُقدَّم الموقع «كما هو» ولا نتحمل المسؤولية عن أي ضرر ناتج عن استخدامه أو عن محتوى المواقع الخارجية المرتبطة به، بالقدر الذي يسمح به القانون.</p><h2 id=\"s3\">3. شروط التطبيقات</h2><p>استخدام كل تطبيق يخضع لشروطه الخاصة: <a href='/tikboz/terms/'>شروط TIKBOZ</a>.</p><h2 id=\"s4\">4. التواصل</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "en": "<div class=\"toc\"><a href=\"#s1\">1. Using the site</a><a href=\"#s2\">2. Limitation of liability</a><a href=\"#s3\">3. Apps' terms</a><a href=\"#s4\">4. Contact</a></div><h2 id=\"s1\">1. Using the site</h2><p>By using WHSTO.com you agree to use it lawfully. The content (logos, designs, texts) belongs to WHSTO and may not be copied or republished without permission. Information is provided for general purposes, may change without notice and is not a binding offer.</p><h2 id=\"s2\">2. Limitation of liability</h2><p>The site is provided \"as is\" and, to the extent allowed by law, we are not liable for any damage arising from its use or from the content of linked external sites.</p><h2 id=\"s3\">3. Apps' terms</h2><p>Use of each app is governed by its own terms: <a href='/tikboz/terms/'>TIKBOZ terms</a>.</p><h2 id=\"s4\">4. Contact</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "شروط استخدام الموقع | WHSTO",
+     "en": "Website Terms of Use | WHSTO"
+    },
+    "description": {
+     "ar": "شروط استخدام الموقع",
+     "en": "Website Terms of Use"
+    }
+   }
+  },
+  "tikboz:privacy": {
+   "id": "tikboz:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية — TIKBOZ",
+    "en": "Privacy Policy — TIKBOZ"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 5 ديسمبر 2026",
+    "en": "Last updated: December 5, 2026"
+   },
+   "note": {
+    "ar": "هذه الصفحة خاصة بتطبيق TIKBOZ فقط. الموقع الرسمي: WHSTO.com",
+    "en": "This page applies to the TIKBOZ app only. Official website: WHSTO.com"
+   },
+   "body": {
+    "ar": "<div class=\"toc\"><a href=\"#s1\">1. من نحن</a><a href=\"#s2\">2. البيانات التي نجمعها</a><a href=\"#s3\">3. كيف نستخدم بياناتك</a><a href=\"#s4\">4. مع من نشارك البيانات</a><a href=\"#s5\">5. TikTok والمنصات الأخرى</a><a href=\"#s6\">6. مدة الاحتفاظ بالبيانات</a><a href=\"#s7\">7. الأمان</a><a href=\"#s8\">8. حقوقك وحذف الحساب</a><a href=\"#s9\">9. الإعلانات</a><a href=\"#s10\">10. الأطفال</a><a href=\"#s11\">11. نقل البيانات دولياً</a><a href=\"#s12\">12. التغييرات على السياسة</a><a href=\"#s13\">13. التواصل</a></div><h2 id=\"s1\">1. من نحن</h2><p>تطبيق <b>TIKBOZ</b> (\"التطبيق\") من تطوير وتشغيل <b>WHSTO</b> (\"نحن\")، الموقع الرسمي: <a href='https://WHSTO.com'>WHSTO.com</a>. توضح هذه السياسة أي بيانات نجمعها عند استخدامك التطبيق وكيف نستخدمها ونحميها. باستخدامك التطبيق فأنت توافق على هذه السياسة.</p><h2 id=\"s2\">2. البيانات التي نجمعها</h2><ul><li><b>بيانات الحساب:</b> الاسم الكامل، البريد الإلكتروني، وكلمة المرور (تُحفظ مشفّرة بدالة تجزئة ولا نطّلع عليها)، وحالة تأكيد بريدك، وكود الدعوة إن أدخلته. عند إنشاء حساب جديد يجب تأكيد بريدك برمز لمرة واحدة قبل تسجيل الدخول وقبل منح أي مكافأة ترحيب.</li><li><b>رموز التحقق لمرة واحدة:</b> لتأكيد بريدك أو استعادة كلمة المرور أو حذف الحساب نرسل إلى بريدك رمزًا من 6 أرقام. لا نحفظ الرمز نفسه بل بصمة مفتاحية (hash) له، مع وقت انتهائه (10 دقائق افتراضيًا) وعدد المحاولات الخاطئة (يُقفل الرمز بعد 5) وأوقات الإرسال (حد أقصى 5 في الساعة وبفاصل 60 ثانية على الأقل) وعنوان IP الذي طلبه.</li><li><b>بيانات الملف الشخصي:</b> الجنس والدولة (لتمكين استهداف الجمهور في الحملات)، رصيد النقاط والمستوى.</li><li><b>بيانات النشاط:</b> المهام المنجزة، الحملات التي تنشئها (رابط TikTok، نوع الحملة، الكمية، خيارات الاستهداف)، سجل النقاط والمعاملات، لفات عجلة الحظ، المهام والإنجازات، الإحالات، ولفات عجلة الإحالات، والدعوات التي أرسلتها وحالتها (معلّقة أو مؤهَّلة)، وترتيبك في لوحة المتصدرين. يرى المستخدمون الآخرون في لوحة المتصدرين اسمًا عامًّا مختصرًا فقط (اسمك الأول وأول حرف من اسمك الأخير) وعدد دعواتك المؤهَّلة — ولا يرون بريدك الإلكتروني أبدًا.</li><li><b>بيانات الدفع:</b> عند الشراء عبر Google Play نستلم من Google معرّفات الطلب ورمز الشراء ولا نستلم بيانات بطاقتك. عند الدفع اليدوي نحفظ طريقة الدفع والمبلغ ورقم العملية وصورة الإثبات التي ترفعها وحالة المراجعة.</li><li><b>بيانات الجهاز والبيانات التقنية:</b> معرّف تثبيت ينشئه التطبيق (لمنع تكرار مكافأة الترحيب)، نوع الجهاز والنظام وإصدار التطبيق، عنوان IP، رمز الإشعارات (Firebase Cloud Messaging)، وسجلات الأخطاء.</li><li><b>الإعلانات:</b> قد تستخدم Google AdMob معرّف الإعلانات وبيانات مشابهة لعرض الإعلانات وقياس أدائها.</li></ul><p>لا نجمع موقعك الدقيق ولا جهات اتصالك ولا رسائلك القصيرة ولا سجل مكالماتك. صلاحيات التطبيق: الإنترنت، الإشعارات، الاهتزاز، وإعادة التشغيل لاستمرار التذكيرات.</p><h2 id=\"s3\">3. كيف نستخدم بياناتك</h2><ul><li>إنشاء حسابك وتسجيل دخولك وحفظ جلستك على جهازك.</li><li>تشغيل المهام والحملات والنقاط والمكافآت والمستويات وعجلة الحظ.</li><li>معالجة المشتريات والاشتراكات (VIP) ومراجعة طلبات الدفع اليدوي.</li><li>إرسال الإشعارات (نتائج الدفع، المكافآت، التذكيرات، إعلانات الإدارة).</li><li>منع الاحتيال وإساءة الاستخدام وتكرار الحسابات وحماية النظام.</li><li>الدعم الفني وتحسين التطبيق وإصلاح الأخطاء.</li><li>عرض الإعلانات عبر Google AdMob.</li><li>الامتثال للالتزامات القانونية.</li></ul><h2 id=\"s4\">4. مع من نشارك البيانات</h2><p>لا نبيع بياناتك الشخصية. نشاركها فقط مع مزوّدي خدمات يلزمون لتشغيل التطبيق: <b>Google</b> (AdMob، Google Play Billing، Firebase Cloud Messaging)، ومزوّد الاستضافة وقاعدة البيانات الذي يشغّل خوادمنا، ومزوّد البريد الإلكتروني (<b>Brevo</b>) الذي يرسل رموز التحقق واستعادة كلمة المرور وحذف الحساب من <b>TIKBOZ Security &lt;security@whsto.com&gt;</b>، و<b>PayPal</b> إذا فعّلنا الدفع به. قد نفصح عن بيانات إذا طلبت جهة قانونية مختصة ذلك أو لحماية حقوقنا ومستخدمينا من الاحتيال. يطّلع على البيانات داخلياً مشرفو التطبيق المصرّح لهم فقط، وتُسجَّل عملياتهم الإدارية.</p><h2 id=\"s5\">5. TikTok والمنصات الأخرى</h2><p>التطبيق مستقل ولا يرتبط بـ TikTok ولا تدعمه أو تتبناه. لا نطلب كلمة مرور حسابك على TikTok أو أي منصة. الروابط التي تدخلها في الحملات نعالجها لتشغيل الحملة. أي تفاعل يتم على TikTok يخضع لشروط TikTok وسياساتها، وأنت مسؤول عن الالتزام بها.</p><h2 id=\"s6\">6. مدة الاحتفاظ بالبيانات</h2><p>نحتفظ بحسابك وبياناتك ما دام حسابك نشطاً. عند حذف حسابك من داخل التطبيق تُمحى بياناتك الشخصية أو تُستبدل بقيم بديلة فورًا (انظر القسم 8)، وإن طلبت ذلك بالبريد فننفذه خلال 30 يوماً. وقد نحتفظ بسجلات محدودة ضرورية للمحاسبة ومنع الاحتيال والالتزامات القانونية (مثل سجلات النقاط والمشتريات مجهولة الهوية، وسجل المعاملات المالية، وسجلات التدقيق، ومعرّف التثبيت المستخدم لمنع تكرار مكافأة الترحيب) للمدة اللازمة.</p><h2 id=\"s7\">7. الأمان</h2><p>نستخدم اتصالات HTTPS، وتشفير كلمات المرور بدالة تجزئة، وتخزين رموز الجلسة في التخزين الآمن للجهاز، وإنهاء كل جلساتك فورًا عند تغيير كلمة المرور أو استعادتها أو حذف الحساب، وصلاحيات مبنية على الأدوار لحسابات الإدارة، وسجلات تدقيق للعمليات الإدارية. لا يوجد نظام آمن بنسبة 100%، لذلك احرص على سرية كلمة مرورك وأبلغنا فوراً عن أي استخدام غير مصرح به.</p><h2 id=\"s8\">8. حقوقك وحذف الحساب</h2><p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها، وسحب موافقتك على الإشعارات في أي وقت من إعدادات جهازك. <b>لحذف حسابك وبياناتك:</b> من التطبيق افتح الإعدادات ← حذف الحساب. نرسل رمزًا من 6 أرقام إلى بريدك المسجّل؛ وبعد إدخاله (وإدخال كلمة مرورك إن كان لحسابك كلمة مرور) يُنفَّذ الحذف فورًا ولا يمكن التراجع عنه: تُمحى أو تُستبدل بقيم بديلة بياناتك (الاسم والبريد الإلكتروني — ويصبح متاحًا للتسجيل من جديد — والصورة والجنس والدولة ورموز الإشعارات والأجهزة والإشعارات وعناوين IP المحفوظة)، وتُزال نقاطك واشتراكاتك، وتُلغى حملاتك المفتوحة، وتُنهى كل جلساتك. وقد تبقى سجلات مجهولة الهوية كما في القسم 6. ويمكنك أيضًا مراسلتنا من البريد المسجل في حسابك على <a href=\"{{contact.email_link}}\">{{contact.email}}</a> (أو عبر واتساب الموضح في صفحة التواصل) واكتب «طلب حذف حساب»، وسنتحقق من هويتك وننفذ الطلب خلال 30 يوماً. لا يمكن حذف حسابات الإدارة من التطبيق.</p><h2 id=\"s9\">9. الإعلانات</h2><p>يعرض التطبيق إعلانات عبر Google AdMob، ومنها إعلانات مكافأة اختيارية تشاهدها لتحصل على مكافأة. تتحكم أنت في تخصيص الإعلانات وإعادة تعيين معرّف الإعلانات من إعدادات جهازك. قد يُعفى مشتركو VIP أو بعض الحسابات من الإعلانات حسب إعدادات التطبيق.</p><h2 id=\"s10\">10. الأطفال</h2><p>التطبيق غير موجّه لمن هم دون 13 عاماً (أو دون السن القانونية في بلدك لإبرام العقود). إذا علمنا أننا جمعنا بيانات طفل دون هذا السن حذفناها.</p><h2 id=\"s11\">11. نقل البيانات دولياً</h2><p>قد تُعالَج بياناتك على خوادم في دول مختلفة عن بلدك لدى مزوّدي الخدمات المذكورين، مع اتخاذ تدابير معقولة لحمايتها.</p><h2 id=\"s12\">12. التغييرات على السياسة</h2><p>قد نحدّث هذه السياسة. سنغيّر تاريخ «آخر تحديث» أعلاه، وإن كان التغيير جوهرياً سنُعلمك داخل التطبيق.</p><h2 id=\"s13\">13. التواصل</h2><p>لأي استفسار عن الخصوصية: <a href=\"{{contact.email_link}}\">{{contact.email}}</a> — الموقع الرسمي <a href='https://WHSTO.com'>WHSTO.com</a>.</p>",
+    "en": "<div class=\"toc\"><a href=\"#s1\">1. Who we are</a><a href=\"#s2\">2. Data we collect</a><a href=\"#s3\">3. How we use your data</a><a href=\"#s4\">4. Who we share data with</a><a href=\"#s5\">5. TikTok and other platforms</a><a href=\"#s6\">6. Data retention</a><a href=\"#s7\">7. Security</a><a href=\"#s8\">8. Your rights and account deletion</a><a href=\"#s9\">9. Advertising</a><a href=\"#s10\">10. Children</a><a href=\"#s11\">11. International transfers</a><a href=\"#s12\">12. Changes to this policy</a><a href=\"#s13\">13. Contact us</a></div><h2 id=\"s1\">1. Who we are</h2><p>The <b>TIKBOZ</b> app (the \"App\") is developed and operated by <b>WHSTO</b> (\"we\", \"us\"), official website: <a href='https://WHSTO.com'>WHSTO.com</a>. This policy explains what data we collect when you use the App, how we use it and how we protect it. By using the App you agree to this policy.</p><h2 id=\"s2\">2. Data we collect</h2><ul><li><b>Account data:</b> full name, email address, password (stored only as a salted hash; we cannot read it), whether your email address is verified, and the invite code if you enter one. When you create an account you must confirm your email address with a one-time code before you can sign in and before any welcome bonus is granted.</li><li><b>One-time codes:</b> to verify your email address, reset your password or delete your account we email you a 6-digit code. We store only a keyed hash of the code (not the code itself), its expiry time (10 minutes by default), the number of wrong attempts (a code is locked after 5), the times codes were sent (at most 5 per hour, at least 60 seconds apart) and the IP address that requested it.</li><li><b>Profile data:</b> gender and country (used to enable audience targeting in campaigns), points balance and level.</li><li><b>Activity data:</b> completed tasks, campaigns you create (TikTok link, type, quantity, targeting options), points history and transactions, lucky-wheel spins, missions and achievements, referrals, referral-wheel spins, the invites you made and their status (pending or qualified), and your rank in the invite leaderboard. Other users who can see the leaderboard see only a short public name (your first name and the initial of your last name) and your number of qualified invites — never your email address.</li><li><b>Payment data:</b> for Google Play purchases we receive order identifiers and a purchase token from Google, never your card details. For manual payments we store the payment method, amount, transaction ID, the proof image you upload and the review status.</li><li><b>Device and technical data:</b> an install identifier generated by the App (to prevent duplicate welcome bonuses), device type, OS and app version, IP address, push-notification token (Firebase Cloud Messaging) and error logs.</li><li><b>Advertising:</b> Google AdMob may use the advertising ID and similar data to serve ads and measure performance.</li></ul><p>We do not collect your precise location, contacts, SMS or call logs. App permissions: Internet, notifications, vibration and boot-completed (to keep reminders working).</p><h2 id=\"s3\">3. How we use your data</h2><ul><li>Create your account, sign you in and keep your session on your device.</li><li>Run tasks, campaigns, points, rewards, levels and the lucky wheel.</li><li>Process purchases and VIP subscriptions and review manual payment requests.</li><li>Send notifications (payment results, rewards, reminders, admin announcements).</li><li>Prevent fraud, abuse and duplicate accounts and protect the system.</li><li>Provide support, improve the App and fix errors.</li><li>Show ads through Google AdMob.</li><li>Comply with legal obligations.</li></ul><h2 id=\"s4\">4. Who we share data with</h2><p>We do not sell your personal data. We share it only with service providers needed to run the App: <b>Google</b> (AdMob, Google Play Billing, Firebase Cloud Messaging), the hosting and database provider that runs our servers, the email delivery provider (<b>Brevo</b>), which sends the verification, password-reset and account-deletion codes from <b>TIKBOZ Security &lt;security@whsto.com&gt;</b> and <b>PayPal</b> if we enable payment with it. We may disclose data if a competent legal authority requires it or to protect our rights and our users from fraud. Internally only authorised App administrators can access data, and their administrative actions are logged.</p><h2 id=\"s5\">5. TikTok and other platforms</h2><p>The App is independent and is not affiliated with, endorsed by or sponsored by TikTok. We never ask for your TikTok or any other platform password. Links you enter in campaigns are processed to run the campaign. Any interaction that happens on TikTok is governed by TikTok's terms and policies and you are responsible for complying with them.</p><h2 id=\"s6\">6. Data retention</h2><p>We keep your account and data while your account is active. When you delete your account in the App, your personal data is erased or replaced by placeholders immediately (see section 8); if you ask us by email instead, we complete it within 30 days. We may keep limited records needed for accounting, fraud prevention and legal obligations (such as anonymised points and purchase records, financial transaction records, audit logs, and the install identifier used to prevent repeated welcome bonuses) for as long as required.</p><h2 id=\"s7\">7. Security</h2><p>We use HTTPS connections, hashed password storage, storage of session tokens in the device's secure storage, immediate sign-out of all your sessions when you change or reset your password or delete your account, role-based permissions for administrator accounts and audit logs for administrative actions. No system is 100% secure, so keep your password confidential and tell us immediately about any unauthorised use.</p><h2 id=\"s8\">8. Your rights and account deletion</h2><p>You may ask to access, correct or delete your data and you can withdraw notification consent at any time from your device settings. <b>To delete your account and data:</b> in the App go to Settings → Delete account. We email a 6-digit code to your registered address; after you enter it (and your password, if your account has one) the deletion is carried out immediately and cannot be undone: your name, email address (which becomes available again), avatar, gender, country, notification and device tokens, notifications and stored IP addresses are erased or replaced by placeholders, your points and subscriptions are removed, your open campaigns are cancelled and all your sessions are signed out. Anonymised records may remain as described in section 6. You can also email us from the address registered in your account at <a href=\"{{contact.email_link}}\">{{contact.email}}</a> (or use the WhatsApp number on the contact page) with the subject \"Account deletion request\"; we will verify your identity and complete the request within 30 days. Administrator accounts cannot be deleted from the App.</p><h2 id=\"s9\">9. Advertising</h2><p>The App shows ads through Google AdMob, including optional rewarded ads you watch to receive a reward. You can control ad personalisation and reset your advertising ID in your device settings. VIP subscribers or some accounts may be exempt from ads depending on App settings.</p><h2 id=\"s10\">10. Children</h2><p>The App is not directed to children under 13 (or under the legal age to enter contracts in your country). If we learn that we collected data from a child below that age, we delete it.</p><h2 id=\"s11\">11. International transfers</h2><p>Your data may be processed on servers in countries other than yours by the service providers listed above, with reasonable safeguards.</p><h2 id=\"s12\">12. Changes to this policy</h2><p>We may update this policy. We will change the \"Last updated\" date above and, if the change is material, notify you in the App.</p><h2 id=\"s13\">13. Contact us</h2><p>For any privacy question: <a href=\"{{contact.email_link}}\">{{contact.email}}</a> — official website <a href='https://WHSTO.com'>WHSTO.com</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة الخصوصية — TIKBOZ | WHSTO",
+     "en": "Privacy Policy — TIKBOZ | WHSTO"
+    },
+    "description": {
+     "ar": "سياسة الخصوصية لتطبيق TIKBOZ",
+     "en": "Privacy Policy — TIKBOZ"
+    }
+   }
+  },
+  "tikboz:terms": {
+   "id": "tikboz:terms",
+   "title": {
+    "ar": "الشروط والأحكام — TIKBOZ",
+    "en": "Terms & Conditions — TIKBOZ"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 21 نوفمبر 2026",
+    "en": "Last updated: November 21, 2026"
+   },
+   "note": {
+    "ar": "هذه الصفحة خاصة بتطبيق TIKBOZ فقط. الموقع الرسمي: WHSTO.com",
+    "en": "This page applies to the TIKBOZ app only. Official website: WHSTO.com"
+   },
+   "body": {
+    "ar": "<div class=\"toc\"><a href=\"#s1\">1. القبول والأهلية</a><a href=\"#s2\">2. وصف الخدمة</a><a href=\"#s3\">3. حسابك</a><a href=\"#s4\">4. النقاط والمكافآت</a><a href=\"#s5\">5. الحملات والمهام</a><a href=\"#s6\">6. الاشتراكات والمدفوعات</a><a href=\"#s7\">7. الاستخدام المقبول</a><a href=\"#s8\">8. الإعلانات</a><a href=\"#s9\">9. الملكية الفكرية</a><a href=\"#s10\">10. إخلاء المسؤولية وحدود المسؤولية</a><a href=\"#s11\">11. الإنهاء</a><a href=\"#s12\">12. التعديلات والقانون الواجب التطبيق</a><a href=\"#s13\">13. التواصل</a></div><h2 id=\"s1\">1. القبول والأهلية</h2><p>تحكم هذه الشروط استخدامك تطبيق <b>TIKBOZ</b> (\"التطبيق\") الذي تشغّله <b>WHSTO</b>. باستخدامك التطبيق أو إنشاء حساب فإنك توافق عليها وعلى <a href='/tikboz/privacy/'>سياسة الخصوصية</a>. يجب أن يكون عمرك 13 عاماً على الأقل (أو السن القانونية في بلدك) وأن تكون لديك الأهلية القانونية للموافقة.</p><h2 id=\"s2\">2. وصف الخدمة</h2><p>يتيح التطبيق تنفيذ مهام تفاعل لكسب نقاط، وإنشاء حملات تفاعل باستخدام النقاط، وعجلة الحظ والمكافآت والمستويات، واشتراكات VIP وشراء باقات النقاط. قد نضيف الميزات أو نعدّلها أو نوقفها، وقد تختلف المزايا والأسعار وطرق الدفع المتاحة حسب الوقت والدولة وإعدادات الإدارة.</p><p><b>التطبيق مستقل وغير تابع لـ TikTok</b> ولا تدعمه ولا ترعاه أي منصة اجتماعية.</p><h2 id=\"s3\">3. حسابك</h2><p>أنت مسؤول عن صحة بياناتك وعن سرية كلمة المرور وعن كل نشاط يتم عبر حسابك. يُسمح بحساب واحد لكل شخص، ويُمنع إنشاء حسابات متعددة للاستفادة من مكافآت الترحيب أو الإحالة. نحتفظ بحق رفض التسجيل أو تعليق الحساب أو حظره عند مخالفة الشروط.</p><h2 id=\"s4\">4. النقاط والمكافآت</h2><p>النقاط والمكافآت وعجلة الحظ والمستويات عناصر افتراضية داخل التطبيق <b>ليس لها قيمة نقدية</b> ولا يمكن استبدالها بمال ولا نقلها خارج التطبيق. نتائج عجلة الحظ تحددها الخوادم، ولا نضمن ربح جائزة معينة. نحتفظ بحق تعديل قيم النقاط والمكافآت وأسعار الحملات، وتصحيح أي رصيد ناتج عن خطأ أو تلاعب أو ثغرة.</p><h2 id=\"s5\">5. الحملات والمهام</h2><p>أنت مسؤول عن المحتوى والروابط التي تضعها في حملاتك وعن امتلاكك الحق في الترويج لها، ويُمنع المحتوى المخالف للقانون أو للمنصة المعنية. <b>لا نضمن</b> أي عدد من المتابعين أو الإعجابات أو المشاهدات أو التعليقات أو أي نتيجة معينة، وقد تتأثر النتائج بقرارات المنصات الخارجية. عند تنفيذ المهام عليك الالتزام بتعليمات المهمة وشروط المنصة المعنية، ويُمنع الغش أو استخدام برمجيات آلية أو حسابات وهمية.</p><h2 id=\"s6\">6. الاشتراكات والمدفوعات</h2><p>تتوفر اشتراكات VIP وباقات النقاط بأسعار ومزايا معروضة داخل التطبيق وقت الشراء. <b>المشتريات عبر Google Play</b> تخضع لشروط Google وسياسات الاسترداد والإلغاء الخاصة بها، وتُدار الاشتراكات المتجددة من حسابك في Google Play. <b>الدفع اليدوي</b> (حيثما كان متاحاً) تتم مراجعته من الإدارة وقد يُقبل أو يُرفض بحسب اكتمال التحقق، ولا تُضاف النقاط أو الاشتراك قبل الموافقة. المشتريات الرقمية نهائية بعد التسليم إلا حيث يوجب القانون أو سياسة المتجر خلاف ذلك. يُمنع الدفع بوسائل مسروقة أو الاحتيال، ويؤدي إلى الحظر وإلغاء الطلب.</p><h2 id=\"s7\">7. الاستخدام المقبول</h2><p>يُمنع: انتهاك القانون أو حقوق الآخرين، الغش أو التلاعب بالنقاط أو المكافآت أو الإحالات، استغلال الثغرات، الهندسة العكسية أو محاولة اختراق التطبيق أو الخوادم، إرسال محتوى مسيء أو مضلل، وإساءة استخدام الدعم أو الإبلاغ. نحتفظ بحق إلغاء النقاط وتعليق الحسابات المخالفة.</p><h2 id=\"s8\">8. الإعلانات</h2><p>يعرض التطبيق إعلانات (ومنها إعلانات مكافأة اختيارية). يُمنع النقر المصطنع أو الغش في الإعلانات، ولا تُمنح مكافآت مقابل النقر على الإعلانات بل مقابل مشاهدتها وفق الإعدادات.</p><h2 id=\"s9\">9. الملكية الفكرية</h2><p>التطبيق وشعاره واسمه وتصميمه وبرمجياته ملك لـ WHSTO أو مرخّصة لها، ولا يحق لك نسخها أو توزيعها دون إذن كتابي. تمنحك WHSTO ترخيصاً شخصياً محدوداً غير حصري وغير قابل للنقل لاستخدام التطبيق وفق هذه الشروط.</p><h2 id=\"s10\">10. إخلاء المسؤولية وحدود المسؤولية</h2><p>يُقدَّم التطبيق «كما هو» و«حسب التوفر» دون ضمانات من أي نوع، ولا نضمن عمله دون انقطاع أو أخطاء. وبالقدر الذي يسمح به القانون، لا نتحمل المسؤولية عن الخسائر غير المباشرة أو التبعية أو فقدان الأرباح أو البيانات، ولا عن إجراءات المنصات الخارجية (مثل تقييد حساب أو حذف محتوى). لا يؤثر هذا على أي حقوق لا يجوز التنازل عنها قانوناً.</p><h2 id=\"s11\">11. الإنهاء</h2><p>يمكنك التوقف عن استخدام التطبيق وطلب حذف حسابك في أي وقت (انظر سياسة الخصوصية). يجوز لنا تعليق الوصول أو إنهاءه عند مخالفة الشروط أو لأسباب أمنية أو قانونية. عند الإنهاء بسبب مخالفتك قد تُفقد النقاط والاشتراكات دون تعويض.</p><h2 id=\"s12\">12. التعديلات والقانون الواجب التطبيق</h2><p>قد نعدّل هذه الشروط، ويُعد استمرارك في الاستخدام بعد نشر التعديل قبولاً به. تخضع هذه الشروط لقوانين الجمهورية الجزائرية الديمقراطية الشعبية، وتختص محاكمها بالنظر في النزاعات، دون الإخلال بحقوقك الإلزامية بموجب قانون بلد إقامتك.</p><h2 id=\"s13\">13. التواصل</h2><p>للاستفسارات: <a href=\"{{contact.email_link}}\">{{contact.email}}</a> — الموقع الرسمي <a href='https://WHSTO.com'>WHSTO.com</a>.</p>",
+    "en": "<div class=\"toc\"><a href=\"#s1\">1. Acceptance and eligibility</a><a href=\"#s2\">2. The service</a><a href=\"#s3\">3. Your account</a><a href=\"#s4\">4. Points and rewards</a><a href=\"#s5\">5. Campaigns and tasks</a><a href=\"#s6\">6. Subscriptions and payments</a><a href=\"#s7\">7. Acceptable use</a><a href=\"#s8\">8. Advertising</a><a href=\"#s9\">9. Intellectual property</a><a href=\"#s10\">10. Disclaimer and limitation of liability</a><a href=\"#s11\">11. Termination</a><a href=\"#s12\">12. Changes and governing law</a><a href=\"#s13\">13. Contact us</a></div><h2 id=\"s1\">1. Acceptance and eligibility</h2><p>These terms govern your use of the <b>TIKBOZ</b> app (the \"App\") operated by <b>WHSTO</b>. By using the App or creating an account you agree to them and to the <a href='/tikboz/privacy/'>Privacy Policy</a>. You must be at least 13 years old (or the legal age in your country) and legally able to agree.</p><h2 id=\"s2\">2. The service</h2><p>The App lets you complete engagement tasks to earn points, create engagement campaigns using points, use the lucky wheel, rewards and levels, and buy VIP subscriptions and point packages. We may add, change or stop features, and benefits, prices and available payment methods may vary over time, by country and by administrator settings.</p><p><b>The App is independent and not affiliated with TikTok</b> or endorsed or sponsored by any social platform.</p><h2 id=\"s3\">3. Your account</h2><p>You are responsible for the accuracy of your information, the confidentiality of your password and all activity under your account. One account per person is allowed; creating multiple accounts to exploit welcome or referral rewards is prohibited. We may refuse registration or suspend or ban an account that violates these terms.</p><h2 id=\"s4\">4. Points and rewards</h2><p>Points, rewards, the lucky wheel and levels are virtual items inside the App that <b>have no cash value</b> and cannot be exchanged for money or transferred outside the App. Lucky-wheel results are decided by our servers and we do not guarantee any particular prize. We may change point values, rewards and campaign prices, and correct any balance resulting from an error, manipulation or exploit.</p><h2 id=\"s5\">5. Campaigns and tasks</h2><p>You are responsible for the content and links in your campaigns and for having the right to promote them; unlawful content or content violating the relevant platform's rules is prohibited. We <b>do not guarantee</b> any number of followers, likes, views, comments or any particular result, and results may be affected by decisions of third-party platforms. When doing tasks you must follow the task instructions and the relevant platform's terms; cheating, bots or fake accounts are prohibited.</p><h2 id=\"s6\">6. Subscriptions and payments</h2><p>VIP subscriptions and point packages are offered at the prices and with the benefits shown in the App at purchase time. <b>Purchases through Google Play</b> are subject to Google's terms and its refund and cancellation policies, and renewing subscriptions are managed from your Google Play account. <b>Manual payments</b> (where available) are reviewed by administrators and may be approved or rejected depending on verification; points or subscriptions are not added before approval. Digital purchases are final once delivered, except where law or store policy requires otherwise. Paying with stolen means or fraud is prohibited and leads to a ban and cancellation of the order.</p><h2 id=\"s7\">7. Acceptable use</h2><p>You must not: break the law or others' rights, cheat or manipulate points, rewards or referrals, exploit vulnerabilities, reverse-engineer or attempt to hack the App or servers, submit abusive or misleading content, or abuse support or reporting. We may cancel points and suspend violating accounts.</p><h2 id=\"s8\">8. Advertising</h2><p>The App shows ads (including optional rewarded ads). Artificial clicking or ad fraud is prohibited, and rewards are given for watching ads under the settings, not for clicking them.</p><h2 id=\"s9\">9. Intellectual property</h2><p>The App, its logo, name, design and software belong to or are licensed to WHSTO; you may not copy or distribute them without written permission. WHSTO grants you a limited, non-exclusive, non-transferable personal licence to use the App under these terms.</p><h2 id=\"s10\">10. Disclaimer and limitation of liability</h2><p>The App is provided \"as is\" and \"as available\" without warranties of any kind, and we do not guarantee uninterrupted or error-free operation. To the extent permitted by law, we are not liable for indirect or consequential loss, loss of profit or data, or for actions of third-party platforms (such as restricting an account or removing content). This does not affect any rights that cannot be waived by law.</p><h2 id=\"s11\">11. Termination</h2><p>You may stop using the App and request deletion of your account at any time (see the Privacy Policy). We may suspend or end access for violating these terms or for security or legal reasons. If terminated for your violation, points and subscriptions may be lost without compensation.</p><h2 id=\"s12\">12. Changes and governing law</h2><p>We may change these terms, and continued use after a change is published means you accept it. These terms are governed by the laws of the People's Democratic Republic of Algeria and its courts have jurisdiction over disputes, without prejudice to your mandatory rights under the law of your country of residence.</p><h2 id=\"s13\">13. Contact us</h2><p>For questions: <a href=\"{{contact.email_link}}\">{{contact.email}}</a> — official website <a href='https://WHSTO.com'>WHSTO.com</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "الشروط والأحكام — TIKBOZ | WHSTO",
+     "en": "Terms & Conditions — TIKBOZ | WHSTO"
+    },
+    "description": {
+     "ar": "الشروط والأحكام لتطبيق TIKBOZ",
+     "en": "Terms & Conditions — TIKBOZ"
+    }
+   }
+  }
+ }
+}

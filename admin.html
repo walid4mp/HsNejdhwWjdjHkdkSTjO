@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WHSTO — لوحة التحكم تحتاج خادم Node</title>
+<!--
+  This file is served ONLY by static hosts (GitHub Pages, cPanel…). When the Node server (server.js) runs, /admin is the real admin panel
+  (public/admin) and this file is never sent. It does three things: (1) asks the server whether it is the WHSTO server and, if so, forwards
+  to the panel; (2) otherwise explains exactly why the panel cannot work on a static host; (3) offers no fake login form.
+-->
+<style>
+:root{--bg:#040818;--card:#0d1330;--line:#232d63;--txt:#eaf0ff;--mut:#9aa7d6;--acc:#7c4dff;--acc2:#3b82f6;--ok:#2ee6a6;--err:#ff5d7a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 80% -10%,#1b2160 0,transparent 60%),var(--bg);color:var(--txt);font:15px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+main{width:100%;max-width:720px;background:linear-gradient(180deg,rgba(19,26,69,.85),rgba(13,19,48,.95));border:1px solid var(--line);border-radius:18px;padding:26px}
+h1{margin:0 0 6px;font-size:22px}
+.st{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:13px;margin:6px 0 16px}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.st.ok i{background:var(--ok)}.st.err i{background:var(--err)}.st.wait i{animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+ol{padding-inline-start:22px;margin:10px 0}li{margin:7px 0}
+code{direction:ltr;unicode-bidi:embed;background:#0a0f28;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mut);margin-top:14px;font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+a.b{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);color:var(--txt);text-decoration:none}
+a.b.p{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;font-weight:700}
+.en,.fr{display:none;direction:ltr;text-align:left}
+details{margin-top:14px;color:var(--mut)}summary{cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>🛠 لوحة تحكم WHSTO</h1>
+  <div id="st" class="st wait" role="status"><i></i><span id="stt">جارٍ فحص الخادم…</span></div>
+
+  <section id="why" hidden>
+    <p><b>هذا العنوان يقدّم ملفات ثابتة فقط</b> (مثل GitHub Pages)، ولوحة التحكم تحتاج خادم Node الخاص بالموقع (<code>server.js</code>) لتسجيل الدخول وحفظ التعديلات. لذلك لا يوجد هنا نموذج دخول: لا شيء يمكنه التحقق من كلمة المرور أو حفظ أي تغيير.</p>
+    <ol>
+      <li>انشر هذا المستودع على Render عبر <b>Blueprint</b> (الملف <code>render.yaml</code>) — الخطة <b>Starter</b> مع قرص دائم <code>/data</code>.</li>
+      <li>في Render ← Environment اكتب <code>ADMIN_EMAIL</code> و<code>ADMIN_PASSWORD</code> (كلمة مرور قوية، 10 أحرف فأكثر). لا تضعهما في أي ملف أو في GitHub.</li>
+      <li>وجّه نطاق <code>whsto.com</code> إلى خدمة Render (Settings ← Custom Domains، ثم سجل DNS الذي يعرضه Render).</li>
+      <li>افتح <code>/api/admin/health</code>: يجب أن يعود JSON يحوي <code>"server":"whsto"</code>. عندها يعمل <code>/admin</code> تلقائيًا.</li>
+    </ol>
+    <div class="note">الصفحات العامة في هذا المستودع نسخة ثابتة مولَّدة من المحتوى المنشور (<code>node scripts/export-static.js</code>). تعديلات لوحة التحكم الحية تُحفظ على خادم Node فقط، ولا تنعكس على الملفات الثابتة إلا بإعادة التصدير.</div>
+    <details>
+      <summary>English / Français</summary>
+      <p class="en" style="display:block"><b>This address serves static files only.</b> The admin panel needs the site's Node server (<code>server.js</code>) for sign-in and saving changes, so there is intentionally no login form here. Deploy the repository on Render (Blueprint, Starter plan + persistent disk), set <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> in the Render environment, point <code>whsto.com</code> to the service, then open <code>/api/admin/health</code> — it must return JSON containing <code>"server":"whsto"</code>.</p>
+      <p class="fr" style="display:block"><b>Cette adresse ne sert que des fichiers statiques.</b> Le panneau d'administration nécessite le serveur Node du site (<code>server.js</code>) pour la connexion et l'enregistrement : il n'y a donc volontairement aucun formulaire ici. Déployez le dépôt sur Render (Blueprint, offre Starter + disque persistant), définissez <code>ADMIN_EMAIL</code> et <code>ADMIN_PASSWORD</code> dans l'environnement Render, faites pointer <code>whsto.com</code> vers le service, puis ouvrez <code>/api/admin/health</code> : la réponse JSON doit contenir <code>"server":"whsto"</code>.</p>
+    </details>
+  </section>
+
+  <div class="row"><a class="b" href="/">← الموقع</a><a class="b p" id="go" href="/admin/" hidden>فتح لوحة التحكم</a></div>
+</main>
+<script>
+(function () {
+  var st = document.getElementById('st'), tx = document.getElementById('stt'), why = document.getElementById('why'), go = document.getElementById('go');
+  function bad(msg) { st.className = 'st err'; tx.textContent = msg; why.hidden = false; }
+  var done = false;
+  var timer = setTimeout(function () { if (!done) bad('لا يوجد خادم WHSTO يجيب على هذا العنوان'); }, 6000);
+  fetch('/api/admin/health', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      done = true; clearTimeout(timer);
+      if (j && j.server === 'whsto') { st.className = 'st ok'; tx.textContent = 'خادم WHSTO يعمل — جارٍ فتح اللوحة…'; go.hidden = false; location.replace('/admin/'); }
+      else bad('الاستجابة ليست من خادم WHSTO');
+    })
+    .catch(function () { done = true; clearTimeout(timer); bad('لا يوجد خادم WHSTO يجيب على هذا العنوان (يُقدَّم هنا ملفات ثابتة فقط)'); });
+})();
+</script>
+<noscript><p style="text-align:center;color:#9aa7d6">يلزم تفعيل JavaScript. / JavaScript is required.</p></noscript>
+</body>
+</html>

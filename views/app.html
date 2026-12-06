@@ -1,0 +1,12 @@
+<section class="ah"><div class="wrap grid"><div class="pv" data-if="app.pv"><img src="{{app.pv}}" alt="{{app.name}}" style="{{app.pv_style}}"></div>
+<div class="txt"><img class="ic" src="{{app.icon}}" alt="{{app.name}}" data-if="app.icon">
+<span class="st" data-if="app.status_ar" style="position:static;display:inline-block;margin-bottom:10px"><span class="ar" data-k="app.ah.t01">{{app.status_ar}}</span><span class="en" data-k="app.ah.t01">{{app.status_en}}</span></span>
+<h1>{{app.name}}</h1><div class="sub" data-if="app.sub_ar" style="margin-top:8px"><span class="ar" data-k="app.ah.t02">{{app.sub_ar}}</span><span class="en" data-k="app.ah.t02">{{app.sub_en}}</span></div>
+<p class="lead" data-if="app.desc_ar"><span class="ar" data-k="app.ah.t03">{{app.desc_ar}}</span><span class="en" data-k="app.ah.t03">{{app.desc_en}}</span></p>
+<div class="ctas"><!--@app.buttons--></div></div></div></section>
+<!--@app.features-->
+<!--@app.shots-->
+<!--@app.video-->
+<!--@app.legal-->
+<section class="sec" data-if="app.note_ar"><div class="wrap"><p class="note"><span class="ar" data-k="app.sec.t01">{{app.note_ar}}</span><span class="en" data-k="app.sec.t01">{{app.note_en}}</span></p></div></section>
+<div class="wrap" style="margin-top:6px"><div class="ctas"><!--@btns:app.bottom--></div></div>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /preview/
+Disallow: /dl/
+Sitemap: https://whsto.com/sitemap.xml

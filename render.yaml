@@ -1,0 +1,30 @@
+# WHSTO — موقع + لوحة تحكم على Render (Blueprint)
+# لا أسرار في هذا الملف: ADMIN_EMAIL / ADMIN_PASSWORD تُكتبان في لوحة Render فقط (sync:false).
+services:
+  - type: web
+    name: whsto-site
+    runtime: node
+    plan: starter            # القرص الدائم (Persistent Disk) غير متاح في الخطة المجانية
+    buildCommand: npm install --omit=dev   # الاعتمادية الوحيدة اختيارية (geoip-lite لإحصاء الدول/المدن)
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: whsto-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+      - key: SITE_URL
+        value: https://whsto.com
+      - key: ADMIN_EMAIL
+        sync: false          # بريد دخول المالك — اكتبه في لوحة Render
+      - key: ADMIN_PASSWORD
+        sync: false          # كلمة مرور قوية (10 أحرف فأكثر) — اكتبها في لوحة Render، لا تضعها في GitHub
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,18 @@
+<main class="wrap"><div class="legal" style="max-width:980px"><h1><span class="ar" data-k="contact.main.t01">تواصل معنا</span><span class="en" data-k="contact.main.t01">Contact us</span></h1><p class="meta"><span class="ar" data-k="contact.main.t02">اختر القناة الأنسب أو أرسل لنا رسالة مباشرة.</span><span class="en" data-k="contact.main.t02">Pick the channel you prefer or send us a message.</span></p>
+<div class="cts" id="channels">
+<a class="ct" data-if="contact.whatsapp" href="{{contact.whatsapp_link}}" target="_blank" rel="noopener"><div class="e">💬</div><b>WhatsApp</b><span>{{contact.whatsapp_display}}</span></a>
+<a class="ct" data-if="contact.tiktok" href="{{contact.tiktok}}" target="_blank" rel="noopener"><div class="e">🎵</div><b>TikTok</b><span>{{contact.tiktok_handle}}</span></a>
+<a class="ct" data-if="contact.email" href="{{contact.email_link}}"><div class="e">✉️</div><b><span class="ar" data-k="contact.main.t03">البريد الإلكتروني</span><span class="en" data-k="contact.main.t03">Email</span></b><span>{{contact.email}}</span></a>
+<a class="ct" data-if="contact.instagram" href="{{contact.instagram}}" target="_blank" rel="noopener"><div class="e">📷</div><b>Instagram</b><span>{{contact.instagram_handle}}</span></a>
+<a class="ct" data-if="contact.facebook" href="{{contact.facebook}}" target="_blank" rel="noopener"><div class="e">👥</div><b>Facebook</b><span>{{contact.facebook_handle}}</span></a>
+</div>
+<h2><span class="ar" data-k="contact.main.t04">أرسل رسالة</span><span class="en" data-k="contact.main.t04">Send a message</span></h2>
+<form id="cf" class="cform" novalidate autocomplete="on">
+<label><span class="ar" data-k="contact.main.t05">الاسم</span><span class="en" data-k="contact.main.t05">Name</span><input name="name" maxlength="80" required autocomplete="name"></label>
+<label><span class="ar" data-k="contact.main.t06">البريد الإلكتروني</span><span class="en" data-k="contact.main.t06">Email</span><input name="email" type="email" maxlength="120" required autocomplete="email"></label>
+<label><span class="ar" data-k="contact.main.t07">الرسالة</span><span class="en" data-k="contact.main.t07">Message</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit"><span class="ar" data-k="contact.main.t08">إرسال</span><span class="en" data-k="contact.main.t08">Send</span></button>
+<p class="cf-msg" id="cfm" role="status" data-ok-ar="تم إرسال رسالتك. شكرًا لك!" data-ok-en="Your message was sent. Thank you!" data-err-ar="تعذّر الإرسال، حاول لاحقًا." data-err-en="Could not send, please try later."></p></form>
+<div class="ctas" style="margin-top:18px"><!--@btns:contact.main--></div></div></main>
+<script src="/js/contact.js" defer></script>

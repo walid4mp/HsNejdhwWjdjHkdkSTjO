@@ -1,0 +1,17 @@
+{
+  "name": "whsto-site",
+  "version": "3.0.0",
+  "private": true,
+  "description": "WHSTO website + admin panel. Zero required dependencies: the server uses only node:http and friends.",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/run-tests.js",
+    "export-static": "node scripts/export-static.js",
+    "i18n:check": "node scripts/i18n-keys.js"
+  },
+  "optionalDependencies": {
+    "geoip-lite": "^1.4.10"
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>WHSTO — لوحة التحكم</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="boot" class="boot">
+  <img src="/assets/img/whsto-mark.png" alt="WHSTO" width="84" height="48">
+  <p class="boot-load">جاري تحميل لوحة التحكم… / Loading…</p>
+  <p class="boot-fail">إذا بقيت هذه الرسالة ظاهرة فالسكربتات لم تُحمَّل: تأكد أن الموقع يعمل على خادم Node (وليس استضافة ملفات ثابتة) وأن <code dir="ltr">/admin/js/main.js</code> يُفتح، ثم افتح <a href="/api/admin/health" dir="ltr">/api/admin/health</a> للتشخيص.<br>If this message stays, the scripts did not load: the admin needs the Node server (static hosting cannot run it). Check <a href="/api/admin/health" dir="ltr">/api/admin/health</a>.</p>
+</div>
+<noscript><p class="boot-fail show">يلزم تفعيل JavaScript لاستخدام لوحة التحكم. / JavaScript is required.</p></noscript>
+<script src="/admin/js/core.js" defer></script>
+<script src="/admin/js/ui.js" defer></script>
+<script src="/admin/js/v-dashboard.js" defer></script>
+<script src="/admin/js/v-apps.js" defer></script>
+<script src="/admin/js/v-content.js" defer></script>
+<script src="/admin/js/v-ops.js" defer></script>
+<script src="/admin/js/v-admin.js" defer></script>
+<script src="/admin/js/i18n.js" defer></script>
+<script src="/admin/js/i18n-b.js" defer></script>
+<script src="/admin/js/i18n-c.js" defer></script>
+<script src="/admin/js/main.js" defer></script>
+</body>
+</html>
