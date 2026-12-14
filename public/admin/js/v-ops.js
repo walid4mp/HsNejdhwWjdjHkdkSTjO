@@ -25,6 +25,13 @@
       prog.classList.add('hidden'); A.toast(t('انتهى الرفع')); setTimeout(() => A.render(), 1200);
     });
     root.appendChild(U.head(t('مكتبة الوسائط'), canW ? U.btn('⬆ ' + t('رفع ملفات'), () => fi.click(), 'pri') : null, fi));
+    if (A.can('media:write')) {
+      const st = await json('GET', '/api/admin/storage').catch(() => null);
+      if (st) root.appendChild(U.card('☁️ ' + t('التخزين'), st.r2.enabled
+        ? h('div', { class: 'list-c' }, h('p', null, U.chip('Cloudflare R2 ✓', 'ok'), ' ', h('span', { class: 'muted', dir: 'ltr', text: st.r2.publicUrl })), h('p', { class: 'hint', text: t('كل ملف يُرفع يُحفظ في R2 أيضًا، وتستخدم صفحات الموقع رابطه العام.') }),
+          A.can('storage:test') ? h('div', { class: 'quick' }, U.btn('🧪 ' + t('اختبار R2 (رفع، قراءة، حذف)'), async ev => { const b = ev.currentTarget; b.disabled = true; try { const r = await json('POST', '/api/admin/storage/test'); A.toast(r.ok ? t('نجح اختبار R2: الرفع والقراءة العامة والحذف') : t('فشل اختبار R2') + ': ' + (r.error || '') + ' (write ' + (r.write ? '✓' : '✗') + ', read ' + (r.publicRead ? '✓' : '✗') + ', delete ' + (r.delete ? '✓' : '✗') + ')', r.ok ? 'ok' : 'err'); } catch (e) { A.err(e); } b.disabled = false; }, 'sm')) : null)
+        : h('div', { class: 'list-c' }, h('p', null, U.chip(t('تخزين محلي على الخادم'), 'mut')), h('p', { class: 'hint', text: t('R2 غير مُعدّ. الملفات المرفوعة لا تظهر على whsto.com (GitHub Pages) إلا بعد نشر الموقع. لتفعيل R2 اضبط: {v}', { v: (st.r2.missing || []).join(', ') }) }))));
+    }
     root.appendChild(h('p', { class: 'hint', text: t('الصور: JPG/PNG/WebP/GIF — الفيديو: MP4/WebM — التطبيقات: APK. يُفحص محتوى كل ملف (لا يكفي الامتداد) ويُعطى اسمًا آمنًا. لا يُحذف ملف مستخدم في المحتوى.') }));
     root.appendChild(prog); root.appendChild(log);
     root.appendChild(U.tabs([{ id: '', label: t('الكل') }, { id: 'image', label: t('صور') }, { id: 'video', label: t('فيديو') }, { id: 'apk', label: 'APK' }], tab, id => '#/media' + (id ? '?k=' + id : '')));
@@ -50,20 +57,41 @@
   A.diffRow = diffRow;
   A.route('/publish', async () => {
     const [ch, vs] = await Promise.all([json('GET', '/api/admin/changes'), json('GET', '/api/admin/versions')]);
-    const canP = A.can('content:publish'), canR = A.can('versions:restore'), canB = A.can('users:manage');
+    const canP = A.can('content:publish'), canR = A.can('versions:restore'), canB = A.can('backup:export'), canD = A.can('deploy:run');
+    const dep = await json('GET', '/api/admin/deploy' + (canD ? '?pages=1' : '')).catch(() => null);
     const root = h('div', { class: 'page' }, U.head(t('النشر والنسخ'), U.btn('👁 ' + t('معاينة المسودة'), () => U.open('/preview/'), ''), h('a', { class: 'btn', href: '/', target: '_blank', rel: 'noopener' }, '🌐 ' + t('الموقع المنشور'))));
     if (ch.dirty) root.appendChild(h('div', { class: 'banner warn' }, h('span', { text: '✏️ ' + t('توجد تغييرات غير منشورة. الزوار لا يرونها حتى تضغط «نشر الآن».') }),
       canP ? h('div', { class: 'banner-a' }, U.btn('🚀 ' + t('نشر الآن'), publish, 'sm pri'), U.btn(t('تجاهل المسودة'), discard, 'sm danger')) : null));
     else root.appendChild(h('div', { class: 'banner ok' }, '✅ ' + t('المسودة مطابقة للموقع المنشور.') + (vs.publishedAt ? ' ' + t('آخر نشر') + ': ' + A.fmtTime(vs.publishedAt) : '')));
     async function publish() {
       const ok = await A.confirm(t('سيُنشر {n} تغيير(ات) للزوار فورًا. تُحفظ نسخة من الحالة الحالية للتراجع عند الحاجة. متابعة؟', { n: ch.items.length }), { ok: t('نشر الآن') });
-      if (!ok) return; try { const r = await json('POST', '/api/admin/publish', { confirm: true }); A.toast(t('تم النشر — التغييرات ظاهرة الآن للزوار')); A.render(); return r; } catch (e) { A.err(e); }
+      if (!ok) return; try { const r = await json('POST', '/api/admin/publish', { confirm: true }); A.toast(r.deploy === 'started' ? t('تم النشر، وبدأ رفع الموقع إلى GitHub Pages') : t('تم النشر — التغييرات ظاهرة الآن للزوار')); A.render(); return r; } catch (e) { A.err(e); }
     }
     async function discard() {
       const ok = await A.confirm(t('ستُحذف كل التغييرات غير المنشورة ويعود المحرر إلى النسخة المنشورة. لا يمكن التراجع. متابعة؟'), { danger: true, ok: t('تجاهل المسودة') });
       if (!ok) return; try { await json('POST', '/api/admin/discard', { confirm: true }); A.toast(t('تم تجاهل المسودة')); A.render(); } catch (e) { A.err(e); }
     }
     if (ch.items.length) root.appendChild(U.card(t('التغييرات غير المنشورة'), h('div', { class: 'diff' }, ch.items.map(diffRow)), ch.items.length >= 40 ? h('p', { class: 'hint', text: t('تُعرض أول 40 تغييرًا فقط.') }) : null));
+
+    // GitHub Pages: the public whsto.com is a static copy of the PUBLISHED content, committed to the repository by this server
+    if (dep) {
+      const l = dep.last; const body = h('div', { class: 'list-c' });
+      if (!dep.enabled) body.append(h('p', { class: 'muted', text: t('النشر إلى GitHub Pages غير مُعدّ على هذا الخادم، لذلك لا يتغيّر whsto.com من هنا.') }),
+        h('p', { class: 'hint', text: t('اضبط على الخادم: {v} (رمز GitHub دقيق الصلاحيات لهذا المستودع فقط، بصلاحية Contents: Read and write).', { v: (dep.missing || ['GITHUB_REPO', 'GITHUB_TOKEN']).join(', ') }) }));
+      else {
+        body.append(h('dl', { class: 'kv' }, [[t('المستودع'), dep.repo + ' @ ' + dep.branch], [t('نشر تلقائي بعد كل نشر'), dep.auto ? t('نعم') : t('لا')], [t('آخر نشر'), l ? A.fmtTime(l.at) : '—'],
+          [t('النتيجة'), l ? (l.ok ? (l.changed ? t('تم: {n} ملف مرفوع، {d} محذوف', { n: l.uploaded, d: l.deleted }) : t('لا تغييرات — الموقع مطابق')) : t('فشل') + ': ' + (l.error || '')) : '—'],
+          [t('الإيداع'), l && l.commit ? l.commit.slice(0, 12) : '—'], [t('حالة بناء GitHub Pages'), dep.pages ? (dep.pages.status || '—') + (dep.pages.commit ? ' · ' + String(dep.pages.commit).slice(0, 7) : '') : '—']].map(r => [h('dt', { text: r[0] }), h('dd', { dir: 'auto', text: r[1] })])));
+        if (dep.running) body.appendChild(h('p', { class: 'banner info', text: '⏳ ' + t('النشر جارٍ الآن…') }));
+        if (canD) body.appendChild(h('div', { class: 'quick' }, U.btn('🚀 ' + t('نشر الموقع إلى GitHub Pages'), async ev => {
+          const b = ev.currentTarget;
+          const ok = await A.confirm(t('سيُبنى الموقع من المحتوى المنشور (وليس المسودة) ويُرفع إلى {r} فرع {b}. يحتفظ GitHub بكل إيداع سابق، فيمكن التراجع بإعادة نشر نسخة سابقة. متابعة؟', { r: dep.repo, b: dep.branch }), { ok: t('نشر') });
+          if (!ok) return; b.disabled = true;
+          try { const r = await json('POST', '/api/admin/deploy', { confirm: true }); A.toast(r.changed ? t('تم الرفع إلى GitHub Pages. يظهر التحديث على whsto.com خلال دقيقة أو دقيقتين.') : t('لا تغييرات — الموقع مطابق')); A.render(); } catch (e) { A.err(e); b.disabled = false; }
+        }, 'pri')));
+      }
+      root.appendChild(U.card('🌐 ' + t('النشر إلى GitHub Pages'), body));
+    }
 
     // embedded preview
     const pv = h('div', { class: 'hidden' }); const frame = h('iframe', { class: 'pvframe', title: t('معاينة'), src: 'about:blank' });

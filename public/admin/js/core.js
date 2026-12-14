@@ -67,7 +67,8 @@
     const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : {}; } catch (e) { /* not JSON */ }
     if (r.ok && j) return j;
     const err = new Error((j && j.error) ? A.tErr(j.error) : (t('خطأ') + ' ' + r.status)); err.status = r.status; err.data = j || {};
-    if (r.status === 401 && A.onAuthLost && path !== '/api/admin/login') A.onAuthLost();
+    if (r.status === 401 && A.onAuthLost && !/^\/api\/admin\/login/.test(path)) A.onAuthLost();
+    if (r.status === 403 && j && j.code === '2fa-required' && A.on2faRequired) A.on2faRequired();
     throw err;
   };
   // Upload with progress (XMLHttpRequest, since fetch has no upload progress). Returns the JSON result.

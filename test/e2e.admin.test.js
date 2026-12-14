@@ -10,7 +10,7 @@
 //   3. invalid values are refused by the UI / the server and nothing is published
 //   4. the panel in AR / FR / EN: no console errors, no untranslated Arabic in the French and English screens
 //   5. a visitor's stored-XSS message is shown as TEXT in the panel
-//   6. a moderator's panel hides (and the router refuses) what the role may not do
+//   6. an analyst's panel hides (and the router refuses) what the role may not do
 //
 // Needs Playwright + Chromium. When they are not installed the tests are reported as SKIPPED — never as passed.
 //   NODE_PATH=$(npm root -g) npm test            # when playwright is installed globally
@@ -219,7 +219,7 @@ describe('admin panel in a real browser', { concurrency: false }, () => {
   it('AR / FR / EN: every main screen loads without console errors; no Arabic is left in the French and English screens', async t => {
     if (!browser) return t.skip(why);
     const srv = await start(); t.after(async () => { await srv.close(); srv.cleanup(); });
-    const ROUTES = ['/', '/apps', '/content', '/buttons', '/contact', '/news', '/media', '/publish', '/stats', '/messages', '/users', '/account'];
+    const ROUTES = ['/', '/apps', '/content', '/buttons', '/contact', '/news', '/media', '/publish', '/stats', '/messages', '/users', '/security', '/audit', '/account'];
     // Arabic that is CONTENT (button labels, app names, news… written by the owner in both languages and shown as such in lists) is fine;
     // Arabic that is not part of the stored content is interface text nobody translated.
     const known = [...new Set((JSON.stringify(srv.S.store.draft()) + JSON.stringify(srv.S.store.published())).match(/[؀-ۿ]+/g) || [])];
@@ -262,22 +262,30 @@ describe('admin panel in a real browser', { concurrency: false }, () => {
     assert.deepEqual(errs.filter(e => !/Content Security Policy/i.test(e)), [], 'no other errors'); await admin.close();
   });
 
-  it('a moderator sees only what the role allows, and the router refuses the rest (UI side of the roles matrix)', async t => {
+  it('an analyst sees only what the role allows, and the router refuses the rest (UI side of the roles matrix)', async t => {
     if (!browser) return t.skip(why);
     const srv = await start(); t.after(async () => { await srv.close(); srv.cleanup(); });
-    const o = await owner(srv); const MOD = { email: 'mod@example.test', password: 'Tr0ub4dor&3-long-mod' };
-    assert.equal((await o.post('/api/admin/users', { email: MOD.email, name: 'Mod', role: 'moderator', password: MOD.password })).status, 200);
-    const errs = []; const ctx = await adminCtx(); const page = await ctx.newPage(); watch(page, errs, 'moderator');
-    await signIn(page, srv.B, MOD);
+    const o = await owner(srv); const AN = { email: 'analyst@example.test', password: 'Tr0ub4dor&3-long-analyst' };
+    assert.equal((await o.post('/api/admin/users', { email: AN.email, name: 'Analyst', role: 'analyst', password: AN.password })).status, 200);
+    const errs = []; const ctx = await adminCtx(); const page = await ctx.newPage(); watch(page, errs, 'analyst');
+    await signIn(page, srv.B, AN);
     const nav = await page.$$eval('.side a[data-path]', a => a.map(x => x.dataset.path));
-    for (const p of ['/', '/stats', '/messages', '/account']) assert.ok(nav.includes(p), 'moderator menu has ' + p);
-    for (const p of ['/apps', '/content', '/buttons', '/contact', '/news', '/media', '/publish', '/audit', '/users']) assert.ok(!nav.includes(p), 'moderator menu must not have ' + p);
-    assert.equal(await page.locator('.pubchip').count(), 0, 'no publish chip for a moderator');
-    await page.evaluate(() => { location.hash = '#/contact'; }); await page.waitForFunction(() => /403/.test((document.querySelector('#main') || {}).textContent || ''), null, { timeout: 8000 });
-    assert.equal(await page.locator('#main input[type=email]').count(), 0, 'the contact form is not rendered');
-    await page.evaluate(() => { location.hash = '#/users'; }); await page.waitForFunction(() => /403/.test(document.querySelector('#main').textContent), null, { timeout: 8000 });
+    for (const p of ['/', '/stats', '/security', '/account']) assert.ok(nav.includes(p), 'analyst menu has ' + p);
+    for (const p of ['/messages', '/audit', '/users']) assert.ok(!nav.includes(p), 'analyst menu must not have ' + p);
+    // content is read-only: the screen renders, but without any save button
+    await page.evaluate(() => { location.hash = '#/contact'; }); await page.waitForSelector('#main input[type=email]');
+    assert.equal(await page.locator('#main .savebar').count(), 0, 'no save / publish bar for a read-only role');
+    // the statistics export is allowed for an analyst
+    await page.evaluate(() => { location.hash = '#/stats'; }); await page.waitForSelector('#main .kpis');
+    assert.equal(await page.locator('#main a[href^="/api/admin/stats/export.csv"]').count(), 1, 'CSV export link');
+    for (const h of ['#/users', '#/messages', '#/audit']) {
+      await page.evaluate(x => { location.hash = x; }, h); await page.waitForFunction(() => /403/.test(document.querySelector('#main').textContent), null, { timeout: 8000 });
+    }
     // the server says the same, whatever the screen shows
-    const c = await ctx.request.get(srv.B + '/api/admin/content'); assert.equal(c.status(), 403);
+    assert.equal((await ctx.request.get(srv.B + '/api/admin/messages')).status(), 403);
+    const me = await (await ctx.request.get(srv.B + '/api/admin/me')).json(); assert.equal(me.user.role, 'analyst');
+    const w = await ctx.request.put(srv.B + '/api/admin/site', { data: { contact: { email: 'x@example.test' } }, headers: { 'X-CSRF-Token': me.csrf, Origin: srv.B } });
+    assert.equal(w.status(), 403); assert.notEqual((await w.json()).code, 'csrf', 'refused for the role, not for a missing token');
     assert.deepEqual(errs.filter(e => !/\b403\b/.test(e)), [], 'no console errors other than the expected 403s'); await ctx.close();
   });
 });

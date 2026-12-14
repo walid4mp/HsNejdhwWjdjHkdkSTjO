@@ -6,7 +6,7 @@
   const CARD_CLASSES = [['def', 'افتراضي (بنفسجي/أزرق)'], ['tik', 'TIKBOZ (وردي/بنفسجي)'], ['soc', 'أخضر/أزرق'], ['kwn', 'ذهبي/بنفسجي'], ['sw', 'أخضر/ذهبي'], ['wr', 'أحمر/برتقالي']];
   const stateChip = s => (s === 'new' ? U.chip(t('جديد — لم يُنشر'), 'warn') : s === 'changed' ? U.chip(t('معدَّل — لم يُنشر'), 'warn') : U.chip(t('منشور'), 'ok'));
   const blank = () => ({
-    slug: '', url_mode: 'apps', name: '', tagline: { ar: '', en: '' }, sub: { ar: '', en: '' }, description: { ar: '', en: '' }, bullets: [], category: '', version: '',
+    slug: '', url_mode: 'apps', name: '', tagline: { ar: '', en: '' }, sub: { ar: '', en: '' }, description: { ar: '', en: '' }, bullets: [], category: { ar: '', en: '', fr: '' }, theme: { c1: '', c2: '' }, platforms: ['android'], website_url: '', version: '',
     status: { ar: '', en: '' }, icon: '', poster: '', card_image: '', og_image: '', screenshots: [], video: '', video_poster: '', apk_url: '', play_url: '',
     show_download: true, show: true, featured: false, order: 99, card_class: 'def', features: [], note: { ar: '', en: '' }, seo: { title: { ar: '', en: '' }, description: { ar: '', en: '' } }
   });
@@ -83,6 +83,16 @@
 
     // --- basics
     const slugIn = U.inp(a, 'slug', { dir: 'ltr', placeholder: 'my-app', autocapitalize: 'off', spellcheck: 'false' });
+    a.category = a.category && typeof a.category === 'object' ? a.category : { ar: a.category || '', en: a.category || '', fr: a.category || '' };
+    a.theme = Object.assign({ c1: '', c2: '' }, a.theme || {}); a.platforms = Array.isArray(a.platforms) ? a.platforms : [];
+    const PLATF = [['android', 'Android'], ['ios', 'iOS'], ['web', 'Web']];
+    const colorField = (label, k) => {
+      const pick = h('input', { type: 'color', 'aria-label': label }); pick.value = a.theme[k] || '#7029d9';
+      const txt = h('input', { type: 'text', dir: 'ltr', maxlength: 7, placeholder: t('تلقائي'), 'aria-label': label + ' (HEX)' }); txt.value = a.theme[k] || '';
+      pick.addEventListener('input', () => { a.theme[k] = pick.value; txt.value = pick.value; A.setDirty(true); });
+      txt.addEventListener('input', () => { const v = txt.value.trim(); a.theme[k] = /^#[0-9a-f]{6}$/i.test(v) ? v : ''; if (a.theme[k]) pick.value = v; A.setDirty(true); });
+      return U.field(label, h('div', { class: 'quick' }, pick, txt));
+    };
     const urlHint = h('small', { class: 'hint' });
     const drawUrl = () => { urlHint.textContent = t('عنوان الصفحة') + ': ' + (a.url_mode === 'root' ? '/' : '/apps/') + (a.slug || '…') + '/'; };
     slugIn.addEventListener('input', drawUrl);
@@ -90,10 +100,15 @@
     drawUrl();
     root.appendChild(U.card(t('البيانات الأساسية'),
       U.row(U.field(t('اسم التطبيق'), U.inp(a, 'name', { maxlength: 60 })), U.field(t('الرابط (slug)'), slugIn, isNew ? t('أحرف إنجليزية صغيرة وأرقام وشرطات.') : t('تغيير الرابط يُبقي القديم محوَّلًا (301) تلقائيًا.'))),
-      U.row(U.field(t('شكل الرابط'), modeSel, ''), U.field(t('التصنيف'), U.inp(a, 'category', { maxlength: 40 })), U.field(t('رقم الإصدار'), U.inp(a, 'version', { dir: 'ltr', maxlength: 20, placeholder: '1.0.0' }))),
+      U.row(U.field(t('شكل الرابط'), modeSel, ''), U.field(t('رقم الإصدار'), U.inp(a, 'version', { dir: 'ltr', maxlength: 20, placeholder: '1.0.0' }))),
       urlHint,
+      U.bi(t('التصنيف'), a, 'category', { ph: t('مثال: تواصل اجتماعي') }),
       U.bi(t('حالة التطبيق (شارة على البطاقة)'), a, 'status', { ph: t('مثال: متاح الآن') }),
       U.row(U.field(t('ألوان البطاقة'), U.sel(a, 'card_class', CARD_CLASSES.map(c => ({ v: c[0], l: t(c[1]) })))), U.field(t('الترتيب (رقم أصغر = أولًا)'), U.num(a, 'order', { min: 0, max: 999 }))),
+      U.row(colorField(t('لون العالم الأول'), 'c1'), colorField(t('لون العالم الثاني'), 'c2')),
+      h('p', { class: 'hint', text: t('ألوان «عالم» التطبيق في صفحة التطبيقات وصفحته الخاصة. اتركها فارغة لاستخدام ألوان البطاقة.') }),
+      U.row(U.field(t('الموقع الرسمي للتطبيق (اختياري)'), U.inp(a, 'website_url', { dir: 'ltr', type: 'url', placeholder: 'https://…' }))),
+      h('div', { class: 'checks', role: 'group', 'aria-label': t('المنصات') }, h('span', { class: 'lbl', text: t('المنصات') }), PLATF.map(([k, l]) => { const o = { on: (a.platforms || []).includes(k) }; return U.chk(o, 'on', l, v => { a.platforms = (a.platforms || []).filter(x => x !== k); if (v) a.platforms.push(k); }); })),
       h('div', { class: 'checks' }, U.chk(a, 'show', t('إظهار التطبيق في الموقع')), U.chk(a, 'featured', t('تطبيق مميز (يظهر أولًا)')), U.chk(a, 'show_download', t('إظهار زر تنزيل APK')))));
 
     // --- texts

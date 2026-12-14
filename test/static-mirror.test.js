@@ -13,7 +13,7 @@ const tmp = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'whsto-m-'));
 const walk = (dir, base = dir, out = []) => { if (!fs.existsSync(dir)) return out; for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p, base, out); else out.push(path.relative(base, p).split(path.sep).join('/')); } return out; };
 const norm = (rel, buf) => (rel === 'sitemap.xml' ? Buffer.from(buf.toString('utf8').replace(/<lastmod>[^<]*<\/lastmod>/g, '<lastmod>DATE</lastmod>')) : buf);
 const isText = rel => /\.(html|css|js|xml|txt|webmanifest|json|svg)$/i.test(rel);
-const PAGE_DIRS = ['apps', 'contact', 'legal', 'privacy', 'terms', 'tikboz', 'tikboost', 'admin'];
+const PAGE_DIRS = ['apps', 'about', 'news', 'services', 'support', 'contact', 'legal', 'privacy', 'terms', 'tikboz', 'tikboost', 'admin', 'en', 'fr'];
 
 let fresh = null;                                   // one export of the seed, shared by the read-only checks below
 const seedExport = async t => { if (!fresh) { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'whsto-seed-')); fresh = { out, written: await exportStatic({ out }) }; process.on('exit', () => fs.rmSync(out, { recursive: true, force: true })); } return fresh; };
@@ -56,7 +56,9 @@ test('every internal link, image, script, stylesheet and CSS url() in the mirror
     const html = fs.readFileSync(path.join(out, rel), 'utf8');
     for (const m of html.matchAll(/\s(?:href|src|poster)="([^"]*)"/g)) { const u = m[1]; if (!u.startsWith('/') || u.startsWith('//')) continue; if (!exists(u)) missing.push(rel + ' -> ' + u); }
     assert.ok(!/href="\/dl\//.test(html), rel + ': no counted-download link may remain in a static page unless it was rewritten');
-    assert.ok(/<link rel="canonical" href="https:\/\/whsto\.com\//.test(html), rel + ': canonical'); if (!/^tikboost\//.test(rel)) assert.ok(/<html lang="ar" dir="rtl">/.test(html), rel + ': language/direction (redirect stubs are checked in the previous test)');
+    if (rel !== '404.html') assert.ok(/<link rel="canonical" href="https:\/\/whsto\.com\//.test(html), rel + ': canonical');            // a 404 page declares no canonical URL
+    const lang = /^(en|fr)\//.test(rel) ? rel.slice(0, 2) : 'ar';
+    if (!/^tikboost\//.test(rel)) assert.ok(new RegExp('<html lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '"').test(html), rel + ': language/direction (redirect stubs are checked in the previous test)');
   }
   for (const rel of written.filter(f => f.endsWith('.css'))) for (const m of fs.readFileSync(path.join(out, rel), 'utf8').matchAll(/url\(\s*(['"]?)(\/[^)'"]+)\1\s*\)/g)) if (!exists(m[2])) missing.push(rel + ' -> ' + m[2]);
   assert.deepEqual(missing, [], 'dead internal references');

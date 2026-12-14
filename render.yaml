@@ -1,11 +1,15 @@
-# WHSTO — موقع + لوحة تحكم على Render (Blueprint)
-# لا أسرار في هذا الملف: ADMIN_EMAIL / ADMIN_PASSWORD تُكتبان في لوحة Render فقط (sync:false).
+# WHSTO Portal API — Render Blueprint (optional).
+# The public site stays on GitHub Pages (whsto.com, CNAME in the repo). This service only runs the admin panel
+# (/admin), the analytics beacon (/api/t), the contact form (/api/contact) and the deploy-to-Pages job.
+# Do NOT attach the whsto.com domain to this service. Give it its own host (e.g. the onrender.com URL or api.whsto.com),
+# then put that origin in the panel: Site settings → "Portal API URL", and publish.
+# No secrets in this file: every value marked sync:false is typed in the Render dashboard only.
 services:
   - type: web
-    name: whsto-site
+    name: whsto-portal-api
     runtime: node
-    plan: starter            # القرص الدائم (Persistent Disk) غير متاح في الخطة المجانية
-    buildCommand: npm install --omit=dev   # الاعتمادية الوحيدة اختيارية (geoip-lite لإحصاء الدول/المدن)
+    plan: starter            # a persistent disk needs a paid plan; without it every restart loses admin data
+    buildCommand: npm install --omit=dev   # the only dependency is optional (geoip-lite for countries)
     startCommand: node server.js
     healthCheckPath: /health
     autoDeploy: true
@@ -21,10 +25,35 @@ services:
       - key: DATA_DIR
         value: /data
       - key: SITE_URL
-        value: https://whsto.com
-      - key: ADMIN_EMAIL
-        sync: false          # بريد دخول المالك — اكتبه في لوحة Render
-      - key: ADMIN_PASSWORD
-        sync: false          # كلمة مرور قوية (10 أحرف فأكثر) — اكتبها في لوحة Render، لا تضعها في GitHub
+        value: https://whsto.com          # the public site (canonical URLs, CORS for the beacon / contact form)
+      - key: PUBLIC_SITE_ORIGINS
+        value: https://whsto.com,https://www.whsto.com
       - key: SESSION_SECRET
-        generateValue: true
+        generateValue: true               # also seals the 2FA secrets: keep it stable
+      - key: ADMIN_EMAIL
+        sync: false                       # first Super Admin (created once, on an empty data dir)
+      - key: ADMIN_PASSWORD
+        sync: false                       # strong password, 10+ characters; never commit it
+      - key: REQUIRE_2FA
+        value: super_admin,admin          # these roles must turn on two-step sign-in before using the panel
+      # GitHub Pages deploy (publish in the panel → commit the static site to the repo). Fine-grained token,
+      # this repository only, permission "Contents: read and write".
+      - key: GITHUB_REPO
+        value: walid4mp/HsNejdhwWjdjHkdkSTjO
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_AUTO_DEPLOY
+        value: "0"                        # 1 = every publish in the panel also deploys
+      # Cloudflare R2 media (optional): uploads also go to the bucket and pages use its public URL
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_PUBLIC_URL
+        sync: false

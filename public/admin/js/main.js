@@ -16,7 +16,8 @@
     { path: '/stats', ic: '📈', label: 'الإحصاءات', perm: 'stats:read' },
     { path: '/messages', ic: '📬', label: 'الرسائل', perm: 'messages:read', badge: 'unread' },
     { path: '/audit', ic: '🧾', label: 'سجل العمليات', perm: 'audit:read' },
-    { path: '/users', ic: '👥', label: 'المديرون', perm: 'users:manage' },
+    { path: '/users', ic: '👥', label: 'المستخدمون والأدوار', perm: 'users:manage' },
+    { path: '/security', ic: '🛡', label: 'الأمان والأجهزة' },
     { path: '/account', ic: '🔐', label: 'حسابي' }
   ];
   let state = { unread: 0, dirty: false, seen: 0, items: [] };
@@ -26,7 +27,7 @@
   document.addEventListener('click', e => { if (els.searchRes && !e.target.closest('.search')) els.searchRes.classList.add('hidden'); if (els.userPop && !e.target.closest('.usermenu')) els.userPop.classList.add('hidden'); if (els.bellPop && !e.target.closest('.bellwrap')) els.bellPop.classList.add('hidden'); });
   const removeBoot = () => { const b = document.getElementById('boot'); if (b) b.remove(); };
   const langSelect = cls => { const s = h('select', { 'aria-label': t('اللغة'), class: cls || '' }, [['ar', 'العربية'], ['fr', 'Français'], ['en', 'English']].map(l => h('option', { value: l[0], text: l[1] }))); s.value = A.lang; s.addEventListener('change', () => A.changeLang(s.value)); return h('div', { class: 'lang' }, s); };
-  const logo = (big) => h('div', { class: big ? 'login-logo' : 'side-h' }, h('img', { src: '/assets/img/whsto-mark.png', alt: 'WHSTO', width: 56, height: 32 }),
+  const logo = (big) => h('div', { class: big ? 'login-logo' : 'side-h' }, h('img', { src: '/assets/img/whsto-mark.svg', alt: 'WHSTO', width: 56, height: 32 }),
     big ? h('div', null, h('h1', { text: 'WHSTO' }), h('p', { text: t('لوحة التحكم') })) : h('div', null, h('b', { text: 'WHSTO' }), h('small', { text: t('لوحة التحكم') })));
 
   // ------------------------------------------------------------------ screens: diagnostics / setup / login
@@ -47,8 +48,9 @@
       if (!email.value.trim() || !pw.value) { err.textContent = t('أدخل البريد وكلمة المرور'); err.classList.remove('hidden'); return; }
       btn.disabled = true;
       try {
-        const r = await A.api('POST', '/api/admin/login', { email: email.value.trim(), password: pw.value }); A.csrf = r.csrf;
-        await loadMe(); showShell();
+        const r = await A.api('POST', '/api/admin/login', { email: email.value.trim(), password: pw.value });
+        if (r.twofa) { pw.value = ''; return showCode(r.ticket); }
+        A.csrf = r.csrf; await loadMe(); showShell();
       } catch (e) {
         pw.value = '';
         err.textContent = e.data && e.data.code === 'locked' ? t('محاولات كثيرة. أعد المحاولة بعد {m} دقيقة', { m: Math.ceil((e.data.retryAfter || 60) / 60) }) : e.message;
@@ -57,10 +59,34 @@
     });
     app.appendChild(h('div', { class: 'login' }, form)); email.focus();
   }
+  // second step: a 6-digit code from the authenticator app, or one of the single-use recovery codes
+  function showCode(ticket) {
+    screen = 'login'; A.clear(app);
+    const err = h('div', { class: 'login-err hidden', role: 'alert' });
+    const code = h('input', { type: 'text', name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', dir: 'ltr', maxlength: 11, required: true, class: 'otp', 'aria-label': t('رمز التحقق'), placeholder: '123456' });
+    const btn = h('button', { class: 'btn pri', type: 'submit' }, t('تحقق'));
+    const form = h('form', { class: 'login-box', novalidate: true }, logo(true),
+      h('div', { class: 'login-info', text: t('أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة، أو أحد رموز الاسترداد.') }), err,
+      U.field(t('رمز التحقق'), code), btn, h('a', { class: 'btn ghost', href: '#', on: { click: ev => { ev.preventDefault(); showLogin(); } } }, '← ' + t('رجوع')));
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault(); err.classList.add('hidden');
+      const v = code.value.replace(/\s+/g, ''); if (v.length < 6) { err.textContent = t('أدخل رمز التحقق'); err.classList.remove('hidden'); return; }
+      btn.disabled = true;
+      try {
+        const r = await A.api('POST', '/api/admin/login/2fa', { ticket, code: v }); A.csrf = r.csrf;
+        await loadMe(); showShell(); if (/^[a-z0-9]{5}-[a-z0-9]{5}$/i.test(v)) A.toast(t('استُخدم رمز استرداد. أنشئ رموزًا جديدة من «الأمان والأجهزة» إذا قاربت على النفاد.'));
+      } catch (e) {
+        if (e.data && (e.data.code === 'ticket' || e.data.code === 'locked')) return showLogin(e.message);
+        code.value = ''; err.textContent = e.message; err.classList.remove('hidden'); btn.disabled = false; code.focus();
+      }
+    });
+    app.appendChild(h('div', { class: 'login' }, form)); code.focus();
+  }
   async function loadMe() { const me = await A.api('GET', '/api/admin/me'); A.me = me; A.csrf = me.csrf; return me; }
 
   // ------------------------------------------------------------------ shell
-  function visibleNav() { return NAV.filter(n => n.sep || !n.perm || A.can(n.perm)); }
+  function visibleNav() { if (A.me && A.me.must2fa) return NAV.filter(n => n.path === '/security' || n.path === '/account'); return NAV.filter(n => n.sep || !n.perm || A.can(n.perm)); }
+  A.on2faRequired = () => { if (A.me) A.me.must2fa = true; if (screen === 'shell' && location.hash !== '#/security') { showShell(); } };
   A.markNav = path => {
     if (!els.nav) return;
     let best = null;
@@ -100,7 +126,7 @@
     els.search.addEventListener('keydown', e => { if (e.key === 'Escape') { els.searchRes.classList.add('hidden'); els.search.blur(); } });
 
     // publish chip
-    els.chip = A.can('content:read') ? h('a', { class: 'pubchip clean', href: '#/publish' }, h('span', { class: 'i', text: '✅' }), h('span', { class: 't', text: t('منشور') })) : null;
+    els.chip = A.can('content:read') && !A.me.must2fa ? h('a', { class: 'pubchip clean', href: '#/publish' }, h('span', { class: 'i', text: '✅' }), h('span', { class: 't', text: t('منشور') })) : null;
     // bell
     els.bellN = h('span', { class: 'bell-n hidden' }); els.bellPop = h('div', { class: 'pop hidden' });
     els.bell = h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('التنبيهات'), on: { click: e => { e.stopPropagation(); els.userPop.classList.add('hidden'); drawBell(); els.bellPop.classList.toggle('hidden'); } } }, '🔔', els.bellN);
@@ -112,7 +138,8 @@
     const top = h('header', { class: 'top' }, els.burger, h('div', { class: 'search' }, els.search, els.searchRes), h('div', { class: 'top-r' }, els.chip, h('div', { class: 'bellwrap' }, els.bell, els.bellPop), langSelect(), h('div', { class: 'usermenu' }, els.userBtn, els.userPop)));
     const main = h('main', { id: 'main', tabindex: '-1' });
     app.appendChild(h('div', { class: 'shell' }, els.side, els.scrim, h('div', { class: 'wrap' }, top, main)));
-    if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/');
+    if (A.me.must2fa) history.replaceState(null, '', '#/security');
+    else if (!location.hash || location.hash === '#') history.replaceState(null, '', '#/');
     A.noteHash(); A.render(); refreshState(); startPolling();
   }
 
@@ -141,6 +168,7 @@
   }
   async function refreshState() {
     if (!A.me) return;
+    if (A.me.must2fa) return;
     try { const r = await A.api('GET', '/api/admin/notifications'); state = { unread: r.unread || 0, dirty: !!r.dirty, seen: r.seen || 0, items: r.items || [] }; drawChip(); drawBadges(); } catch (e) { /* session errors are handled by onAuthLost */ }
   }
   A.refreshState = refreshState; A.refreshBell = refreshState;
@@ -165,7 +193,7 @@
     try { const r = await fetch('/api/admin/health', { credentials: 'same-origin', headers: { Accept: 'application/json' } }); health = await r.json(); } catch (e) { health = null; }
     if (!health || health.server !== 'whsto') {
       return fatal(t('الخادم لا يستجيب كخادم WHSTO'), t('هذه الصفحة تعمل فقط على خادم Node الخاص بالموقع (وليس على استضافة ملفات ثابتة مثل GitHub Pages).'),
-        [t('انشر مجلد الموقع على خدمة تشغّل Node (مثل Render) باستخدام node server.js'), t('وجّه نطاق whsto.com إلى تلك الخدمة (سجل DNS)'), t('افتح /api/admin/health يجب أن يعود JSON فيه "server":"whsto"')]);
+        [t('شغّل خادم Portal API (node server.js) على خدمة تدعم Node، بنطاق فرعي خاص به وليس whsto.com'), t('افتح لوحة التحكم من عنوان ذلك الخادم: /admin/'), t('افتح /api/admin/health يجب أن يعود JSON فيه "server":"whsto"')]);
     }
     if (health.needsSetup) {
       return fatal(t('لم يُنشأ حساب المالك بعد'), t('اضبط المتغيرات التالية في إعدادات الخادم (Environment) ثم أعد تشغيله. لا تضع كلمة المرور في أي ملف.'),

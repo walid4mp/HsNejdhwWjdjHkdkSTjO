@@ -20,10 +20,10 @@
   U.sel = (obj, path, options, attrs) => { const el = h('select', attrs || {}, options.map(o => h('option', { value: o.v, text: o.l }))); el.value = A.get(obj, path) == null ? options[0].v : A.get(obj, path); el.addEventListener('change', () => { A.set(obj, path, el.value); mark(); }); return el; };
   U.chk = (obj, path, label, onChange) => { const el = h('input', { type: 'checkbox' }); el.checked = !!A.get(obj, path); el.addEventListener('change', () => { A.set(obj, path, el.checked); mark(); if (onChange) onChange(el.checked); }); return h('label', { class: 'switch' }, el, h('span', { class: 'sw' }), h('span', { text: label })); };
   U.color = (obj, path) => { const el = h('input', { type: 'color' }); el.value = A.get(obj, path) || '#000000'; el.addEventListener('input', () => { A.set(obj, path, el.value); mark(); }); return el; };
-  // Arabic + English pair
+  // Arabic + English + French (an empty French field falls back to English on the site, with a notice)
   U.bi = (label, obj, path, { area, rows, ph } = {}) => {
     const mk = l => (area ? U.txt(obj, path + '.' + l, { rows: rows || 3, dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: ph || '' }) : U.inp(obj, path + '.' + l, { dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: ph || '' }));
-    return h('div', { class: 'fld bi' }, h('span', { class: 'lbl', text: label }), h('div', { class: 'bi-g' }, h('div', null, h('small', { class: 'tag', text: 'AR' }), mk('ar')), h('div', null, h('small', { class: 'tag', text: 'EN' }), mk('en'))));
+    return h('div', { class: 'fld bi' }, h('span', { class: 'lbl', text: label }), h('div', { class: 'bi-g' }, h('div', null, h('small', { class: 'tag', text: 'AR' }), mk('ar')), h('div', null, h('small', { class: 'tag', text: 'EN' }), mk('en')), h('div', null, h('small', { class: 'tag', text: 'FR' }), mk('fr'))));
   };
 
   // --- table ---

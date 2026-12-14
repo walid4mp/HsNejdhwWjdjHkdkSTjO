@@ -1,10 +1,13 @@
 {
  "name": "WHSTO",
  "short_name": "WHSTO",
+ "description": "Innovate • Create • Inspire",
  "start_url": "/",
+ "lang": "ar",
+ "dir": "rtl",
  "display": "standalone",
- "background_color": "#040818",
- "theme_color": "#040818",
+ "background_color": "#090b16",
+ "theme_color": "#090b16",
  "icons": [
   {
    "src": "/assets/img/favicon-192.png",

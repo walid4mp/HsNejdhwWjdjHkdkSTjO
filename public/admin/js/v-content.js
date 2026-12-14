@@ -31,7 +31,10 @@
       tile('#/content/texts/home', '🏠', t('نصوص الصفحة الرئيسية'), t('العناوين والفقرات والأزرار في كل أقسام الصفحة الرئيسية')),
       tile('#/content/texts/global', '🧭', t('الرأس والتذييل'), t('روابط القائمة العلوية ونصوص التذييل')),
       tile('#/content/texts/contact', '☎️', t('نصوص صفحة التواصل'), t('عناوين وبطاقات صفحة التواصل ونموذج الرسائل')),
-      tile('#/content/texts/app', '📱', t('قالب صفحة التطبيق'), t('النصوص المشتركة في صفحات التطبيقات (عناوين الأقسام…)')),
+      tile('#/content/texts/apps', '🪐', t('كون التطبيقات وصفحات التطبيقات'), t('النصوص المشتركة في صفحة التطبيقات وصفحة كل تطبيق')),
+      tile('#/content/texts/about', 'ℹ️', t('من نحن'), t('الرؤية والرسالة والقيم ومجالات العمل')),
+      tile('#/content/texts/services', '🛠', t('الخدمات'), t('بطاقات الخدمات ونص الشراكة')),
+      tile('#/content/texts/support', '🛟', t('الدعم'), t('الأسئلة الشائعة وقنوات الدعم')),
       tile('#/content/texts/legal', '📜', t('صفحة السياسات'), t('عنوان صفحة السياسات والروابط')),
       tile('#/content/docs', '🔒', t('الخصوصية والشروط'), t('تحرير سياسة الخصوصية والشروط للموقع ولكل تطبيق')),
       tile('#/content/site', '🎨', t('المظهر والأقسام'), t('الألوان وترتيب أقسام الصفحة الرئيسية وشريط الأرقام وفيديو العرض')),
@@ -44,10 +47,10 @@
   }, 'content:read');
 
   // ------------------------------------------------------------------ texts (slots)
-  const PAGE_ORDER = ['home', 'global', 'contact', 'app', 'legal', 'notfound'];
-  const PAGE_NAMES = { home: 'الرئيسية', global: 'الرأس والتذييل', contact: 'التواصل', app: 'قالب التطبيق', legal: 'السياسات', notfound: 'صفحة 404' };
+  const PAGE_ORDER = ['home', 'global', 'apps', 'about', 'services', 'news', 'support', 'contact', 'legal', 'notfound'];
+  const PAGE_NAMES = { home: 'الرئيسية', global: 'الرأس والتذييل', apps: 'كون التطبيقات وصفحات التطبيقات', about: 'من نحن', services: 'الخدمات', news: 'الأخبار', support: 'الدعم', contact: 'التواصل', app: 'قالب التطبيق', legal: 'السياسات', notfound: 'صفحة 404' };
   const SEC_NAMES = { hero: 'الواجهة', apps: 'التطبيقات', about: 'من نحن', news: 'الأخبار', support: 'الدعم', main: 'المحتوى', features: 'المميزات', legal: 'السياسات', shots: 'لقطات الشاشة', video: 'الفيديو', ah: 'رأس الصفحة', sec: 'الأقسام', footer: 'التذييل', header: 'القائمة العلوية' };
-  const PV = { home: '/', global: '/', contact: '/contact/', legal: '/legal/', notfound: '/__missing__/' };
+  const PV = { home: '/', global: '/', apps: '/apps/', about: '/about/', services: '/services/', news: '/news/', support: '/support/', contact: '/contact/', legal: '/privacy/', notfound: '/__missing__/' };
 
   A.route('/content/texts/:page', async ({ params, query }) => {
     const r = await json('GET', '/api/admin/slots?page=' + encodeURIComponent(params.page));
@@ -63,7 +66,7 @@
     const isSingle = it => it.kind === 'href' || it.kind === 'src';
     const curNorm = it => {
       const v = cur[it.key]; if (isSingle(it)) return String(v.v || '').trim();
-      const ar = v.ar.trim() ? v.ar : '', en = v.en.trim() ? v.en : ''; return ar || en ? JSON.stringify({ ar, en }) : '';
+      const ar = v.ar.trim() ? v.ar : '', en = v.en.trim() ? v.en : '', fr = v.fr.trim() ? v.fr : ''; return ar || en || fr ? JSON.stringify({ ar, en, fr }) : '';
     };
     const wrap = h('div', { class: 'list' });
     let lastSec = '';
@@ -71,7 +74,7 @@
       const sec = it.key.split('.')[1] || '';
       if (sec !== lastSec) { lastSec = sec; wrap.appendChild(h('h3', { class: 'card-t', text: t(SEC_NAMES[sec] || sec) })); }
       const v = it.value;
-      cur[it.key] = isSingle(it) ? { v: typeof v === 'string' ? v : '' } : { ar: (v && v.ar) || '', en: (v && v.en) || '' };
+      cur[it.key] = isSingle(it) ? { v: typeof v === 'string' ? v : '' } : { ar: (v && v.ar) || '', en: (v && v.en) || '', fr: (v && v.fr) || '' };
       orig[it.key] = curNorm(it);
       const row = h('div', { class: 'slotrow' + (query.k === it.key ? ' focus' : ''), data: { key: it.key } });
       const body = h('div');
@@ -86,11 +89,11 @@
             const el = long ? h('textarea', { rows: it.kind === 'html' ? 5 : 3, dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: (it.def || {})[l] || '' }) : h('input', { type: 'text', dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: (it.def || {})[l] || '' });
             el.value = o[l] || ''; el.disabled = !canW; el.addEventListener('input', () => { o[l] = el.value; A.setDirty(true); }); return el;
           };
-          body.appendChild(h('div', { class: 'bi-g' }, h('div', null, h('small', { class: 'tag', text: 'AR' }), mk('ar')), h('div', null, h('small', { class: 'tag', text: 'EN' }), mk('en'))));
+          body.appendChild(h('div', { class: 'bi-g' }, h('div', null, h('small', { class: 'tag', text: 'AR' }), mk('ar')), h('div', null, h('small', { class: 'tag', text: 'EN' }), mk('en')), h('div', null, h('small', { class: 'tag', text: 'FR' }), mk('fr'))));
           if (it.kind === 'html') body.appendChild(h('small', { class: 'hint', text: t('HTML بسيط مسموح: p, b, strong, em, ul, li, a, br, h3…') }));
         }
       };
-      const reset = U.btn('↺', () => { cur[it.key] = isSingle(it) ? { v: '' } : { ar: '', en: '' }; draw(); A.setDirty(true); }, 'sm ghost', { title: t('إعادة للافتراضي'), 'aria-label': t('إعادة للافتراضي') });
+      const reset = U.btn('↺', () => { cur[it.key] = isSingle(it) ? { v: '' } : { ar: '', en: '', fr: '' }; draw(); A.setDirty(true); }, 'sm ghost', { title: t('إعادة للافتراضي'), 'aria-label': t('إعادة للافتراضي') });
       draw();
       row.append(h('div', { class: 'sect-h' }, h('span', { class: 'key', text: it.key }), canW ? reset : null), body);
       rows.push({ row, it }); wrap.appendChild(row);
@@ -106,7 +109,7 @@
       for (const { it } of rows) {
         const now = curNorm(it); if (now === orig[it.key]) continue;
         if (isSingle(it)) slots[it.key] = now || null;
-        else { const v = cur[it.key]; slots[it.key] = { ar: v.ar.trim() ? v.ar : null, en: v.en.trim() ? v.en : null }; }
+        else { const v = cur[it.key]; slots[it.key] = { ar: v.ar.trim() ? v.ar : null, en: v.en.trim() ? v.en : null, fr: v.fr.trim() ? v.fr : null }; }
       }
       if (!Object.keys(slots).length) { A.toast(t('لا توجد تغييرات للحفظ')); return; }
       await json('PUT', '/api/admin/slots', { slots });
@@ -184,12 +187,12 @@
   }, 'content:read');
 
   // ------------------------------------------------------------------ site settings: sections, theme, stats, demo video
-  const DEF_THEME = { bg: '#040818', bg2: '#0a1040', acc: '#7c4dff', acc2: '#3b82f6', gold: '#ffd166', ok: '#47e6a1', txt: '#f3f5ff', mut: '#aab2e0' };
+  const DEF_THEME = { bg: '#090b16', bg2: '#0e1124', acc: '#7029d9', acc2: '#167bfa', gold: '#d9ac45', ok: '#3ddc97', txt: '#f1f2fb', mut: '#9ea3c7' };
   const THEME_L = { bg: 'الخلفية', bg2: 'خلفية ثانوية', acc: 'اللون الأساسي', acc2: 'اللون الثانوي', gold: 'ذهبي (تمييز)', ok: 'أخضر (نجاح)', txt: 'لون النص', mut: 'نص خافت' };
-  const SEC_L = { hero: 'الواجهة الرئيسية', apps: 'التطبيقات', about: 'من نحن', news: 'الأخبار', support: 'الدعم والتواصل' };
+  const SEC_L = { hero: 'الواجهة الرئيسية', apps: 'التطبيقات', about: 'من نحن', services: 'الخدمات', news: 'الأخبار', support: 'الدعم والتواصل' };
   A.route('/content/site', async () => {
     const { draft } = await loadDraft(); const s = A.clone(draft.site);
-    s.theme = Object.assign({}, DEF_THEME, s.theme || {}); s.stats = s.stats || []; s.home_sections = s.home_sections || ['hero', 'apps', 'about', 'news', 'support'].map(id => ({ id, visible: true }));
+    s.theme = Object.assign({}, DEF_THEME, s.theme || {}); s.stats = s.stats || []; s.home_sections = s.home_sections || ['hero', 'apps', 'about', 'services', 'news', 'support'].map(id => ({ id, visible: true }));
     const canW = A.can('content:write'); const root = h('div', { class: 'page' }, U.head(t('المظهر والأقسام'), h('a', { class: 'btn', href: '#/content' }, '← ' + t('محتوى الموقع')), U.btn('👁 ' + t('معاينة المسودة'), () => openPv('/'), '')));
     const secBox = h('div', { class: 'list' });
     const drawSec = () => {
@@ -204,10 +207,12 @@
     const drawTheme = () => { A.clear(th); for (const k of Object.keys(DEF_THEME)) { const c = U.color(s, 'theme.' + k); colorInputs[k] = c; th.appendChild(U.field(t(THEME_L[k]), h('div', { class: 'quick' }, c, h('span', { class: 'mono', dir: 'ltr', text: s.theme[k] })))); c.addEventListener('input', () => { c.parentNode.lastChild.textContent = c.value; }); } };
     drawTheme();
     root.appendChild(U.card(t('الألوان'), th, h('div', { class: 'quick' }, U.btn('↺ ' + t('استعادة الألوان الافتراضية'), () => { s.theme = Object.assign({}, DEF_THEME); A.setDirty(true); drawTheme(); }, 'sm'))));
-    root.appendChild(U.card(t('شريط الأرقام (الصفحة الرئيسية)'), U.list(s.stats, (st, i) => h('div', { class: 'row2' }, U.field(t('الرقم/الكلمة'), U.inp(s, 'stats.' + i + '.n', { maxlength: 12 })), U.field(t('النص (عربي)'), U.inp(s, 'stats.' + i + '.ar', { dir: 'rtl', maxlength: 60 })), U.field(t('النص (إنجليزي)'), U.inp(s, 'stats.' + i + '.en', { dir: 'ltr', maxlength: 60 }))), () => ({ n: '', ar: '', en: '' }), { addLabel: t('إضافة رقم'), max: 6, empty: t('لا توجد عناصر') }),
+    root.appendChild(U.card(t('شريط الأرقام (الصفحة الرئيسية)'), U.list(s.stats, (st, i) => h('div', { class: 'row2' }, U.field(t('الرقم/الكلمة'), U.inp(s, 'stats.' + i + '.n', { maxlength: 12 })), U.field(t('النص (عربي)'), U.inp(s, 'stats.' + i + '.ar', { dir: 'rtl', maxlength: 60 })), U.field(t('النص (إنجليزي)'), U.inp(s, 'stats.' + i + '.en', { dir: 'ltr', maxlength: 60 })), U.field(t('النص (فرنسي)'), U.inp(s, 'stats.' + i + '.fr', { dir: 'ltr', maxlength: 60 }))), () => ({ n: '', ar: '', en: '', fr: '' }), { addLabel: t('إضافة رقم'), max: 6, empty: t('لا توجد عناصر') }),
       h('p', { class: 'hint', text: t('اكتب أرقامًا حقيقية فقط؛ لا تعرض أرقامًا تجريبية على أنها حقيقية.') })));
     root.appendChild(U.card(t('فيديو العرض (اختياري)'), U.row(U.media(s, 'demo_video', { label: t('الفيديو'), kind: 'video' }), U.media(s, 'demo_poster', { label: t('غلاف الفيديو') }))));
-    if (canW) root.appendChild(U.savebar(async () => { await json('PUT', '/api/admin/site', { theme: s.theme, home_sections: s.home_sections, stats: s.stats, demo_video: s.demo_video || '', demo_poster: s.demo_poster || '' }); A.toast(t('تم الحفظ في المسودة — انشر ليراه الزوار')); }, t('حفظ')));
+    root.appendChild(U.card('🔌 ' + t('عنوان Portal API'), U.field(t('عنوان الخادم (https://… فقط)'), U.inp(s, 'api_url', { dir: 'ltr', type: 'url', placeholder: 'https://api.whsto.com' }), t('الموقع الثابت على GitHub Pages يرسل إليه نموذج التواصل والإحصاءات، ويفتح منه زر /admin. اتركه فارغًا إن لم يُنشر الخادم بعد: يعمل النموذج حينها عبر البريد ولا تُجمع إحصاءات.')),
+      h('p', { class: 'hint', text: t('لا تضع هنا عنوان whsto.com نفسه، ولا أي مفتاح أو كلمة مرور: هذا العنوان عام ويظهر في صفحات الموقع.') })));
+    if (canW) root.appendChild(U.savebar(async () => { await json('PUT', '/api/admin/site', { theme: s.theme, home_sections: s.home_sections, stats: s.stats, demo_video: s.demo_video || '', demo_poster: s.demo_poster || '', api_url: String(s.api_url || '').trim() }); A.toast(t('تم الحفظ في المسودة — انشر ليراه الزوار')); }, t('حفظ')));
     return root;
   }, 'content:read');
 
