@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const H = require(path.join(ROOT, 'lib/html')), M = require(path.join(ROOT, 'lib/model')), U = require(path.join(ROOT, 'lib/util')), HTTP = require(path.join(ROOT, 'lib/http'));
-const { Store } = require(path.join(ROOT, 'lib/store')), { Users, UserError, can, PERMS, checkPassword } = require(path.join(ROOT, 'lib/users'));
+const { Store } = require(path.join(ROOT, 'lib/store')), { Users, UserError, can, PERMS, checkPassword, outranks } = require(path.join(ROOT, 'lib/users'));
 const { Sessions, LoginThrottle, RateLimiter } = require(path.join(ROOT, 'lib/auth')), { sniff } = require(path.join(ROOT, 'lib/uploads')), { Tracker } = require(path.join(ROOT, 'lib/tracking'));
 const { diff } = require(path.join(ROOT, 'lib/audit')), { mergeLegacy, legacyTransform } = require(path.join(ROOT, 'lib/legacy')), { contactTokens, publicContact } = require(path.join(ROOT, 'lib/render'));
 const { start } = require('./helpers');
@@ -68,7 +68,9 @@ test('model: site settings (theme, sections, stats, media) are validated and mer
   assert.throws(() => M.normalizeSite({ theme: { bg: 'red', bg2: '#000000', acc: '#000000', acc2: '#000000', gold: '#000000', ok: '#000000', txt: '#000000', mut: '#000000' } }, cur), /لون/);
   assert.throws(() => M.normalizeSite({ theme: { bg: '#00000' } }, cur), M.ValidationError);
   assert.throws(() => M.normalizeSite({ home_sections: [{ id: 'hero' }, { id: 'hero' }] }, cur), /قسم/); assert.throws(() => M.normalizeSite({ home_sections: [{ id: 'evil' }] }, cur), /قسم/);
-  assert.deepEqual(M.normalizeSite({ home_sections: [{ id: 'news', visible: false }] }, cur).home_sections.map(s => s.id), ['news', 'hero', 'apps', 'about', 'support'], 'unlisted sections are appended, visible');
+  assert.deepEqual(M.normalizeSite({ home_sections: [{ id: 'news', visible: false }] }, cur).home_sections.map(s => s.id), ['news', 'hero', 'apps', 'about', 'services', 'support'], 'unlisted sections are appended, visible');
+  assert.equal(M.normalizeSite({ api_url: 'https://api.example.test/some/path' }, cur).api_url, 'https://api.example.test', 'API URL is reduced to its origin');
+  assert.equal(M.normalizeSite({ api_url: '' }, cur).api_url, ''); for (const bad of ['http://api.example.test', 'javascript:alert(1)', 'https://u:p@api.example.test']) assert.throws(() => M.normalizeSite({ api_url: bad }, cur), /API/);
   assert.equal(M.normalizeSite({ stats: Array.from({ length: 9 }, (_, i) => ({ n: String(i + 1), ar: 'x', en: 'y' })).concat([{ n: '', ar: 'dropped' }]) }, cur).stats.length, 6, 'at most 6 stats');
   assert.equal(M.normalizeSite({ demo_video: '/uploads/ab12cd34-demo.mp4' }, cur).demo_video, '/uploads/ab12cd34-demo.mp4'); assert.throws(() => M.normalizeSite({ demo_video: 'http://example.com/a.mp4' }, cur), /مسار/); assert.throws(() => M.normalizeSite({ demo_video: '/uploads/a.png' }, cur), /نوع/);
   assert.throws(() => M.normalizeSite({ demo_poster: '/uploads/../../etc/passwd.png' }, cur), /مسار/);
@@ -94,22 +96,29 @@ test('store: edits are atomic, a failing edit changes nothing, snapshots are pru
 });
 
 // ------------------------------------------------------------------------------------------------ users, sessions, throttling
-test('users: roles/permissions matrix, password policy, e-mail normalisation, constant-work verify, last-owner rule', async t => {
+test('users: roles/permissions matrix, ranks, legacy role migration, password policy, e-mail normalisation, constant-work verify, last-super-admin rule', async t => {
   const d = tmp(t); const u = new Users(d);
-  for (const p of ['content:read', 'content:write', 'content:publish', 'versions:restore', 'stats:read', 'messages:read', 'messages:mark', 'messages:delete', 'audit:read', 'users:manage', 'anything:else']) assert.equal(can('owner', p), true, 'owner ' + p);
-  assert.deepEqual(['content:read', 'content:write', 'content:publish', 'stats:read'].map(p => can('editor', p)), [true, true, true, true]); assert.deepEqual(['versions:restore', 'messages:read', 'audit:read', 'users:manage'].map(p => can('editor', p)), [false, false, false, false]);
-  assert.deepEqual(['stats:read', 'messages:read', 'messages:mark'].map(p => can('moderator', p)), [true, true, true]); assert.deepEqual(['content:read', 'content:write', 'messages:delete', 'users:manage'].map(p => can('moderator', p)), [false, false, false, false]);
-  assert.equal(can('hacker', 'content:read'), false); assert.equal(can(undefined, 'stats:read'), false); assert.deepEqual(Object.keys(PERMS), ['owner', 'editor', 'moderator']);
+  for (const p of ['content:read', 'content:write', 'content:publish', 'versions:restore', 'stats:read', 'messages:read', 'messages:mark', 'messages:delete', 'audit:read', 'users:manage', 'backup:export', 'anything:else']) assert.equal(can('super_admin', p), true, 'super_admin ' + p);
+  assert.deepEqual(['backup:export', 'storage:test'].map(p => can('admin', p)), [false, false], 'admin: no super-admin-only permissions'); assert.equal(can('admin', 'users:manage'), true); assert.equal(can('admin', 'deploy:run'), true);
+  assert.deepEqual(['content:read', 'content:write', 'content:publish', 'media:write', 'stats:read'].map(p => can('editor', p)), [true, true, true, true, true]); assert.deepEqual(['versions:restore', 'messages:read', 'audit:read', 'users:manage', 'deploy:run', 'stats:export'].map(p => can('editor', p)), [false, false, false, false, false, false]);
+  assert.deepEqual(['stats:read', 'stats:export', 'content:read'].map(p => can('analyst', p)), [true, true, true]); assert.deepEqual(['content:write', 'messages:read', 'users:manage'].map(p => can('analyst', p)), [false, false, false]);
+  assert.deepEqual(['stats:read', 'content:read'].map(p => can('viewer', p)), [true, true]); assert.deepEqual(['stats:export', 'content:write', 'messages:read', 'media:write'].map(p => can('viewer', p)), [false, false, false, false]);
+  assert.equal(can('hacker', 'content:read'), false); assert.equal(can(undefined, 'stats:read'), false); assert.equal(can('owner', 'content:read'), false, 'legacy names grant nothing by themselves'); assert.deepEqual(Object.keys(PERMS), ['super_admin', 'admin', 'editor', 'analyst', 'viewer']);
+  assert.equal(outranks('admin', 'editor'), true); assert.equal(outranks('admin', 'admin'), false); assert.equal(outranks('admin', 'super_admin'), false); assert.equal(outranks('super_admin', 'super_admin'), true); assert.equal(outranks('viewer', 'viewer'), false);
   for (const [pw, em] of [['short', 'a@b.co'], ['x'.repeat(201), 'a@b.co'], ['A@B.CO-long-enough', 'a@b.co-long-enough'], [undefined, 'a@b.co'], [12345678901, 'a@b.co']]) assert.throws(() => checkPassword(pw, pw === 'A@B.CO-long-enough' ? 'a@b.co-long-enough' : em), UserError);
-  const o = await u.create({ email: '  Owner@Example.TEST ', name: '', role: 'owner', password: 'Tr0ub4dor&3-long' }); assert.equal(o.email, 'owner@example.test'); assert.equal(o.name, 'owner', 'name defaults to the e-mail prefix'); assert.ok(o.salt.length === 32 && o.hash.length === 128 && o.hash !== 'Tr0ub4dor&3-long'); assert.ok(!JSON.stringify(u.list()).includes(o.hash));
+  const o = await u.create({ email: '  Owner@Example.TEST ', name: '', role: 'super_admin', password: 'Tr0ub4dor&3-long' }); assert.equal(o.email, 'owner@example.test'); assert.equal(o.name, 'owner', 'name defaults to the e-mail prefix'); assert.ok(o.salt.length === 32 && o.hash.length === 128 && o.hash !== 'Tr0ub4dor&3-long'); assert.ok(!JSON.stringify(u.list()).includes(o.hash));
   assert.equal(u.byEmail('OWNER@example.test').id, o.id);
   assert.equal((await u.verify('Owner@Example.test', 'Tr0ub4dor&3-long')).id, o.id); assert.equal(await u.verify('owner@example.test', 'wrong'), null); assert.equal(await u.verify('nobody@example.test', 'Tr0ub4dor&3-long'), null); assert.equal(await u.verify('owner@example.test', ''), null); assert.equal(await u.verify('owner@example.test', undefined), null);
-  const o2 = await u.create({ email: 'o2@example.test', name: 'Two', role: 'owner', password: 'Tr0ub4dor&3-long' }); const ed = await u.create({ email: 'ed@example.test', name: 'Ed', role: 'editor', password: 'Tr0ub4dor&3-long' });
-  assert.equal(u.update(o2.id, { disabled: true }).after.disabled, true, 'with two owners one may be disabled'); assert.throws(() => u.update(o.id, { disabled: true }), e => e.code === 'last-owner' && e.status === 409);
+  const o2 = await u.create({ email: 'o2@example.test', name: 'Two', role: 'super_admin', password: 'Tr0ub4dor&3-long' }); const ed = await u.create({ email: 'ed@example.test', name: 'Ed', role: 'editor', password: 'Tr0ub4dor&3-long' });
+  assert.equal(u.update(o2.id, { disabled: true }).after.disabled, true, 'with two super admins one may be disabled'); assert.throws(() => u.update(o.id, { disabled: true }), e => e.code === 'last-owner' && e.status === 409);
   assert.equal(await u.verify('o2@example.test', 'Tr0ub4dor&3-long'), null, 'a disabled account cannot sign in even with the right password');
-  assert.throws(() => u.update(o.id, { role: 'editor' }), /آخر مالك/); assert.equal(u.update(ed.id, { role: 'moderator', name: ' New Name ' }).after.name, 'New Name'); assert.throws(() => u.update('u-nope', {}), e => e.status === 404);
+  assert.throws(() => u.update(o.id, { role: 'editor' }), /Super Admin/); assert.equal(u.update(ed.id, { role: 'analyst', name: ' New Name ' }).after.name, 'New Name'); assert.throws(() => u.update('u-nope', {}), e => e.status === 404);
+  assert.throws(() => u.update(ed.id, { role: 'owner' }), UserError, 'legacy role names cannot be assigned');
   assert.deepEqual(new Users(d).list().map(x => x.email).sort(), ['ed@example.test', 'o2@example.test', 'owner@example.test'], 'persisted to users.json');
   assert.ok(!Object.keys(u.list()[0]).some(k => /hash|salt|kdf/.test(k)), 'list() never exposes credentials');
+  // v3 data: owner → super_admin, moderator → viewer, migrated once on load
+  const d2 = tmp(t); fs.writeFileSync(path.join(d2, 'users.json'), JSON.stringify({ users: [{ id: 'u-a', email: 'a@example.test', role: 'owner' }, { id: 'u-b', email: 'b@example.test', role: 'moderator' }, { id: 'u-c', email: 'c@example.test', role: 'editor' }] }));
+  assert.deepEqual(new Users(d2).list().map(x => x.role), ['super_admin', 'viewer', 'editor']); assert.match(fs.readFileSync(path.join(d2, 'users.json'), 'utf8'), /super_admin/);
 });
 test('users: first owner comes only from the environment, once; no environment -> nobody', async t => {
   const d = tmp(t); const u = new Users(d); const logs = [];
@@ -145,13 +154,33 @@ test('upload sniffing recognises real signatures only', () => {
   assert.equal(sniff(cat(b(0x50, 0x4b, 3, 4), pad(10), Buffer.from('AndroidManifest.xml')), pad(0)), 'apk'); assert.equal(sniff(cat(b(0x50, 0x4b, 3, 4), pad(10)), cat(pad(5), Buffer.from('AndroidManifest.xml'))), 'apk', 'manifest found in the tail of a big file'); assert.equal(sniff(cat(b(0x50, 0x4b, 3, 4), pad(30)), pad(0)), 'zip');
   for (const x of [Buffer.from('MZ' + 'x'.repeat(30)), Buffer.from('<?php echo 1; ?>'), Buffer.from('<html><script>alert(1)</script></html>'), Buffer.from('%PDF-1.7 ....'), Buffer.from('#!/bin/sh\nrm -rf /'), Buffer.alloc(0), Buffer.alloc(2)]) assert.equal(sniff(x, Buffer.alloc(0)), null);
 });
-test('tracking: bot detection, beacon validation, no IP stored, country from the proxy header', async t => {
+test('tracking: bot detection, beacon validation, cookieless daily visitor hash, no IP or user agent stored, country from the proxy header', async t => {
   const d = tmp(t); const tr = new Tracker(d); const ev = () => fs.existsSync(path.join(d, 'events.jsonl')) ? fs.readFileSync(path.join(d, 'events.jsonl'), 'utf8').split('\n').filter(Boolean).map(JSON.parse) : [];
-  for (const ua of ['Googlebot/2.1', 'bingbot', 'Mozilla/5.0 (compatible; AhrefsBot/7.0)', 'curl/8.0', 'Wget/1.21', 'python-requests/2.31', 'HeadlessChrome/126', 'Lighthouse', 'Slackbot-LinkExpanding', 'Twitterbot', 'Mozilla/5.0 Spider', 'Link Preview']) assert.equal(tr.isBot(ua), true, ua);
-  for (const ua of ['Mozilla/5.0 (Linux; Android 14) Chrome/126 Mobile Safari/537.36', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Safari/604.1', 'Mozilla/5.0 (Windows NT 10.0) Firefox/127.0', '', undefined]) assert.equal(tr.isBot(ua), false, String(ua));
-  assert.equal(tr.fromBeacon('not json', 'UA', '1.2.3.4', {}), false); assert.equal(tr.fromBeacon('null', 'UA', '1.2.3.4', {}), false); assert.equal(tr.fromBeacon('{"t":"zzz"}', 'UA', '1.2.3.4', {}), false); assert.equal(tr.fromBeacon('{"t":"pv","v":"v","s":"s","p":"/","r":"not a url"}', 'Mozilla Android Mobile', '1.2.3.4', { 'cf-ipcountry': 'dz' }), true);
-  await new Promise(r => setTimeout(r, 60)); const e = ev(); assert.equal(e.length, 1); assert.equal(e[0].cc, 'DZ'); assert.equal(e[0].m, 'm'); assert.equal(e[0].r, ''); assert.ok(!JSON.stringify(e).includes('1.2.3.4'));
-  assert.equal(tr.fromBeacon(JSON.stringify({ t: 'pv', v: 'x'.repeat(500), s: 'y'.repeat(500), p: '/' + 'z'.repeat(500) }), 'UA', '1.2.3.4', {}), true); await new Promise(r => setTimeout(r, 60)); const big = ev()[1]; assert.ok(big.v.length <= 40 && big.s.length <= 40 && big.p.length <= 150, 'fields are clipped');
+  for (const ua of ['Googlebot/2.1', 'bingbot', 'Mozilla/5.0 (compatible; AhrefsBot/7.0)', 'curl/8.0', 'Wget/1.21', 'python-requests/2.31', 'HeadlessChrome/126', 'Lighthouse', 'Slackbot-LinkExpanding', 'Twitterbot', 'Mozilla/5.0 Spider', 'Link Preview', '', undefined]) assert.equal(tr.isBot(ua), true, String(ua));
+  for (const ua of ['Mozilla/5.0 (Linux; Android 14) Chrome/126 Mobile Safari/537.36', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Safari/604.1', 'Mozilla/5.0 (Windows NT 10.0) Firefox/127.0']) assert.equal(tr.isBot(ua), false, String(ua));
+  const UA = 'Mozilla/5.0 (Linux; Android 14) Chrome/126 Mobile Safari/537.36';
+  assert.equal(tr.fromBeacon('not json', UA, '1.2.3.4', {}), false); assert.equal(tr.fromBeacon('null', UA, '1.2.3.4', {}), false); assert.equal(tr.fromBeacon('{"t":"zzz"}', UA, '1.2.3.4', {}), false);
+  assert.equal(tr.fromBeacon('{"t":"pv","v":"client-id","s":"s","p":"/","r":"not a url","l":"fr"}', UA, '1.2.3.4', { 'cf-ipcountry': 'dz' }), true);
+  await new Promise(r => setTimeout(r, 60)); const e = ev(); assert.equal(e.length, 1); assert.equal(e[0].cc, 'DZ'); assert.equal(e[0].m, 'm'); assert.equal(e[0].b, 'Chrome'); assert.equal(e[0].o, 'Android'); assert.equal(e[0].l, 'fr'); assert.equal(e[0].r, '');
+  assert.notEqual(e[0].v, 'client-id', 'client-supplied identifiers are ignored'); assert.match(e[0].v, /^[a-f0-9]{16}$/);
+  assert.ok(!JSON.stringify(e).includes('1.2.3.4') && !JSON.stringify(e).includes('Chrome/126'), 'neither the IP nor the user agent is stored');
+  assert.equal(tr.fromBeacon(JSON.stringify({ t: 'pv', p: '/' + 'z'.repeat(500), u: 'Q'.repeat(90), r: 'https://news.example/' + 'a'.repeat(300) + '?email=x@y.z' }), UA, '1.2.3.4', {}), true); await new Promise(r => setTimeout(r, 60));
+  const big = ev()[1]; assert.ok(big.p.length <= 150 && big.u.length <= 40 && big.r.length <= 120, 'fields are clipped'); assert.ok(!big.r.includes('email'), 'referrer query strings are dropped');
+  assert.equal(ev()[0].v, ev()[1].v, 'same visitor on the same day'); assert.equal(ev()[0].s, ev()[1].s, 'same session within 30 minutes');
+  const day1 = tr.ids('1.2.3.4', UA, Date.parse('2026-01-01T10:00:00Z')).v, day2 = tr.ids('1.2.3.4', UA, Date.parse('2026-01-02T10:00:00Z')).v;
+  assert.notEqual(day1, day2, 'the salt rotates daily: no cross-day tracking'); assert.ok(!fs.readFileSync(path.join(d, 'analytics-salt.json'), 'utf8').includes('2026-01-01'), 'the previous salt is destroyed');
+  // vitals + search + clicks are aggregated; ranges and comparison
+  for (const b of [{ t: 'vit', m: { lcp: 1800, cls: 0.02, inp: 120, ttfb: 300 } }, { t: 'search', q: 'TikBoz Download', c: 2 }, { t: 'clk', h: 'https://play.google.com/x', a: 'tikboz', s: 'play', n: 'Google Play' }, { t: 'ev', n: 'contact' }]) tr.fromBeacon(JSON.stringify(b), UA, '5.6.7.8', {});
+  await new Promise(r => setTimeout(r, 60));
+  const s = tr.stats({ days: 7, compare: true });
+  assert.equal(s.pv, 2); assert.equal(s.visitors, 2); assert.equal(s.vitals.lcp.p75, 1800); assert.equal(s.vitals.lcp.rating, 'good'); assert.equal(s.searches['tikboz download'], 1); assert.equal(s.stores['tikboz:play'], 1); assert.equal(s.events.contact, 1);
+  assert.equal(s.previous.visitors, 0); assert.ok(Array.isArray(s.alerts)); assert.equal(Object.keys(s.days).length, 8, 'every day of the range is present');
+  const csv = tr.csv({ days: 7 }); assert.ok(csv.startsWith('\ufeffWHSTO analytics')); assert.match(csv, /\r\nvisitors,2\r\n/); assert.ok(!csv.includes('1.2.3.4'));
+  tr.fromBeacon(JSON.stringify({ t: 'search', q: '=HYPERLINK("http://x")' }), UA, '5.6.7.8', {}); await new Promise(r => setTimeout(r, 60));
+  assert.ok(tr.csv({ days: 7 }).includes("\"'=hyperlink"), 'CSV formula injection is neutralised');
+  // retention
+  fs.appendFileSync(path.join(d, 'events.jsonl'), JSON.stringify({ t: 'pv', ts: Date.now() - 500 * 864e5, p: '/old' }) + '\n');
+  assert.equal(tr.prune(), 1); assert.ok(!fs.readFileSync(path.join(d, 'events.jsonl'), 'utf8').includes('/old'));
 });
 test('audit diff reports readable changes (added / removed / reordered / nested) and respects the cap', () => {
   assert.deepEqual(diff({ a: 1 }, { a: 1 }), []); assert.deepEqual(diff({ a: { b: 'x' } }, { a: { b: 'y' } }), [{ p: 'a.b', b: 'x', a: 'y' }]);

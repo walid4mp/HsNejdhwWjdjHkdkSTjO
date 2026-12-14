@@ -61,10 +61,10 @@ test('in production behind HTTPS the cookie is Secure and HSTS is sent', async t
   const p = await c.raw('GET', '/', { headers: { 'X-Forwarded-Proto': 'https' } }); assert.match(p.headers.get('strict-transport-security') || '', /max-age/);
 });
 
-test('deny by default: every admin route except health and login answers 401 without a session', async t => {
+test('deny by default: every admin route except health, login and its second step answers 401 without a session', async t => {
   const srv = await boot(t); const anon = srv.client(); const routes = srv.app.routes;
   const open = routes.filter(r => r.perm === null).map(r => r.method + ' ' + r.pattern).sort();
-  assert.deepEqual(open, ['GET /api/admin/health', 'POST /api/admin/login'], 'only these two routes may be reachable anonymously');
+  assert.deepEqual(open, ['GET /api/admin/health', 'POST /api/admin/login', 'POST /api/admin/login/2fa'], 'only these routes may be reachable anonymously');
   let n = 0;
   for (const r of routes) {
     if (r.perm === null) continue; n++;
@@ -87,24 +87,40 @@ test('CSRF and origin checks protect every state-changing request', async t => {
   assert.equal(srv.S.store.draft().site.contact.email, 'csrf@example.test');
 });
 
-test('roles: owner / editor / moderator get exactly their permissions', async t => {
+test('roles: super_admin / admin / editor / analyst / viewer get exactly their permissions (least privilege)', async t => {
   const srv = await boot(t); const o = await owner(srv);
+  const ad = await mkUser(srv, o, { email: 'admin@example.test', role: 'admin' });
   const ed = await mkUser(srv, o, { email: 'editor@example.test', role: 'editor' });
-  const mod = await mkUser(srv, o, { email: 'mod@example.test', role: 'moderator' });
+  const an = await mkUser(srv, o, { email: 'analyst@example.test', role: 'analyst' });
+  const vw = await mkUser(srv, o, { email: 'viewer@example.test', role: 'viewer' });
   const st = async (c, m, p, b) => (await c.raw(m, p, b === undefined ? {} : { body: b })).status;
-  // editor: content + publish + stats; nothing owner-only, no messages
+  // admin: everything operational, but no backup export and no storage self-test (super admin only)
+  for (const [m, p] of [['GET', '/api/admin/users'], ['GET', '/api/admin/audit'], ['GET', '/api/admin/messages'], ['GET', '/api/admin/security'], ['GET', '/api/admin/stats/export.csv']]) assert.equal(await st(ad, m, p), 200, 'admin may ' + m + ' ' + p);
+  assert.equal(await st(ad, 'GET', '/api/admin/backup'), 403); assert.equal(await st(ad, 'POST', '/api/admin/storage/test', {}), 403);
+  // editor: content + publish + media + stats; no messages (personal data), no users, no audit, no export, no deploy
   assert.equal(await st(ed, 'GET', '/api/admin/content'), 200); assert.equal(await st(ed, 'PUT', '/api/admin/site', { contact: { email: 'e@example.test' } }), 200);
   assert.equal(await st(ed, 'GET', '/api/admin/stats'), 200);
-  for (const [m, p] of [['GET', '/api/admin/users'], ['GET', '/api/admin/audit'], ['GET', '/api/admin/backup'], ['GET', '/api/admin/messages'], ['POST', '/api/admin/versions/x/restore']]) assert.equal(await st(ed, m, p), 403, 'editor must not ' + m + ' ' + p);
-  // moderator: messages + stats only; cannot read or edit content
-  assert.equal(await st(mod, 'GET', '/api/admin/messages'), 200); assert.equal(await st(mod, 'GET', '/api/admin/stats'), 200);
-  for (const [m, p, b] of [['GET', '/api/admin/content'], ['PUT', '/api/admin/site', { contact: { email: 'm@example.test' } }], ['POST', '/api/admin/publish', { confirm: true }], ['GET', '/api/admin/users'], ['DELETE', '/api/admin/messages/x'], ['POST', '/api/admin/upload']]) assert.equal(await st(mod, m, p, b), 403, 'moderator must not ' + m + ' ' + p);
-  // owner sees the denied attempts in the audit log
+  for (const [m, p] of [['GET', '/api/admin/users'], ['GET', '/api/admin/audit'], ['GET', '/api/admin/backup'], ['GET', '/api/admin/messages'], ['POST', '/api/admin/versions/x/restore'], ['GET', '/api/admin/stats/export.csv'], ['POST', '/api/admin/deploy']]) assert.equal(await st(ed, m, p, m === 'POST' ? {} : undefined), 403, 'editor must not ' + m + ' ' + p);
+  // analyst: read content and statistics, export statistics; change nothing
+  assert.equal(await st(an, 'GET', '/api/admin/stats'), 200); assert.equal(await st(an, 'GET', '/api/admin/stats/export.csv'), 200); assert.equal(await st(an, 'GET', '/api/admin/content'), 200);
+  for (const [m, p, b] of [['PUT', '/api/admin/site', { contact: { email: 'a@example.test' } }], ['POST', '/api/admin/publish', { confirm: true }], ['GET', '/api/admin/messages'], ['POST', '/api/admin/upload']]) assert.equal(await st(an, m, p, b), 403, 'analyst must not ' + m + ' ' + p);
+  // viewer: read only, no export
+  assert.equal(await st(vw, 'GET', '/api/admin/content'), 200); assert.equal(await st(vw, 'GET', '/api/admin/stats'), 200);
+  for (const [m, p, b] of [['GET', '/api/admin/stats/export.csv'], ['PUT', '/api/admin/site', { contact: { email: 'v@example.test' } }], ['POST', '/api/admin/publish', { confirm: true }], ['GET', '/api/admin/users'], ['DELETE', '/api/admin/messages/x'], ['POST', '/api/admin/upload']]) assert.equal(await st(vw, m, p, b), 403, 'viewer must not ' + m + ' ' + p);
+  // the super admin sees the denied attempts in the audit log
   const a = await o.get('/api/admin/audit'); assert.equal(a.status, 200);
-  const denied = a.json.items.filter(e => e.action === 'denied'); assert.ok(denied.length >= 5); assert.ok(denied.some(e => e.email === 'mod@example.test'));
-  // an editor cannot promote themselves
-  const me = (await o.get('/api/admin/users')).json.items.find(u => u.email === 'editor@example.test');
-  assert.equal(await st(ed, 'PUT', '/api/admin/users/' + me.id, { role: 'owner' }), 403);
+  const denied = a.json.items.filter(e => e.action === 'denied'); assert.ok(denied.length >= 5); assert.ok(denied.some(e => e.email === 'viewer@example.test'));
+  // nobody promotes themselves, and an admin cannot create, promote or touch a super admin (or another admin)
+  const ids = Object.fromEntries((await o.get('/api/admin/users')).json.items.map(u => [u.email, u.id]));
+  assert.equal(await st(ed, 'PUT', '/api/admin/users/' + ids['editor@example.test'], { role: 'super_admin' }), 403);
+  assert.equal(await st(ad, 'PUT', '/api/admin/users/' + ids['admin@example.test'], { role: 'super_admin' }), 403, 'no self-escalation');
+  assert.equal(await st(ad, 'POST', '/api/admin/users', { email: 'x@example.test', name: 'x', role: 'super_admin', password: 'Tr0ub4dor&3-long' }), 403);
+  assert.equal(await st(ad, 'POST', '/api/admin/users', { email: 'y@example.test', name: 'y', role: 'admin', password: 'Tr0ub4dor&3-long' }), 403, 'only roles below one\'s own');
+  assert.equal(await st(ad, 'PUT', '/api/admin/users/' + ids['viewer@example.test'], { role: 'admin' }), 403);
+  assert.equal(await st(ad, 'PUT', '/api/admin/users/' + ids[OWNER.email], { disabled: true }), 403, 'an admin cannot disable a super admin');
+  assert.equal(await st(ad, 'POST', '/api/admin/users/' + ids[OWNER.email] + '/reset-password', { password: 'Hijack-Passw0rd-1' }), 403);
+  assert.equal(await st(ad, 'PUT', '/api/admin/users/' + ids['viewer@example.test'], { role: 'analyst' }), 200, 'but may manage roles below');
+  assert.equal(await st(ad, 'POST', '/api/admin/users', { email: 'z@example.test', name: 'z', role: 'editor', password: 'Tr0ub4dor&3-long' }), 200);
 });
 
 test('changing a password ends the other sessions; disabling a user ends theirs at once', async t => {
@@ -124,7 +140,7 @@ test('changing a password ends the other sessions; disabling a user ends theirs 
   assert.equal((await srv.client().login('e@example.test', 'N3w-Passw0rd!-longer')).status, 401, 'and cannot sign in again');
 });
 
-test('password policy, last-owner protection, logout, logout-all, no secrets in responses or files', async t => {
+test('password policy, last-super-admin protection, no self-change, logout, logout-all, no secrets in responses or files', async t => {
   const srv = await boot(t); const o = await owner(srv);
   const mk = (email, password) => o.post('/api/admin/users', { email, name: 'x', role: 'editor', password });
   assert.equal((await mk('a@example.test', 'short')).status, 400, 'shorter than 10 characters');
@@ -134,9 +150,9 @@ test('password policy, last-owner protection, logout, logout-all, no secrets in 
   assert.equal((await mk('ok@example.test', 'Tr0ub4dor&3-long')).status, 409, 'duplicate e-mail');
   assert.equal((await o.post('/api/admin/users', { email: 'god@example.test', name: 'x', role: 'god', password: 'Tr0ub4dor&3-long' })).status, 400, 'unknown role');
   const list = await o.get('/api/admin/users'); const self = list.json.items.find(u => u.email === OWNER.email);
-  const demote = await o.put('/api/admin/users/' + self.id, { role: 'editor' }); assert.equal(demote.status, 409, 'the last owner cannot be downgraded'); assert.equal(demote.json.code, 'last-owner');
-  assert.equal((await o.put('/api/admin/users/' + self.id, { disabled: true })).status, 409, 'nor disabled');
-  assert.equal((await o.put('/api/admin/users/' + self.id, { role: 'god' })).status, 400, 'nor given an unknown role');
+  const demote = await o.put('/api/admin/users/' + self.id, { role: 'editor' }); assert.equal(demote.status, 403, 'nobody changes their own role'); assert.equal(demote.json.code, 'self');
+  assert.equal((await o.put('/api/admin/users/' + self.id, { disabled: true })).status, 403, 'nor disables themselves');
+  assert.throws(() => srv.S.users.update(self.id, { role: 'editor' }), /Super Admin/, 'the last super admin can never be downgraded');
   assert.ok(!/scrypt|salt|hash|Tr0ub4dor/i.test(list.text), 'the user list exposes no credentials');
   srv.S.sessions.flush();
   for (const f of ['users.json', 'audit.jsonl', 'sessions.json']) assert.ok(!fs.readFileSync(path.join(srv.dataDir, f), 'utf8').includes('Tr0ub4dor&3-long') && !fs.readFileSync(path.join(srv.dataDir, f), 'utf8').includes(OWNER.password), f + ' must never contain a plaintext password');

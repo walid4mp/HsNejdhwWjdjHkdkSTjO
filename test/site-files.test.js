@@ -74,7 +74,9 @@ test('media library: usage tracking, safe delete, used files cannot be deleted',
 });
 
 test('counted downloads: /dl/<slug> serves the uploaded APK, counts people (not bots, not resumed transfers), never stores an IP', async t => {
-  const srv = await boot(t); const o = await owner(srv); const anon = srv.client(); const apk = ok(await up(o, 'tikboz-test.apk', APK)).json;
+  const srv = await boot(t, { env: { TRUST_PROXY_HOPS: '1' } });
+  // distinct visitors = distinct addresses (cookieless: daily hash of address + browser)
+  const o = await owner(srv); const anon = srv.client(); const apk = ok(await up(o, 'tikboz-test.apk', APK)).json;
   ok(await o.post('/api/admin/apps', { ...APP, apk_url: apk.url })); assert.equal((await anon.get('/dl/dl-app')).status, 404, 'not downloadable before it is published');
   await publish(o); assert.ok(ok(await anon.get('/apps/dl-app/')).text.includes('href="/dl/dl-app"'), 'the app page links to the counted URL');
   const dl = async (p, headers) => anon.get(p, { headers: Object.assign({ 'User-Agent': MOBILE }, headers) });
@@ -87,14 +89,14 @@ test('counted downloads: /dl/<slug> serves the uploaded APK, counts people (not 
   assert.equal((await anon.raw('HEAD', '/dl/dl-app', { headers: { 'User-Agent': MOBILE } })).status, 200);
   assert.equal((await dl('/dl/dl-app', { Range: 'bytes=10-' })).status, 206);
   // counted: a first ranged request (bytes=0-) is still one download; a second visitor is another one; same visitor twice = 2 downloads, 1 unique
-  assert.equal((await dl('/dl/DL-APP/', { Range: 'bytes=0-', Cookie: 'wv=visitor-a' })).status, 206);
-  ok(await dl('/dl/dl-app', { Cookie: 'wv=visitor-a' })); ok(await dl('/dl/dl-app', { Cookie: 'wv=visitor-b' }));
+  assert.equal((await dl('/dl/DL-APP/', { Range: 'bytes=0-', 'X-Forwarded-For': '198.51.100.7' })).status, 206);
+  ok(await dl('/dl/dl-app', { 'X-Forwarded-For': '198.51.100.7' })); ok(await dl('/dl/dl-app', { 'X-Forwarded-For': '198.51.100.8' }));
   await waitFor(() => events(srv).filter(e => e.t === 'dl').length === 4); await sleep(150);
   assert.equal(events(srv).filter(e => e.t === 'dl').length, 4, 'bots, HEAD and resumed ranges were not counted');
-  const st = ok(await o.get('/api/admin/stats?days=0')).json; assert.equal(st.dlTotal, 4); assert.equal(st.dl['dl-app'].n, 4); assert.equal(st.dl['dl-app'].u, 3, 'two visitors with a cookie + one anonymous download');
+  const st = ok(await o.get('/api/admin/stats?days=0')).json; assert.equal(st.dlTotal, 4); assert.equal(st.dl['dl-app'].n, 4); assert.equal(st.dl['dl-app'].u, 3, 'three different visitors (one of them downloaded twice)');
   assert.equal(ok(await o.get('/api/admin/dashboard')).json.stats.totalDownloads, 4);
   // privacy: no IP address is ever written
-  const raw = fs.readFileSync(path.join(srv.dataDir, 'events.jsonl'), 'utf8'); assert.ok(!/127\.0\.0\.1|"ip"|::1/.test(raw), 'the events file holds no IP address');
+  const raw = fs.readFileSync(path.join(srv.dataDir, 'events.jsonl'), 'utf8'); assert.ok(!/127\.0\.0\.1|198\.51\.100|"ip"|::1/.test(raw), 'the events file holds no IP address');
 
   // external https target: counted redirect
   ok(await o.put('/api/admin/apps/dl-app', { ...APP, apk_url: 'https://downloads.example.test/app.apk' })); await publish(o);
@@ -108,10 +110,11 @@ test('counted downloads: /dl/<slug> serves the uploaded APK, counts people (not 
   for (const p of ['/dl/', '/dl/nope', '/dl/%ZZ', '/dl/..%2fusers.json']) { const r = await dl(p); assert.equal(r.status, 404, p); assert.ok(!/scrypt/.test(r.text)); }
 });
 
-test('visit tracking: page views, referrers, countries, devices, clicks — no IP, bots and junk ignored', async t => {
+test('visit tracking: page views, referrers, countries, devices, browsers, languages, clicks — cookieless, no IP, bots and junk ignored', async t => {
   const srv = await boot(t); const o = await owner(srv); const anon = srv.client();
   const beacon = (obj, headers, raw) => anon.raw('POST', '/api/t', { rawBody: Buffer.from(raw !== undefined ? raw : JSON.stringify(obj)), headers: Object.assign({ 'Content-Type': 'text/plain', 'User-Agent': MOBILE, 'CF-IPCountry': 'DZ' }, headers) });
-  assert.equal((await beacon({ t: 'pv', v: 'v1', s: 's1', k: 'k1', p: '/', r: 'https://www.google.com/search?q=whsto' })).status, 204);
+  const pv1 = await beacon({ t: 'pv', v: 'v1', s: 's1', k: 'k1', p: '/', r: 'https://www.google.com/search?q=whsto', l: 'ar' }); assert.equal(pv1.status, 204);
+  assert.equal(pv1.setCookie.length, 0, 'no cookie is ever set on visitors');
   assert.equal((await beacon({ t: 'pv', v: 'v1', s: 's1', k: 'k2', p: '/contact/' }, { 'User-Agent': MOBILE })).status, 204);
   assert.equal((await beacon({ t: 'pv', v: 'v2', s: 's2', k: 'k3', p: '/' }, { 'User-Agent': DESKTOP, 'CF-IPCountry': 'FR' })).status, 204);
   assert.equal((await beacon({ t: 'clk', v: 'v1', s: 's1', k: 'k4', p: '/', h: 'https://example.com/out', n: 'Go' })).status, 204);
@@ -120,8 +123,8 @@ test('visit tracking: page views, referrers, countries, devices, clicks — no I
   assert.equal((await anon.get('/api/t')).status, 404);
   await waitFor(() => events(srv).length === 4); await sleep(150); assert.equal(events(srv).length, 4, 'only the 4 real events were stored');
   const s = ok(await o.get('/api/admin/stats?days=0')).json;
-  assert.equal(s.pv, 3); assert.equal(s.visitors, 2); assert.equal(s.sessions, 2); assert.equal(s.countries.DZ, 1); assert.equal(s.countries.FR, 1); assert.equal(s.devices['جوال'], 1); assert.equal(s.devices['كمبيوتر'], 1);
-  assert.equal(s.refs['www.google.com'], 1); assert.equal(s.refs['مباشر / بدون مصدر'], 1); assert.equal(s.entry['/'], 2); assert.equal(s.flow['من / إلى /contact/'], 1); assert.equal(s.clkTotal, 1); assert.equal(s.clicks['Go ← https://example.com/out'], 1);
+  assert.equal(s.pv, 3); assert.equal(s.visitors, 2); assert.equal(s.sessions, 2); assert.equal(s.countries.DZ, 1); assert.equal(s.countries.FR, 1); assert.equal(s.devices.mobile, 1); assert.equal(s.devices.desktop, 1); assert.equal(s.langs.ar, 1);
+  assert.equal(s.refs['www.google.com'], 1); assert.equal(s.refs.direct, 1); assert.equal(s.entry['/'], 2); assert.equal(s.flow['/ → /contact/'], 1); assert.equal(s.clkTotal, 1); assert.equal(s.clicks['Go ← https://example.com/out'], 1);
   assert.ok(!/127\.0\.0\.1|"ip"/.test(fs.readFileSync(path.join(srv.dataDir, 'events.jsonl'), 'utf8')), 'no IP in the analytics file');
   assert.equal((await srv.client().get('/api/admin/stats')).status, 401, 'statistics are admin-only');
 });

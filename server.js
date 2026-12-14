@@ -1,8 +1,11 @@
 'use strict';
 /**
- * WHSTO website + admin panel — zero-dependency Node server (node:http only).
+ * WHSTO Portal API + admin panel — zero-dependency Node server (node:http only).
  *
- *   public site  : server-side rendered from views/ + published content (DATA_DIR/content/published.json)
+ * Hybrid architecture: the public site is served as static files by GitHub Pages (whsto.com); this server is the "Portal API":
+ *   /admin       : the admin panel, on the API's own origin (first-party, HttpOnly, SameSite=Strict cookies)
+ *   /api/t, /api/contact (also /api/v1/…) : the only endpoints the static pages call, with CORS limited to the site's origins
+ *   public pages : the same renderer also serves the site itself (preview, fallback hosting, and the source of the static export)
  *   /admin       : single-page admin panel (public/admin) talking to /api/admin/* — every route is deny-by-default:
  *                  session cookie -> user -> role permission -> CSRF token -> handler
  *   /preview/*   : the unpublished draft, visible only to signed-in editors
@@ -22,6 +25,10 @@ const { Messages } = require('./lib/messages');
 const { createRenderer, publicContact } = require('./lib/render');
 const { buildRoutes } = require('./lib/admin-api');
 const { legacyTransform } = require('./lib/legacy');
+const { Deployer } = require('./lib/ghdeploy');
+const R2 = require('./lib/r2');
+const TOTP = require('./lib/totp');
+const VERSION = require('./package.json').version;
 
 const ROOT = __dirname;
 const MB = 1048576;
@@ -51,9 +58,15 @@ async function createApp(opts = {}) {
     limits: { image: Number(env.UPLOAD_MAX_IMAGE_MB || 10) * MB, video: Number(env.UPLOAD_MAX_VIDEO_MB || 150) * MB, apk: Number(env.UPLOAD_MAX_APK_MB || 200) * MB },
     store: new Store(dataDir, path.join(ROOT, 'seed', 'content.json'), { transformSeed: legacyTransform(dataDir, log) }),
     users: new Users(dataDir), sessions: new Sessions(dataDir), throttle: new LoginThrottle(), rate: new RateLimiter(),
-    audit: new Audit(dataDir), tracker: new Tracker(dataDir), messages: new Messages(dataDir),
-    renderer: createRenderer({ viewsDir: path.join(ROOT, 'views'), origin }), fallbackEmail: ''
+    audit: new Audit(dataDir), tracker: new Tracker(dataDir, { retentionDays: env.ANALYTICS_RETENTION_DAYS }), messages: new Messages(dataDir),
+    renderer: createRenderer({ origin }), fallbackEmail: '', box: TOTP.box(secret), r2: R2.fromEnv(env), version: VERSION,
+    staticMode: String(env.STATIC_EXPORT || '') === '1',
+    require2fa: String(env.REQUIRE_2FA || '').split(',').map(x => x.trim()).filter(Boolean)
   };
+  S.deployer = new Deployer(S);
+  // Origins allowed to call the public endpoints from the browser (the static site on GitHub Pages). Default: SITE_URL and its www twin.
+  S.siteOrigins = new Set(String(env.PUBLIC_SITE_ORIGINS || '').split(',').map(x => x.trim().replace(/\/+$/, '')).filter(Boolean));
+  if (!S.siteOrigins.size) { S.siteOrigins.add(origin); try { const u = new URL(origin); S.siteOrigins.add(u.protocol + '//' + (u.host.startsWith('www.') ? u.host.slice(4) : 'www.' + u.host)); } catch (e) { /* ignore */ } }
   S.fallbackEmail = String(((S.store.published().site || {}).contact || {}).email || '');
   await S.users.bootstrap(env, log, S.fallbackEmail);
   const reset = await S.users.applyEnvReset(env, log);
@@ -70,6 +83,8 @@ async function createApp(opts = {}) {
   };
   const isHttps = req => !!req.socket.encrypted || (hops > 0 && String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https');
   const sameOrigin = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch (e) { return false; } };
+  const siteOrigin = req => { const o = String(req.headers.origin || ''); return o && S.siteOrigins.has(o) ? o : ''; };
+  const corsFor = req => { const o = siteOrigin(req); return o ? { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' } : { Vary: 'Origin' }; };
 
   const CSP_PUBLIC = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src 'self' https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
   const CSP_ADMIN = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
@@ -111,6 +126,8 @@ async function createApp(opts = {}) {
       ({ sid, user } = session(req));
       if (!user) return jsonErr(res, 401, 'يلزم تسجيل الدخول', { code: 'auth' });
       if (route.perm !== 'any' && !can(user.role, route.perm)) { S.audit.log(user, 'denied', method + ' ' + route.pattern, [], ip); return jsonErr(res, 403, 'لا تملك صلاحية لهذا الإجراء', { code: 'forbidden' }); }
+      // REQUIRE_2FA=super_admin,admin … : such accounts can only reach their own account/2FA routes until two-factor sign-in is on
+      if (S.require2fa.includes(user.role) && !(user.totp && user.totp.on) && !route.no2fa) return jsonErr(res, 403, 'فعّل التحقق بخطوتين لحسابك أولًا', { code: '2fa-required' });
       if (mutating) { const t = String(req.headers['x-csrf-token'] || ''); const ok = t.length === csrfFor(sid).length && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(csrfFor(sid))); if (!ok) return jsonErr(res, 403, 'رمز الحماية (CSRF) غير صالح، أعد تحميل الصفحة', { code: 'csrf' }); }
     } else ({ sid, user } = session(req));          // public routes never reject, but still learn who is calling (health: `authed`; login: rotates the old session)
     let body = {};
@@ -121,25 +138,28 @@ async function createApp(opts = {}) {
       setSession(id) { if (sid) S.sessions.destroy(sid); if (id) { c.sid = id; c.csrf = csrfFor(id); setCookie = 'wsid=' + id + '; ' + cookieAttrs(req, Math.floor(S.sessions.maxMs / 1000)); } else { c.sid = null; c.csrf = null; setCookie = 'wsid=; ' + cookieAttrs(req, 0); } }
     };
     const out = await route.fn(c);
+    if (out && out.__raw) return H.send(res, 200, out.body, Object.assign({ 'Cache-Control': 'no-store' }, baseHeaders(req), out.headers));
     H.json(res, 200, out === undefined ? { ok: true } : out, Object.assign({ 'Cache-Control': 'no-store' }, baseHeaders(req), setCookie ? { 'Set-Cookie': setCookie } : {}));
   }
 
   // ------------------------------------------------------------------ public endpoints
   async function beacon(req, res, ip) {
     const ua = String(req.headers['user-agent'] || ''); let body = '';
-    try { if (S.rate.hit('t' + ip, 240, 60000) && !S.tracker.isBot(ua)) body = (await H.readBody(req, 4096)).toString('utf8'); else req.resume(); } catch (e) { body = ''; }
-    res.writeHead(204, baseHeaders(req)); res.end();
+    const okOrigin = !req.headers.origin || sameOrigin(req) || !!siteOrigin(req);          // other sites cannot inject events
+    try { if (okOrigin && S.rate.hit('t' + ip, 240, 60000) && !S.tracker.isBot(ua)) body = (await H.readBody(req, 4096)).toString('utf8'); else req.resume(); } catch (e) { body = ''; }
+    res.writeHead(204, Object.assign(baseHeaders(req), corsFor(req))); res.end();
     try { if (body) S.tracker.fromBeacon(body, ua, ip, req.headers); } catch (e) { /* analytics never breaks the site */ }
   }
   async function contactForm(req, res, ip) {
-    if (!sameOrigin(req)) return jsonErr(res, 403, 'Forbidden');
-    const body = await H.readJsonBody(req, 16 * 1024);
-    if (body.website) return H.json(res, 200, { ok: true }, baseHeaders(req));                 // honeypot: pretend success, store nothing
-    if (!S.rate.hit('c' + ip, 5, 10 * 60e3) || !S.rate.hit('c*', 200, 3600e3)) return jsonErr(res, 429, 'Too many messages, please try again later');
+    const cors = corsFor(req);
+    if (!sameOrigin(req) && !siteOrigin(req)) return jsonErr(res, 403, 'Forbidden', {}, cors);
+    const body = await H.readJsonBody(req, 16 * 1024);                                     // JSON sent as text/plain (no CORS preflight) or application/json
+    if (body.website) return H.json(res, 200, { ok: true }, Object.assign(baseHeaders(req), cors));   // honeypot: pretend success, store nothing
+    if (!S.rate.hit('c' + ip, 5, 10 * 60e3) || !S.rate.hit('c*', 200, 3600e3)) return jsonErr(res, 429, 'Too many messages, please try again later', {}, cors);
     const name = clip(body.name, 80).trim(), email = clip(body.email, 120).trim(), message = clip(body.message, 2000).trim();
-    if (!name || !EMAIL.test(email) || message.length < 5) return jsonErr(res, 400, 'Please fill in your name, a valid e-mail and a message');
+    if (!name || !EMAIL.test(email) || message.length < 5) return jsonErr(res, 400, 'Please fill in your name, a valid e-mail and a message', {}, cors);
     S.messages.add({ name, email, message }, ip);
-    H.json(res, 200, { ok: true }, Object.assign({ 'Cache-Control': 'no-store' }, baseHeaders(req)));
+    H.json(res, 200, { ok: true }, Object.assign({ 'Cache-Control': 'no-store' }, baseHeaders(req), cors));
   }
   function download(req, res, slug) {
     const pub = S.store.published(); let key; try { key = decodeURIComponent(slug).toLowerCase(); } catch (e) { return null; }
@@ -147,7 +167,7 @@ async function createApp(opts = {}) {
     if (!app) return null;
     const ua = String(req.headers['user-agent'] || '');
     const resumed = /^bytes=[1-9]\d*-/.test(String(req.headers.range || ''));            // a resumed / ranged transfer is the same download, not a new one
-    if (req.method === 'GET' && !resumed && !S.tracker.isBot(ua)) S.tracker.log({ t: 'dl', x: app.slug, v: clip(H.cookies(req).wv, 40), s: '', p: clip(req.headers.referer, 150) }, clientIp(req), req.headers);
+    if (req.method === 'GET' && !resumed && !S.tracker.isBot(ua)) try { S.tracker.download(app.slug, clientIp(req), ua, req.headers, req.headers.referer); } catch (e) { /* never block a download */ }
     if (app.apk_url.startsWith('/uploads/')) {
       const f = H.safeJoin(uploadDir, app.apk_url.slice('/uploads/'.length));
       if (f && H.serveFile(req, res, f, { cache: 'no-cache', headers: Object.assign(baseHeaders(req), { 'Content-Security-Policy': "sandbox; default-src 'none'" }), attachment: app.slug + '.apk' })) return true;
@@ -162,14 +182,15 @@ async function createApp(opts = {}) {
   }
   function manifest() {
     const p = S.store.published(), th = (p.site && p.site.theme) || {};
-    return JSON.stringify({ name: 'WHSTO', short_name: 'WHSTO', start_url: '/', display: 'standalone', background_color: th.bg || '#040818', theme_color: th.bg || '#040818', icons: [{ src: '/assets/img/favicon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/favicon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1);
+    return JSON.stringify({ name: 'WHSTO', short_name: 'WHSTO', description: 'Innovate • Create • Inspire', start_url: '/', lang: 'ar', dir: 'rtl', display: 'standalone', background_color: th.bg || '#090b16', theme_color: th.bg || '#090b16', icons: [{ src: '/assets/img/favicon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/favicon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1);
   }
   const robots = () => 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview/\nDisallow: /dl/\nSitemap: ' + origin + '/sitemap.xml\n';
 
   function servePage(req, res, content, pathname, preview) {
     const hit = S.renderer.resolve(content, pathname, preview);
     if (hit && hit.type === 'redirect') return redirect(res, 301, (preview ? '/preview' : '') + hit.to, baseHeaders(req));
-    const r = S.renderer.render(content, hit || { type: '404' }, { preview });
+    const opts = S.staticMode ? { preview, apiBase: (content.site && content.site.api_url) || '', cspMeta: true } : { preview };
+    const r = S.renderer.render(content, hit || { type: '404', lang: S.renderer.langOf(pathname) }, opts);
     sendHtml(req, res, r.status, r.html, preview ? { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } : undefined);
   }
 
@@ -179,9 +200,11 @@ async function createApp(opts = {}) {
     let url; try { url = new URL(req.url, 'http://x'); } catch (e) { return jsonErr(res, 400, 'Bad request'); }
     let pathname = url.pathname; if (pathname.includes('\0')) return jsonErr(res, 400, 'Bad request');
     const m = req.method;
+    if (pathname.startsWith('/api/v1/')) { pathname = '/api/' + pathname.slice(8); url.pathname = pathname; }   // versioned API (v1 = current)
 
-    if (pathname === '/health') return H.json(res, 200, { ok: true }, Object.assign({ 'Cache-Control': 'no-store' }, baseHeaders(req)));
+    if (pathname === '/health' || pathname === '/api/health') return H.json(res, 200, { ok: true, service: 'whsto-portal-api', version: VERSION, api: 'v1' }, Object.assign({ 'Cache-Control': 'no-store' }, baseHeaders(req)));
     if (pathname.startsWith('/api/admin/')) return adminApi(req, res, url, ip);
+    if ((pathname === '/api/t' || pathname === '/api/contact') && m === 'OPTIONS') { res.writeHead(204, Object.assign(baseHeaders(req), corsFor(req))); return res.end(); }
     if (pathname === '/api/t' && m === 'POST') return beacon(req, res, ip);
     if (pathname === '/api/contact' && m === 'POST') return contactForm(req, res, ip);
     if (pathname === '/api/public/site-contact') {

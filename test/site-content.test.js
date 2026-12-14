@@ -39,11 +39,11 @@ test('contact e-mail / WhatsApp / social: edit -> draft only -> preview -> publi
   const pubr = await publish(o); assert.ok(pubr.json.snapshot && pubr.json.publishedAt);
   for (const p of pages) { const h = await text(anon, p); assert.ok(!h.includes(old.email), p + ' must not keep the old e-mail'); }
   const home = await text(anon, '/');
-  assert.ok(home.includes('href="mailto:' + FULL.email + '"') && home.includes('>' + FULL.email + '<'), 'home support section');
+  assert.ok(home.includes('href="mailto:' + FULL.email + '"') && home.includes('>' + FULL.email + '<'), 'home: footer e-mail');
   assert.ok(home.includes('href="' + WA_LINK + '"'), 'home: WhatsApp link built from the number');
   assert.ok(home.includes('@example.test'), 'home: social handles');
   const contact = await text(anon, '/contact/'); assert.ok(contact.includes('href="mailto:' + FULL.email + '"') && contact.includes('href="' + WA_LINK + '"') && contact.includes('href="' + FULL.tiktok + '"') && contact.includes('href="' + FULL.instagram + '"') && contact.includes('href="' + FULL.facebook + '"'), 'contact page');
-  const footer = (await text(anon, '/')).match(/<div id="soc"[^>]*>([\s\S]*?)<\/div>/); assert.ok(footer, 'footer social block'); assert.ok(footer[1].includes(WA_LINK) && footer[1].includes(FULL.tiktok) && footer[1].includes(FULL.instagram) && footer[1].includes(FULL.facebook), 'footer');
+  const footer = (await text(anon, '/')).match(/<div class="soc" id="soc">([\s\S]*?)<\/div>/); assert.ok(footer, 'footer social block'); assert.ok(footer[1].includes(WA_LINK) && footer[1].includes(FULL.tiktok) && footer[1].includes(FULL.instagram) && footer[1].includes(FULL.facebook), 'footer');
   const tz = await text(anon, '/tikboz/'); assert.ok(tz.includes('href="mailto:' + FULL.email + '"'), 'app page: support button + legal card use the token');
   for (const p of ['/privacy/', '/tikboz/privacy/']) assert.ok((await text(anon, p)).includes(FULL.email), 'policy ' + p + ' uses {{contact.email}}');
   assert.ok(home.includes('"email":"' + FULL.email + '"') && home.includes(FULL.facebook), 'schema.org Organization data');
@@ -187,9 +187,10 @@ test('legal pages are sanitised and understand contact tokens; app legal pages c
   const srv = await boot(t); const o = await owner(srv); const anon = srv.client();
   const doc = { title: { ar: 'سياسة الخصوصية', en: 'Privacy Policy' }, updated: { ar: 'اليوم', en: 'Today' }, body: { ar: '<p>مرحبًا</p><script>alert(1)</script><img src=x onerror=alert(1)><a href="javascript:alert(1)">x</a><iframe src="https://evil.example"></iframe>', en: '<p>Write to {{contact.email}}</p><a href="{{contact.email_link}}">mail</a>' } };
   ok(await o.put('/api/admin/docs/privacy', doc)); await publish(o);
-  const h = ok(await anon.get('/privacy/')).text;
+  const h = ok(await anon.get('/privacy/')).text, en = ok(await anon.get('/en/privacy/')).text, fr = ok(await anon.get('/fr/privacy/')).text;
   assert.ok(h.includes('<p>مرحبًا</p>')); assert.ok(!/<script>alert|onerror|javascript:|<iframe/i.test(h), 'dangerous markup is removed');
-  assert.ok(h.includes('Write to ' + srv.S.store.published().site.contact.email) && h.includes('href="mailto:'), 'tokens work inside policy text');
+  assert.ok(en.includes('Write to ' + srv.S.store.published().site.contact.email) && en.includes('href="mailto:'), 'tokens work inside policy text');
+  assert.ok(fr.includes('Write to ') && fr.includes('class="fallback"'), 'a missing French body falls back to English, with a notice');
   await bad(o.put('/api/admin/docs/Bad Key', doc), 'مفتاح'); await bad(o.put('/api/admin/docs/ghost:privacy', doc), 'التطبيق'); await bad(o.put('/api/admin/docs/privacy', { ...doc, title: { ar: '', en: '' } }), 'عنوان');
   await bad(o.del('/api/admin/docs/privacy'), 'الأساسية');
   assert.equal(ok(await anon.get('/tikboz/terms/')).status, 200);
@@ -198,19 +199,19 @@ test('legal pages are sanitised and understand contact tokens; app legal pages c
   assert.ok(!ok(await anon.get('/tikboz/')).text.includes('/tikboz/terms/'), 'the link to the removed page is gone');
 });
 
-test('page texts (slots): edit, publish, revert to the default; unsafe values refused', async t => {
+test('page texts (slots): edit, publish, revert to the default; escaped; unknown keys refused', async t => {
   const srv = await boot(t); const o = await owner(srv); const anon = srv.client(); const reg = srv.S.renderer.registry;
-  const key = Object.keys(reg).find(k => /^home\.hero\.t\d+$/.test(k) && reg[k].kind === 'text'); assert.ok(key, 'a hero text slot exists');
+  const key = 'home.hero.lead'; assert.ok(reg[key] && reg[key].kind === 'text', 'a hero text slot exists');
   const def = reg[key].def; const slots = ok(await o.get('/api/admin/slots?page=home')).json; assert.ok(slots.items.some(i => i.key === key));
-  ok(await o.put('/api/admin/slots', { slots: { [key]: { ar: 'عنوان اختباري جديد', en: 'A brand new test headline' } } }));
+  ok(await o.put('/api/admin/slots', { slots: { [key]: { ar: 'عنوان اختباري جديد', en: 'A brand new test headline', fr: 'Un tout nouveau titre' } } }));
   assert.ok(!ok(await anon.get('/')).text.includes('عنوان اختباري جديد'), 'draft only'); assert.ok(ok(await o.get('/preview/')).text.includes('عنوان اختباري جديد'));
-  await publish(o); const h = ok(await anon.get('/')).text; assert.ok(h.includes('عنوان اختباري جديد') && h.includes('A brand new test headline'));
-  ok(await o.put('/api/admin/slots', { slots: { [key]: { ar: null, en: null } } })); await publish(o);
-  const back = ok(await anon.get('/')).text; assert.ok(!back.includes('عنوان اختباري جديد')); assert.ok(back.includes(def.ar), 'the template default is back');
+  await publish(o);
+  assert.ok(ok(await anon.get('/')).text.includes('عنوان اختباري جديد')); assert.ok(ok(await anon.get('/en/')).text.includes('A brand new test headline')); assert.ok(ok(await anon.get('/fr/')).text.includes('Un tout nouveau titre'));
+  ok(await o.put('/api/admin/slots', { slots: { [key]: { ar: null, en: null, fr: null } } })); await publish(o);
+  const back = ok(await anon.get('/')).text; assert.ok(!back.includes('عنوان اختباري جديد')); assert.ok(back.includes(def.ar), 'the default text is back');
   await bad(o.put('/api/admin/slots', { slots: { 'no.such.key': { ar: 'x' } } }), 'حقل غير معروف'); await bad(o.put('/api/admin/slots', {}), 'slots');
-  const href = Object.keys(reg).find(k => reg[k].kind === 'href'), src = Object.keys(reg).find(k => reg[k].kind === 'src');
-  await bad(o.put('/api/admin/slots', { slots: { [href]: 'javascript:alert(1)' } })); await bad(o.put('/api/admin/slots', { slots: { [src]: 'http://example.com/a.png' } }));
-  ok(await o.put('/api/admin/slots', { slots: { [href]: '/contact/' } })); assert.equal(srv.S.store.draft().slots[href], '/contact/');
+  ok(await o.put('/api/admin/slots', { slots: { [key]: { en: '<img src=x onerror=alert(1)>' } } })); await publish(o);
+  const en = ok(await anon.get('/en/')).text; assert.ok(!en.includes('<img src=x') && en.includes('&lt;img src=x'), 'slot text is always escaped');
 });
 
 test('draft / publish / discard / versions: confirmation, snapshots, owner-only restore', async t => {
