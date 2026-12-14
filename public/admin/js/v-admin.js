@@ -11,7 +11,7 @@
   const score = pw => { let s = 0; if (pw.length >= 10) s++; if (pw.length >= 14) s++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++; if (/\d/.test(pw)) s++; if (/[^A-Za-z0-9]/.test(pw)) s++; return s; };
   // password input + show/hide + generator + strength meter
   const pwField = (obj, path, label) => {
-    const inp = U.inp(obj, path, { type: 'password', dir: 'ltr', autocomplete: 'new-password', minlength: 10 });
+    const inp = U.inp(obj, path, { type: 'password', dir: 'ltr', autocomplete: 'new-password', minlength: 10, 'aria-label': label });
     const meter = h('div', { class: 'pw-meter' }, h('i')); const hint = h('small', { class: 'hint' });
     const upd = () => { const sc = score(inp.value); meter.firstChild.style.width = Math.min(100, sc * 20) + '%'; meter.firstChild.style.background = sc < 3 ? 'var(--err)' : sc < 5 ? 'var(--warn)' : 'var(--ok)'; hint.textContent = inp.value.length < 10 ? t('10 أحرف على الأقل') : sc < 3 ? t('ضعيفة: أضف أحرفًا كبيرة وأرقامًا ورموزًا') : t('جيدة'); };
     inp.addEventListener('input', upd); upd();

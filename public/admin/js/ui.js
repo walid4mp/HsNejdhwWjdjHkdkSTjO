@@ -22,7 +22,7 @@
   U.color = (obj, path) => { const el = h('input', { type: 'color' }); el.value = A.get(obj, path) || '#000000'; el.addEventListener('input', () => { A.set(obj, path, el.value); mark(); }); return el; };
   // Arabic + English + French (an empty French field falls back to English on the site, with a notice)
   U.bi = (label, obj, path, { area, rows, ph } = {}) => {
-    const mk = l => (area ? U.txt(obj, path + '.' + l, { rows: rows || 3, dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: ph || '' }) : U.inp(obj, path + '.' + l, { dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: ph || '' }));
+    const mk = l => { const at = { dir: l === 'ar' ? 'rtl' : 'ltr', placeholder: ph || '', 'aria-label': label + ' (' + l.toUpperCase() + ')', lang: l }; return area ? U.txt(obj, path + '.' + l, Object.assign({ rows: rows || 3 }, at)) : U.inp(obj, path + '.' + l, at); };
     return h('div', { class: 'fld bi' }, h('span', { class: 'lbl', text: label }), h('div', { class: 'bi-g' }, h('div', null, h('small', { class: 'tag', text: 'AR' }), mk('ar')), h('div', null, h('small', { class: 'tag', text: 'EN' }), mk('en')), h('div', null, h('small', { class: 'tag', text: 'FR' }), mk('fr'))));
   };
 
