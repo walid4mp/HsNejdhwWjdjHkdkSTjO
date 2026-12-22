@@ -567,25 +567,25 @@
     "fr": "L’univers des livres"
    },
    "description": {
-    "ar": "اكتشف عالماً من الكتب والروايات والمعرفة، واقرأ وانشر مؤلفاتك.",
-    "en": "Discover a world of books, novels and knowledge; read and publish your own works.",
-    "fr": "Découvrez un monde de livres, de romans et de savoir ; lisez et publiez vos propres œuvres."
+    "ar": "اقرأ قصصاً عربية في الرومانسية والرعب والمغامرات وغيرها، وأكمل من حيث توقفت، وانشر كتابك أنت.",
+    "en": "Read Arabic stories in romance, horror, adventure and more, pick up where you left off, and publish your own book.",
+    "fr": "Lisez des histoires en arabe — romance, horreur, aventure et plus —, reprenez là où vous étiez et publiez votre propre livre."
    },
    "bullets": [
     {
-     "ar": "مكتبة ضخمة",
-     "en": "A large library",
-     "fr": "Une grande bibliothèque"
+     "ar": "قصص عربية أصلية",
+     "en": "Original Arabic stories",
+     "fr": "Histoires originales en arabe"
     },
     {
-     "ar": "قراءة ممتعة",
-     "en": "Enjoyable reading",
-     "fr": "Une lecture agréable"
+     "ar": "قارئ مريح يحفظ موضعك",
+     "en": "A comfortable reader that keeps your place",
+     "fr": "Un lecteur confortable qui garde votre page"
     },
     {
-     "ar": "نشر مؤلفاتك",
-     "en": "Publish your works",
-     "fr": "Publiez vos œuvres"
+     "ar": "اكتب كتابك وانشره",
+     "en": "Write and publish your book",
+     "fr": "Écrivez et publiez votre livre"
     }
    ],
    "category": {
@@ -599,11 +599,16 @@
     "en": "Coming soon",
     "fr": "Bientôt"
    },
-   "icon": "/assets/img/kawn-icon.svg",
-   "poster": "/assets/img/kawn-icon.svg",
-   "card_image": "/assets/img/kawn-phone.webp",
-   "og_image": "",
-   "screenshots": [],
+   "icon": "/assets/img/kawn-library-icon.webp",
+   "poster": "/assets/img/poster-kawn-library.webp",
+   "card_image": "/assets/img/kawn-library-phone.webp",
+   "og_image": "/assets/img/kawn-library-og.jpg",
+   "screenshots": [
+    "/assets/img/kawn-library-shot-1.webp",
+    "/assets/img/kawn-library-shot-2.webp",
+    "/assets/img/kawn-library-shot-3.webp",
+    "/assets/img/kawn-library-shot-4.webp"
+   ],
    "video": "",
    "video_poster": "",
    "apk_url": "",
@@ -617,40 +622,79 @@
     {
      "icon": "📚",
      "title": {
-      "ar": "مكتبة ضخمة",
-      "en": "A large library",
-      "fr": "Une grande bibliothèque"
+      "ar": "قصص في 12 تصنيفاً",
+      "en": "Stories in 12 genres",
+      "fr": "Des histoires dans 12 genres"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "رومانسية ورعب وغموض ودراما ومغامرات وشعر وغيرها.",
+      "en": "Romance, horror, mystery, drama, adventure, poetry and more.",
+      "fr": "Romance, horreur, mystère, drame, aventure, poésie et plus."
      }
     },
     {
      "icon": "📖",
      "title": {
-      "ar": "قراءة ممتعة",
-      "en": "Enjoyable reading",
-      "fr": "Une lecture agréable"
+      "ar": "قارئ على ذوقك",
+      "en": "A reader that suits you",
+      "fr": "Un lecteur à votre goût"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "حجم الخط والهوامش والوضع الليلي، مع إشارات وملاحظات وبحث داخل الكتاب.",
+      "en": "Text size, margins and night mode, with bookmarks, notes and search inside the book.",
+      "fr": "Taille du texte, marges et mode nuit, avec signets, notes et recherche dans le livre."
+     }
+    },
+    {
+     "icon": "🔖",
+     "title": {
+      "ar": "أكمل من حيث توقفت",
+      "en": "Pick up where you left off",
+      "fr": "Reprenez où vous étiez"
+     },
+     "desc": {
+      "ar": "موضعك ومفضلتك متزامنان مع حسابك.",
+      "en": "Your place and favourites are synced with your account.",
+      "fr": "Votre page et vos favoris sont synchronisés avec votre compte."
      }
     },
     {
      "icon": "✍️",
      "title": {
-      "ar": "نشر مؤلفاتك",
-      "en": "Publish your works",
-      "fr": "Publiez vos œuvres"
+      "ar": "انشر كتابك",
+      "en": "Publish your book",
+      "fr": "Publiez votre livre"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "اكتبه فصلاً فصلاً، وتراجعه لجنة المكتبة قبل نشره.",
+      "en": "Write it chapter by chapter; the library’s committee reviews it before publication.",
+      "fr": "Écrivez-le chapitre par chapitre ; le comité de la bibliothèque le relit avant publication."
+     }
+    },
+    {
+     "icon": "✨",
+     "title": {
+      "ar": "مساعد قراءة",
+      "en": "A reading assistant",
+      "fr": "Un assistant de lecture"
+     },
+     "desc": {
+      "ar": "يلخّص ويشرح ويجيب عن أسئلتك حول الكتاب. إجاباته آلية وقد تخطئ.",
+      "en": "Summarises, explains and answers questions about the book. Its answers are automated and can be wrong.",
+      "fr": "Il résume, explique et répond à vos questions sur le livre. Ses réponses sont automatiques et peuvent être erronées."
+     }
+    },
+    {
+     "icon": "🌍",
+     "title": {
+      "ar": "ثلاث لغات",
+      "en": "Three languages",
+      "fr": "Trois langues"
+     },
+     "desc": {
+      "ar": "الواجهة بالعربية والفرنسية والإنجليزية. الكتب الحالية بالعربية.",
+      "en": "The interface is in Arabic, French and English. Current books are in Arabic.",
+      "fr": "Interface en arabe, français et anglais. Les livres actuels sont en arabe."
      }
     }
    ],
@@ -661,21 +705,23 @@
    },
    "seo": {
     "title": {
-     "ar": "Kawn Library | WHSTO",
+     "ar": "Kawn Library — مكتبة الكون | WHSTO",
      "en": "Kawn Library | WHSTO",
      "fr": "Kawn Library | WHSTO"
     },
     "description": {
-     "ar": "اكتشف عالماً من الكتب والروايات والمعرفة، واقرأ وانشر مؤلفاتك.",
-     "en": "Discover a world of books, novels and knowledge; read and publish your own works.",
-     "fr": "Découvrez un monde de livres, de romans et de savoir ; lisez et publiez vos propres œuvres."
+     "ar": "اقرأ قصصاً عربية في الرومانسية والرعب والمغامرات وغيرها، وأكمل من حيث توقفت، وانشر كتابك أنت.",
+     "en": "Read Arabic stories in romance, horror, adventure and more, pick up where you left off, and publish your own book.",
+     "fr": "Lisez des histoires en arabe — romance, horreur, aventure et plus —, reprenez là où vous étiez et publiez votre propre livre."
     }
    },
    "theme": {
-    "c1": "#D9AC45",
-    "c2": "#d97706"
+    "c1": "#5B7BEA",
+    "c2": "#FF8A70"
    },
-   "platforms": [],
+   "platforms": [
+    "android"
+   ],
    "website_url": ""
   },
   {
@@ -1350,6 +1396,111 @@
      "ar": "الشروط والأحكام لتطبيق TIKBOZ",
      "en": "Terms & Conditions — TIKBOZ",
      "fr": "Conditions générales — TIKBOZ"
+    }
+   }
+  },
+  "kawn-library:privacy": {
+   "id": "kawn-library:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 22 ديسمبر 2026",
+    "en": "Last updated: December 22, 2026",
+    "fr": "Dernière mise à jour : 22 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص تطبيق Kawn Library (com.kawn.library) الذي تطوره WHSTO.",
+    "en": "Applies to the Kawn Library app (com.kawn.library), developed by WHSTO.",
+    "fr": "S’applique à l’application Kawn Library (com.kawn.library), développée par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. البيانات التي نجمعها</h2><ul><li><b>الحساب:</b> البريد الإلكتروني والاسم، والصورة إن أضفتها. كلمة المرور تُحفظ مشفّرة ولا نطّلع عليها.</li><li><b>القراءة:</b> الكتب المحفوظة، وموضع القراءة، والإشارات والملاحظات.</li><li><b>ما تكتبه:</b> الكتب والتقييمات والتعليقات والبلاغات.</li><li><b>الجهاز:</b> رمز الإشعارات إن سمحت بها.</li><li><b>الاشتراك:</b> حالته ورقم العملية إن اشتركت. الدفع عبر Google Play، ولا نستلم بيانات بطاقتك.</li></ul><h2 id=\"s2\">2. كيف نستخدمها</h2><p>لتشغيل حسابك ومزامنة قراءتك واقتراح الكتب وإرسال الإشعارات التي تسمح بها والتحقق من الاشتراك ومنع إساءة الاستخدام. لا نبيع بياناتك.</p><h2 id=\"s3\">3. المساعد الذكي</h2><p>عند استخدامه يُرسل سؤالك والمقطع المتعلق به إلى مزود الذكاء الاصطناعي لمعالجة الطلب، ولا نحفظ المحادثة في قاعدة بياناتنا. إذا أبلغت عن إجابة يُحفظ نصها مع البلاغ. لا ترسل معلومات حساسة.</p><h2 id=\"s4\">4. مزودو الخدمة</h2><p>Supabase للحسابات والبيانات، وRender للخادم، وGoogle للذكاء الاصطناعي والإشعارات والدفع والإعلانات. قد تُعالج البيانات خارج بلدك.</p><h2 id=\"s5\">5. الإعلانات</h2><p>قد يعرض التطبيق إعلانات Google AdMob لغير المشتركين، وقد تستخدم معرّف الإعلان في جهازك. تُطلب موافقتك حيث يلزم القانون.</p><h2 id=\"s6\">6. الحماية</h2><p>تُنقل البيانات مشفّرة (HTTPS)، وتمنع قواعد الخادم أي مستخدم من قراءة بيانات غيره الخاصة.</p><h2 id=\"s7\">7. الاحتفاظ والحذف</h2><p>نحتفظ ببياناتك ما دام حسابك موجوداً. يمكنك تعديلها أو حذف حسابك في أي وقت: <a href=\"/apps/kawn-library/delete-account/\">حذف الحساب</a>.</p><h2 id=\"s8\">8. العمر</h2><p>التطبيق موجّه لمن عمره 13 عاماً فأكثر، وفيه قصص رعب. إن علمنا بحساب لطفل أصغر حذفناه.</p><h2 id=\"s9\">9. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Data we collect</h2><ul><li><b>Account:</b> e-mail and name, and a photo if you add one. Passwords are stored hashed; we never see them.</li><li><b>Reading:</b> saved books, reading progress, bookmarks and notes.</li><li><b>What you write:</b> books, reviews, comments and reports.</li><li><b>Device:</b> a notification token, if you allow notifications.</li><li><b>Subscription:</b> its status and transaction reference, if you subscribe. Google Play handles payment; we never receive card details.</li></ul><h2 id=\"s2\">2. How we use it</h2><p>To run your account, sync your reading, suggest books, send the notifications you allow, verify subscriptions and prevent abuse. We do not sell your data.</p><h2 id=\"s3\">3. AI assistant</h2><p>When you use it, your question and the related passage are sent to the AI provider to process the request; we do not store the conversation in our database. If you report an answer, its text is kept with the report. Do not send sensitive information.</p><h2 id=\"s4\">4. Service providers</h2><p>Supabase for accounts and data, Render for the server, and Google for AI, notifications, payments and ads. Data may be processed outside your country.</p><h2 id=\"s5\">5. Advertising</h2><p>The app may show Google AdMob ads to non-subscribers, which may use your device’s advertising ID. Consent is requested where the law requires it.</p><h2 id=\"s6\">6. Security</h2><p>Data is encrypted in transit (HTTPS), and server-side rules stop users from reading each other’s private data.</p><h2 id=\"s7\">7. Retention and deletion</h2><p>We keep your data while your account exists. You can edit it or delete your account at any time: <a href=\"/apps/kawn-library/delete-account/\">delete your account</a>.</p><h2 id=\"s8\">8. Age</h2><p>The app is meant for people aged 13 and over and includes horror stories. If we learn of an account belonging to a younger child, we delete it.</p><h2 id=\"s9\">9. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Données collectées</h2><ul><li><b>Compte :</b> e-mail et nom, et une photo si vous l’ajoutez. Le mot de passe est stocké haché ; nous ne le voyons jamais.</li><li><b>Lecture :</b> livres enregistrés, progression, signets et notes.</li><li><b>Ce que vous écrivez :</b> livres, avis, commentaires et signalements.</li><li><b>Appareil :</b> un jeton de notification, si vous les autorisez.</li><li><b>Abonnement :</b> son état et la référence de transaction, si vous vous abonnez. Google Play gère le paiement ; nous ne recevons jamais vos données bancaires.</li></ul><h2 id=\"s2\">2. Utilisation</h2><p>Pour faire fonctionner votre compte, synchroniser votre lecture, suggérer des livres, envoyer les notifications autorisées, vérifier l’abonnement et prévenir les abus. Nous ne vendons pas vos données.</p><h2 id=\"s3\">3. Assistant IA</h2><p>Lorsque vous l’utilisez, votre question et le passage concerné sont transmis au fournisseur d’IA pour traiter la demande ; nous ne conservons pas la conversation dans notre base. Si vous signalez une réponse, son texte est conservé avec le signalement. N’envoyez pas d’informations sensibles.</p><h2 id=\"s4\">4. Prestataires</h2><p>Supabase pour les comptes et les données, Render pour le serveur, Google pour l’IA, les notifications, les paiements et la publicité. Les données peuvent être traitées hors de votre pays.</p><h2 id=\"s5\">5. Publicité</h2><p>L’application peut afficher des annonces Google AdMob aux non-abonnés, qui peuvent utiliser l’identifiant publicitaire de l’appareil. Votre consentement est demandé lorsque la loi l’exige.</p><h2 id=\"s6\">6. Sécurité</h2><p>Les données sont chiffrées en transit (HTTPS) et des règles côté serveur empêchent un utilisateur de lire les données privées d’un autre.</p><h2 id=\"s7\">7. Conservation et suppression</h2><p>Nous conservons vos données tant que votre compte existe. Vous pouvez les modifier ou supprimer votre compte à tout moment : <a href=\"/apps/kawn-library/delete-account/\">supprimer le compte</a>.</p><h2 id=\"s8\">8. Âge</h2><p>L’application s’adresse aux personnes de 13 ans et plus et contient des histoires d’horreur. Si nous apprenons qu’un compte appartient à un enfant plus jeune, nous le supprimons.</p><h2 id=\"s9\">9. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة الخصوصية — Kawn Library | WHSTO",
+     "en": "Privacy Policy — Kawn Library | WHSTO",
+     "fr": "Politique de confidentialité — Kawn Library | WHSTO"
+    },
+    "description": {
+     "ar": "تخص تطبيق Kawn Library (com.kawn.library) الذي تطوره WHSTO.",
+     "en": "Applies to the Kawn Library app (com.kawn.library), developed by WHSTO.",
+     "fr": "S’applique à l’application Kawn Library (com.kawn.library), développée par WHSTO."
+    }
+   }
+  },
+  "kawn-library:terms": {
+   "id": "kawn-library:terms",
+   "title": {
+    "ar": "شروط الاستخدام",
+    "en": "Terms of Use",
+    "fr": "Conditions d’utilisation"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 22 ديسمبر 2026",
+    "en": "Last updated: December 22, 2026",
+    "fr": "Dernière mise à jour : 22 décembre 2026"
+   },
+   "note": {
+    "ar": "باستخدامك تطبيق Kawn Library فأنت توافق على هذه الشروط.",
+    "en": "By using the Kawn Library app you accept these terms.",
+    "fr": "En utilisant l’application Kawn Library, vous acceptez ces conditions."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. الحساب</h2><p>أنت مسؤول عن حماية حسابك وصحة بياناتك. قد نوقف الحسابات التي تخالف هذه الشروط.</p><h2 id=\"s2\">2. حقوق النشر</h2><p>تبقى حقوق الكتب لأصحابها. لا تنسخ كتاباً أو تنزّله أو تعد توزيعه إلا حيث يتيح التطبيق ذلك صراحة. انشر فقط ما تملك حقوقه أو لديك تصريح به.</p><h2 id=\"s3\">3. المحتوى والسلوك</h2><p>يُمنع المحتوى غير القانوني أو المسيء أو المضلل، ومحاولات تجاوز حماية الخدمة. تراجع لجنة المكتبة الكتب قبل نشرها، ويمكنك الإبلاغ عن أي كتاب أو تعليق أو مستخدم من داخل التطبيق.</p><h2 id=\"s4\">4. الاشتراكات</h2><p>إن توفرت الاشتراكات فهي تتجدد تلقائياً عبر Google Play ما لم تُلغَ قبل موعد التجديد، وتبقى مزاياها حتى نهاية الفترة المدفوعة. الاسترداد وفق سياسة Google Play.</p><h2 id=\"s5\">5. المساعد الذكي</h2><p>إجاباته آلية وقد تخطئ، وليست بديلاً عن مراجعتك. يمكنك الإبلاغ عن أي إجابة.</p><h2 id=\"s6\">6. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Account</h2><p>You are responsible for keeping your account secure and your details accurate. Accounts that break these terms may be suspended.</p><h2 id=\"s2\">2. Copyright</h2><p>Books remain the property of their rights holders. Do not copy, download or redistribute a book except where the app explicitly allows it. Publish only work you hold the rights to or have permission for.</p><h2 id=\"s3\">3. Content and conduct</h2><p>Illegal, abusive or misleading content and attempts to bypass the service’s protections are prohibited. The library’s committee reviews books before publication, and you can report any book, comment or user in the app.</p><h2 id=\"s4\">4. Subscriptions</h2><p>Where subscriptions are offered, they renew automatically through Google Play unless cancelled before renewal, and benefits last until the end of the paid period. Refunds follow Google Play policy.</p><h2 id=\"s5\">5. AI assistant</h2><p>Its answers are automated and can be wrong; they do not replace your own judgement. You can report any answer.</p><h2 id=\"s6\">6. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Compte</h2><p>Vous êtes responsable de la sécurité de votre compte et de l’exactitude de vos données. Les comptes qui enfreignent ces conditions peuvent être suspendus.</p><h2 id=\"s2\">2. Droit d’auteur</h2><p>Les livres restent la propriété de leurs ayants droit. Ne copiez, téléchargez ou redistribuez un livre que lorsque l’application le permet expressément. Ne publiez que des œuvres dont vous détenez les droits ou l’autorisation.</p><h2 id=\"s3\">3. Contenu et conduite</h2><p>Les contenus illégaux, abusifs ou trompeurs et toute tentative de contourner les protections du service sont interdits. Le comité de la bibliothèque relit les livres avant publication, et vous pouvez signaler tout livre, commentaire ou utilisateur dans l’application.</p><h2 id=\"s4\">4. Abonnements</h2><p>Lorsqu’ils sont proposés, les abonnements se renouvellent automatiquement via Google Play sauf annulation avant l’échéance ; les avantages durent jusqu’à la fin de la période payée. Les remboursements suivent la politique de Google Play.</p><h2 id=\"s5\">5. Assistant IA</h2><p>Ses réponses sont automatiques et peuvent être erronées ; elles ne remplacent pas votre jugement. Vous pouvez signaler toute réponse.</p><h2 id=\"s6\">6. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "شروط الاستخدام — Kawn Library | WHSTO",
+     "en": "Terms of Use — Kawn Library | WHSTO",
+     "fr": "Conditions d’utilisation — Kawn Library | WHSTO"
+    },
+    "description": {
+     "ar": "باستخدامك تطبيق Kawn Library فأنت توافق على هذه الشروط.",
+     "en": "By using the Kawn Library app you accept these terms.",
+     "fr": "En utilisant l’application Kawn Library, vous acceptez ces conditions."
+    }
+   }
+  },
+  "kawn-library:delete-account": {
+   "id": "kawn-library:delete-account",
+   "title": {
+    "ar": "حذف الحساب",
+    "en": "Delete your account",
+    "fr": "Supprimer votre compte"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 22 ديسمبر 2026",
+    "en": "Last updated: December 22, 2026",
+    "fr": "Dernière mise à jour : 22 décembre 2026"
+   },
+   "note": {
+    "ar": "كيف تحذف حسابك في تطبيق Kawn Library وبياناته، من التطبيق أو دونه.",
+    "en": "How to delete your Kawn Library account and its data, with or without the app.",
+    "fr": "Comment supprimer votre compte Kawn Library et ses données, avec ou sans l’application."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من التطبيق</h2><p>افتح حسابي ← الأمان ← حذف الحساب، ثم أكّد. الحذف نهائي ولا يمكن التراجع عنه.</p><h2 id=\"s2\">2. دون التطبيق</h2><p>أرسل رسالة عنوانها «حذف حساب Kawn Library» إلى <a href=\"{{contact.email_link}}\">{{contact.email}}</a> من البريد المسجّل في حسابك. نتحقق من أنك صاحب الحساب ثم نحذفه ونؤكد لك ذلك بالبريد.</p><h2 id=\"s3\">3. ما يُحذف</h2><p>الحساب والملف الشخصي، والمكتبة وموضع القراءة والملاحظات، والكتب التي نشرتها.</p><h2 id=\"s4\">4. ما يبقى</h2><p>سجلات الدفع، دون ربطها بهويتك، لأغراض محاسبية.</p><h2 id=\"s5\">5. اشتراك Google Play</h2><p>حذف الحساب لا يلغي الاشتراك. ألغِه من متجر Google Play.</p>",
+    "en": "<h2 id=\"s1\">1. In the app</h2><p>Open Account → Security → Delete account, then confirm. Deletion is permanent and cannot be undone.</p><h2 id=\"s2\">2. Without the app</h2><p>Send a message titled “Delete my Kawn Library account” to <a href=\"{{contact.email_link}}\">{{contact.email}}</a> from the e-mail address registered to your account. We check that the account is yours, delete it and confirm by e-mail.</p><h2 id=\"s3\">3. What is deleted</h2><p>The account and profile, your library, reading progress and notes, and the books you published.</p><h2 id=\"s4\">4. What is kept</h2><p>Payment records, without a link to your identity, for accounting purposes.</p><h2 id=\"s5\">5. Google Play subscription</h2><p>Deleting the account does not cancel a subscription. Cancel it in Google Play.</p>",
+    "fr": "<h2 id=\"s1\">1. Dans l’application</h2><p>Ouvrez Compte → Sécurité → Supprimer le compte, puis confirmez. La suppression est définitive et irréversible.</p><h2 id=\"s2\">2. Sans l’application</h2><p>Envoyez un message intitulé « Supprimer mon compte Kawn Library » à <a href=\"{{contact.email_link}}\">{{contact.email}}</a> depuis l’adresse e-mail de votre compte. Nous vérifions que le compte est le vôtre, le supprimons et vous le confirmons par e-mail.</p><h2 id=\"s3\">3. Ce qui est supprimé</h2><p>Le compte et le profil, votre bibliothèque, votre progression et vos notes, et les livres que vous avez publiés.</p><h2 id=\"s4\">4. Ce qui est conservé</h2><p>Les écritures de paiement, sans lien avec votre identité, à des fins comptables.</p><h2 id=\"s5\">5. Abonnement Google Play</h2><p>La suppression du compte n’annule pas l’abonnement. Annulez-le dans Google Play.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف الحساب — Kawn Library | WHSTO",
+     "en": "Delete your account — Kawn Library | WHSTO",
+     "fr": "Supprimer votre compte — Kawn Library | WHSTO"
+    },
+    "description": {
+     "ar": "كيف تحذف حسابك في تطبيق Kawn Library وبياناته، من التطبيق أو دونه.",
+     "en": "How to delete your Kawn Library account and its data, with or without the app.",
+     "fr": "Comment supprimer votre compte Kawn Library et ses données, avec ou sans l’application."
     }
    }
   }

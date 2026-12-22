@@ -120,6 +120,7 @@
   }, 'content:read');
 
   // ------------------------------------------------------------------ legal docs
+  const docKind = k => (k.endsWith('privacy') ? t('الخصوصية') : k.endsWith('terms') ? t('الشروط') : t('حذف الحساب'));
   const docPath = (key, apps) => { if (!key.includes(':')) return '/' + key + '/'; const [id, k] = key.split(':'); const a = apps.find(x => x.id === id); return a ? U.publicPath(a) + k + '/' : null; };
   A.route('/content/docs', async () => {
     const [dl, ap] = await Promise.all([json('GET', '/api/admin/docs'), json('GET', '/api/admin/apps')]);
@@ -127,14 +128,14 @@
     const root = h('div', { class: 'page' }, U.head(t('الصفحات القانونية'), h('a', { class: 'btn', href: '#/content' }, '← ' + t('محتوى الموقع'))));
     const nameOf = k => (k.includes(':') ? (apps.find(a => a.id === k.split(':')[0]) || { name: k.split(':')[0] }).name : 'WHSTO.com');
     root.appendChild(U.card(t('الصفحات الحالية'), U.table([t('العنوان'), t('النوع'), t('الخاص بـ'), t('المفتاح'), ''], dl.items.map(d => [
-      d.title[A.lang === 'ar' ? 'ar' : 'en'] || d.title.ar || d.title.en, d.key.endsWith('privacy') ? t('الخصوصية') : t('الشروط'), nameOf(d.key), h('span', { class: 'mono', dir: 'ltr', text: d.key }),
+      d.title[A.lang === 'ar' ? 'ar' : 'en'] || d.title.ar || d.title.en, docKind(d.key), nameOf(d.key), h('span', { class: 'mono', dir: 'ltr', text: d.key }),
       h('div', { class: 'quick' }, h('a', { class: 'btn sm pri', href: '#/content/docs/' + encodeURIComponent(d.key) }, '✏️ ' + t('تحرير')), U.btn('👁', () => { const p = docPath(d.key, apps); if (p) openPv(p); }, 'sm', { 'aria-label': t('معاينة') }))
     ])), h('p', { class: 'hint', text: t('الصفحات العامة: /privacy/ و /terms/. صفحات التطبيقات: /apps/اسم-التطبيق/privacy/ .') })));
     if (A.can('content:write')) {
       const missing = [];
-      for (const a of apps) for (const k of ['privacy', 'terms']) if (!have.has(a.id + ':' + k)) missing.push([a, k]);
+      for (const a of apps) for (const k of ['privacy', 'terms', 'delete-account']) if (!have.has(a.id + ':' + k)) missing.push([a, k]);
       for (const k of ['privacy', 'terms']) if (!have.has(k)) missing.push([{ id: '', name: 'WHSTO.com' }, k]);
-      if (missing.length) root.appendChild(U.card(t('إضافة صفحة'), h('div', { class: 'quick' }, missing.map(([a, k]) => h('a', { class: 'btn', href: '#/content/docs/' + encodeURIComponent((a.id ? a.id + ':' : '') + k) }, '＋ ' + a.name + ' — ' + (k === 'privacy' ? t('الخصوصية') : t('الشروط')))))));
+      if (missing.length) root.appendChild(U.card(t('إضافة صفحة'), h('div', { class: 'quick' }, missing.map(([a, k]) => h('a', { class: 'btn', href: '#/content/docs/' + encodeURIComponent((a.id ? a.id + ':' : '') + k) }, '＋ ' + a.name + ' — ' + docKind(k))))));
     }
     return root;
   }, 'content:read');
@@ -160,7 +161,7 @@
       if (e.status !== 404) throw e;
       isNew = true; const k = key.split(':').pop(); const a = key.includes(':') ? apps.find(x => x.id === key.split(':')[0]) : null; const nm = a ? a.name : 'WHSTO.com';
       if (key.includes(':') && !a) throw new Error(t('التطبيق غير موجود'));
-      doc = { title: { ar: (k === 'privacy' ? 'سياسة الخصوصية — ' : 'الشروط والأحكام — ') + nm, en: (k === 'privacy' ? 'Privacy Policy — ' : 'Terms & Conditions — ') + nm }, updated: { ar: '', en: '' }, note: { ar: '', en: '' }, body: { ar: '<p></p>', en: '<p></p>' }, seo: { title: { ar: '', en: '' }, description: { ar: '', en: '' } } };
+      doc = { title: { ar: (k === 'privacy' ? 'سياسة الخصوصية — ' : k === 'terms' ? 'الشروط والأحكام — ' : 'حذف الحساب — ') + nm, en: (k === 'privacy' ? 'Privacy Policy — ' : k === 'terms' ? 'Terms & Conditions — ' : 'Delete your account — ') + nm }, updated: { ar: '', en: '' }, note: { ar: '', en: '' }, body: { ar: '<p></p>', en: '<p></p>' }, seo: { title: { ar: '', en: '' }, description: { ar: '', en: '' } } };
     }
     doc.seo = doc.seo || { title: { ar: '', en: '' }, description: { ar: '', en: '' } };
     const canW = A.can('content:write'); const root = h('div', { class: 'page' });

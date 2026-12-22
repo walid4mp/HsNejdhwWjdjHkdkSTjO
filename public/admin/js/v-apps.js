@@ -154,8 +154,8 @@
     // --- buttons + legal (existing apps only)
     if (!isNew) {
       const legal = h('div', { class: 'quick' });
-      for (const k of ['privacy', 'terms']) {
-        const key = a.id + ':' + k, label = k === 'privacy' ? t('سياسة الخصوصية') : t('الشروط والأحكام');
+      for (const k of ['privacy', 'terms', 'delete-account']) {
+        const key = a.id + ':' + k, label = k === 'privacy' ? t('سياسة الخصوصية') : k === 'terms' ? t('الشروط والأحكام') : t('حذف الحساب');
         legal.append(h('a', { class: 'btn', href: '#/content/docs/' + encodeURIComponent(key) }, (docs[k] ? '✏️ ' : '＋ ') + label), docs[k] ? U.chip(t('موجودة'), 'ok') : U.chip(t('غير موجودة'), 'mut'));
       }
       root.appendChild(U.card(t('الصفحات القانونية والأزرار'), legal,

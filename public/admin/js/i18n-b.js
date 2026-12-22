@@ -14,6 +14,7 @@
   ["النصوص المشتركة في صفحات التطبيقات (عناوين الأقسام…)","Texts shared by app pages (section headings…)","Textes communs aux pages d'application (titres de sections…)"],
   ["صفحة السياسات","Policies page","Page des politiques"],
   ["عنوان صفحة السياسات والروابط","Policies page title and links","Titre et liens de la page des politiques"],
+  ["حذف الحساب","Delete account","Suppression du compte"],
   ["الخصوصية والشروط","Privacy & terms","Confidentialité et conditions"],
   ["تحرير سياسة الخصوصية والشروط للموقع ولكل تطبيق","Edit the privacy policy and terms for the site and for each app","Modifier la politique de confidentialité et les conditions du site et de chaque application"],
   ["المظهر والأقسام","Appearance & sections","Apparence et sections"],

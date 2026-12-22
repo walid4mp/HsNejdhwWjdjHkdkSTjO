@@ -93,3 +93,12 @@ test('exporting a LIVE data folder: published content only, uploads copied, coun
   // a folder that has never been published is a clear error, not an empty site
   await assert.rejects(exportStatic({ out: tmp(t), data: tmp(t) }), /no published content/);
 });
+
+test('Kawn Library has public privacy, terms and account-deletion pages in every language', () => {
+  for (const l of ['', 'en/', 'fr/']) for (const k of ['privacy', 'terms', 'delete-account']) {
+    const html = fs.readFileSync(path.join(ROOT, l + 'apps/kawn-library/' + k + '/index.html'), 'utf8');
+    assert.match(html, /<h2 id="s1">/); assert.doesNotMatch(html, /\{\{|class="fallback"/);
+    if (k !== 'terms') assert.ok(html.includes(`/${l}apps/kawn-library/`));
+  }
+  assert.match(fs.readFileSync(path.join(ROOT, 'apps/kawn-library/delete-account/index.html'), 'utf8'), /href="mailto:/);
+});
