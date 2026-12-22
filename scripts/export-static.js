@@ -42,7 +42,8 @@ function adminLauncher(api) {
 /** HTML stub for a moved URL (static hosts cannot send a 301). */
 function redirectStub(origin, to) {
   const url = origin + to;
-  return `<!doctype html><html lang="ar"><head><meta charset="utf-8"><title>WHSTO</title><meta name="robots" content="noindex"><link rel="canonical" href="${esc(url)}">`
+  const lang = /^\/(en|fr)\//.test(to) ? to.slice(1, 3) : 'ar';
+  return `<!doctype html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>WHSTO</title><meta name="robots" content="noindex"><link rel="canonical" href="${esc(url)}">`
     + `<meta http-equiv="refresh" content="0; url=${esc(to)}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${esc(to)}">${esc(to)}</a></p></body></html>\n`;
 }
 
@@ -77,8 +78,8 @@ async function exportStatic({ out = ROOT, data = '', siteUrl = '', log = () => {
     }
     // 2) moved URLs (old brand slug, old per-app slugs) -> redirect stubs
     const moved = new Set(['/tikboost/', '/tikboost/privacy/', '/tikboost/terms/']);
-    for (const a of content.apps || []) for (const o of a.old_slugs || []) for (const tail of ['', 'privacy/', 'terms/']) { moved.add('/' + o + '/' + tail); if (a.url_mode === 'apps') moved.add('/apps/' + o + '/' + tail); }
-    for (const p of [...moved].sort()) { const r = await get(p); if (r.status === 301 && r.loc) put(path.posix.join(p, 'index.html').replace(/^\//, ''), redirectStub(origin, r.loc)); }
+    for (const a of content.apps || []) for (const o of a.old_slugs || []) for (const pre of ['', '/en', '/fr']) for (const tail of ['', 'privacy/', 'terms/']) { moved.add(pre + '/' + o + '/' + tail); if (a.url_mode === 'apps') moved.add(pre + '/apps/' + o + '/' + tail); }
+    for (const p of [...moved].sort()) { const r = await get(p); if (r.status === 301 && r.loc && (await get(r.loc)).status === 200) put(path.posix.join(p, 'index.html').replace(/^\//, ''), redirectStub(origin, r.loc)); }
     // 3) 404 + generated text files
     const nf = await get('/__not-found-' + Date.now() + '/'); put('404.html', nf.text);
     for (const f of ['sitemap.xml', 'robots.txt', 'site.webmanifest']) put(f, (await get('/' + f)).text);

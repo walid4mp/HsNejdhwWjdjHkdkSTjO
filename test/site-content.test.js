@@ -134,7 +134,7 @@ test('apps: create -> hidden until published -> page, card, sitemap; rename keep
 test('apps: slug rules, reserved words, duplicates and unsafe links are rejected', async t => {
   const srv = await boot(t); const o = await owner(srv);
   for (const slug of ['admin', 'api', 'uploads', 'dl', 'tikboost', 'contact', 'Privacy', 'a', '-bad', 'bad_slug', 'has space', '../x', 'ا', '']) await bad(o.post('/api/admin/apps', { ...APP, slug }));
-  await bad(o.post('/api/admin/apps', { ...APP, slug: 'socialnova' }), 'مستخدم');          // an existing app
+  await bad(o.post('/api/admin/apps', { ...APP, slug: 'whsto' }), 'مستخدم');          // an existing app
   await bad(o.post('/api/admin/apps', { ...APP, name: '' }), 'اسم التطبيق');
   const evil = { icon: 'javascript:alert(1)', poster: 'http://example.com/a.png', card_image: '/uploads/../../etc/passwd', og_image: 'https://example.com/a.exe', video: 'https://example.com/v.png' };
   for (const [k, v] of Object.entries(evil)) await bad(o.post('/api/admin/apps', { ...APP, slug: 'x-' + k.replace('_', '-'), [k]: v }));
@@ -180,7 +180,7 @@ test('buttons, news and banners: validated, shown on the right page, and removab
   assert.equal(ok(await o.post('/api/admin/banners', { text: { ar: 'x', en: 'x' }, style: 'weird' })).json.item.style, 'info');
   await bad(o.post('/api/admin/banners', { text: { ar: '', en: '' } }), 'نص الشريط'); await bad(o.post('/api/admin/banners', { text: { ar: 'x', en: 'x' }, from: '1/2/2026' }), 'من');
   await publish(o);
-  for (const p of ['/', '/contact/', '/apps/socialnova/']) { const h = ok(await anon.get(p)).text; assert.ok(h.includes('شريط نشط') && h.includes('bnr-warn'), p); assert.ok(!h.includes('شريط مستقبلي') && !h.includes('شريط منتهٍ'), p + ': outside its dates'); }
+  for (const p of ['/', '/contact/', '/apps/whsto/']) { const h = ok(await anon.get(p)).text; assert.ok(h.includes('شريط نشط') && h.includes('bnr-warn'), p); assert.ok(!h.includes('شريط مستقبلي') && !h.includes('شريط منتهٍ'), p + ': outside its dates'); }
 });
 
 test('legal pages are sanitised and understand contact tokens; app legal pages can be removed, core ones cannot', async t => {

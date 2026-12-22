@@ -81,9 +81,9 @@
     "fr": "WHSTO | Innovate • Create • Inspire"
    },
    "description": {
-    "ar": "بوابة WHSTO الرقمية: مركز تطبيقات TIKBOZ وSocialNova وKawn Library وSawt Al-Jazair وWarheX. نبتكر اليوم لنصنع مستقبلاً أفضل.",
-    "en": "The WHSTO digital portal: home of TIKBOZ, SocialNova, Kawn Library, Sawt Al-Jazair and WarheX. Innovating today for a better tomorrow.",
-    "fr": "Le portail numérique WHSTO : l’univers de TIKBOZ, SocialNova, Kawn Library, Sawt Al-Jazair et WarheX. Innover aujourd’hui pour un avenir meilleur."
+    "ar": "بوابة WHSTO الرقمية: مركز تطبيقات TIKBOZ وWHSTO وKawn Library وSawt Al-Jazair وWarheX. نبتكر اليوم لنصنع مستقبلاً أفضل.",
+    "en": "The WHSTO digital portal: home of TIKBOZ, WHSTO, Kawn Library, Sawt Al-Jazair and WarheX. Innovating today for a better tomorrow.",
+    "fr": "Le portail numérique WHSTO : l’univers de TIKBOZ, WHSTO, Kawn Library, Sawt Al-Jazair et WarheX. Innover aujourd’hui pour un avenir meilleur."
    }
   },
   "apps": {
@@ -220,9 +220,9 @@
    },
    "version": "1.4",
    "status": {
-    "ar": "الإصدار 1.4",
-    "en": "Version 1.4",
-    "fr": "Version 1.4"
+    "ar": "الإطلاق الرسمي 5 جانفي 2027 · الإصدار 1.4",
+    "en": "Official launch: January 5, 2027 · Version 1.4",
+    "fr": "Lancement officiel : 5 janvier 2027 · Version 1.4"
    },
    "icon": "/assets/img/tikboz-icon.webp",
    "poster": "/assets/img/tikboz-hero.webp",
@@ -384,41 +384,43 @@
    "website_url": ""
   },
   {
-   "id": "socialnova",
-   "slug": "socialnova",
+   "id": "whsto",
+   "slug": "whsto",
    "url_mode": "apps",
-   "old_slugs": [],
-   "name": "SocialNova",
+   "old_slugs": [
+    "socialnova"
+   ],
+   "name": "WHSTO",
    "tagline": {
-    "ar": "تواصل مع أصدقائك واكتشف مجتمعاً جديداً",
-    "en": "Connect with friends and discover a new community",
-    "fr": "Restez proche de vos amis et découvrez une nouvelle communauté"
+    "ar": "تواصل، أبدع، وانتمِ — منصتك الاجتماعية المتكاملة",
+    "en": "Connect. Create. Belong. — your all-in-one social platform",
+    "fr": "Connecter. Créer. Appartenir. — votre plateforme sociale tout-en-un"
    },
    "sub": {
-    "ar": "تواصل · شارك · اكتشف",
-    "en": "Connect · Share · Discover",
-    "fr": "Connecter · Partager · Découvrir"
+    "ar": "تواصل · أبدع · انتمِ",
+    "en": "Connect · Create · Belong",
+    "fr": "Connecter · Créer · Appartenir"
    },
    "description": {
-    "ar": "منتج من WHX Labs ضمن علامة WHSTO: تطبيق لمجتمعك الرقمي في مكان واحد.",
-    "en": "A WHX Labs product under the WHSTO brand: your digital community in one app.",
-    "fr": "Un produit WHX Labs sous la marque WHSTO : votre communauté numérique dans une seule application."
+    "ar": "منصة اجتماعية تجمع المنشورات والريلز والقصص والرسائل والمكالمات والبث المباشر والغرف الصوتية والألعاب الجماعية في تطبيق واحد، بالعربية والفرنسية والإنجليزية.",
+    "en": "A social platform that brings posts, reels, stories, messages, calls, live streaming, voice rooms and multiplayer games together in one app, in Arabic, French and English.",
+    "fr": "Une plateforme sociale qui réunit publications, reels, stories, messages, appels, direct, salons vocaux et jeux multijoueurs dans une seule application, en arabe, français et anglais."
    },
    "bullets": [
     {
-     "ar": "محادثات آمنة",
-     "en": "Secure chats",
-     "fr": "Discussions sécurisées"
+     "ar": "منشورات وريلز وقصص مع محرر متكامل",
+     "en": "Posts, reels and stories with a full editor",
+     "fr": "Publications, reels et stories avec un éditeur complet"
     },
     {
-     "ar": "قصص وريلز",
-     "en": "Stories & reels",
-     "fr": "Stories et reels"
+     "ar": "رسائل صوتية ومكالمات صوت وفيديو",
+     "en": "Voice messages and voice/video calls",
+     "fr": "Messages vocaux et appels audio/vidéo"
     },
     {
-     "ar": "محتوى مميز",
-     "en": "Great content",
-     "fr": "Du contenu de qualité"
+     "ar": "بث مباشر وغرف صوتية وألعاب جماعية",
+     "en": "Live streaming, voice rooms and multiplayer games",
+     "fr": "Direct, salons vocaux et jeux multijoueurs"
     }
    ],
    "category": {
@@ -428,15 +430,20 @@
    },
    "version": "",
    "status": {
-    "ar": "قريباً",
-    "en": "Coming soon",
-    "fr": "Bientôt"
+    "ar": "الإطلاق الرسمي 15 جانفي 2027",
+    "en": "Official launch: January 15, 2027",
+    "fr": "Lancement officiel : 15 janvier 2027"
    },
-   "icon": "/assets/img/socialnova-icon.webp",
-   "poster": "/assets/img/poster-socialnova.webp",
-   "card_image": "/assets/img/socialnova-phone.webp",
-   "og_image": "",
-   "screenshots": [],
+   "icon": "/assets/img/whsto-app-icon.webp",
+   "poster": "/assets/img/poster-whsto.webp",
+   "card_image": "/assets/img/whsto-phone.webp",
+   "og_image": "/assets/img/whsto-og.jpg",
+   "screenshots": [
+    "/assets/img/whsto-shot-1.webp",
+    "/assets/img/whsto-shot-2.webp",
+    "/assets/img/whsto-shot-3.webp",
+    "/assets/img/whsto-shot-4.webp"
+   ],
    "video": "",
    "video_poster": "",
    "apk_url": "",
@@ -445,110 +452,165 @@
    "show": true,
    "featured": false,
    "order": 1,
-   "card_class": "soc",
+   "card_class": "wh",
    "features": [
     {
-     "icon": "💬",
+     "icon": "📰",
      "title": {
-      "ar": "محادثات",
-      "en": "Chat",
-      "fr": "Messagerie"
+      "ar": "منشورات وتعليقات",
+      "en": "Posts and comments",
+      "fr": "Publications et commentaires"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
-     }
-    },
-    {
-     "icon": "🎥",
-     "title": {
-      "ar": "مكالمات فيديو وصوت",
-      "en": "Video & audio calls",
-      "fr": "Appels vidéo et audio"
-     },
-     "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
-     }
-    },
-    {
-     "icon": "👥",
-     "title": {
-      "ar": "مجموعات",
-      "en": "Groups",
-      "fr": "Groupes"
-     },
-     "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "صور وفيديو واستطلاعات، مع تعليقات متسلسلة وردود فعل وإشارات وتثبيت.",
+      "en": "Photos, videos and polls, with threaded comments, reactions, mentions and pinning.",
+      "fr": "Photos, vidéos et sondages, avec commentaires en fil, réactions, mentions et épinglage."
      }
     },
     {
      "icon": "🎬",
      "title": {
-      "ar": "Reels",
-      "en": "Reels",
-      "fr": "Reels"
+      "ar": "ريلز بمحرر كامل",
+      "en": "Reels with a full editor",
+      "fr": "Reels avec éditeur complet"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "قصّ المقطع وأضف النصوص والملصقات والموسيقى المرخّصة، واحفظ المسودات قبل النشر.",
+      "en": "Trim clips, add text, stickers and licensed music, and save drafts before publishing.",
+      "fr": "Coupez vos clips, ajoutez textes, stickers et musique sous licence, et gardez des brouillons avant publication."
+     }
+    },
+    {
+     "icon": "⭕",
+     "title": {
+      "ar": "قصص ولحظات مميزة",
+      "en": "Stories and highlights",
+      "fr": "Stories et moments forts"
+     },
+     "desc": {
+      "ar": "قصص تختفي بعد 24 ساعة مع ملصقات تفاعلية وأصدقاء مقربين وأرشيف ولحظات مثبتة في ملفك.",
+      "en": "Stories that disappear after 24 hours, with interactive stickers, close friends, an archive and highlights on your profile.",
+      "fr": "Des stories qui disparaissent après 24 h, avec stickers interactifs, amis proches, archives et moments forts sur votre profil."
+     }
+    },
+    {
+     "icon": "💬",
+     "title": {
+      "ar": "رسائل ومكالمات",
+      "en": "Messages and calls",
+      "fr": "Messages et appels"
+     },
+     "desc": {
+      "ar": "محادثات فردية وجماعية، رسائل صوتية، إشعارات القراءة، ومكالمات صوت وفيديو.",
+      "en": "One-to-one and group chats, voice messages, read receipts, and voice and video calls.",
+      "fr": "Discussions privées et de groupe, messages vocaux, accusés de lecture, appels audio et vidéo."
      }
     },
     {
      "icon": "📡",
      "title": {
-      "ar": "بث مباشر",
-      "en": "Live",
-      "fr": "Direct"
+      "ar": "بث مباشر وغرف صوتية",
+      "en": "Live and voice rooms",
+      "fr": "Direct et salons vocaux"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "ابدأ بثاً مباشراً أو افتح غرفة صوتية بمقاعد ومشرفين ورفع اليد.",
+      "en": "Go live or open a voice room with seats, moderators and raise-hand.",
+      "fr": "Lancez un direct ou ouvrez un salon vocal avec places, modérateurs et main levée."
      }
     },
     {
-     "icon": "👑",
+     "icon": "🎮",
      "title": {
-      "ar": "VIP",
-      "en": "VIP",
-      "fr": "VIP"
+      "ar": "ألعاب جماعية",
+      "en": "Multiplayer games",
+      "fr": "Jeux multijoueurs"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "شطرنج ودومينو وأربعة في صف واختبارات سريعة، ضد الأصدقاء أو الذكاء الاصطناعي، مع غرف ومستويات وترتيب.",
+      "en": "Chess, dominoes, connect four and quick quizzes, against friends or the AI, with rooms, levels and leaderboards.",
+      "fr": "Échecs, dominos, puissance 4 et quiz rapides, contre vos amis ou l’IA, avec salons, niveaux et classements."
+     }
+    },
+    {
+     "icon": "🎁",
+     "title": {
+      "ar": "هدايا ومحفظة",
+      "en": "Gifts and wallet",
+      "fr": "Cadeaux et portefeuille"
+     },
+     "desc": {
+      "ar": "هدايا متحركة في الرسائل والمنشورات والبث، ومحفظة بعملات افتراضية لدعم المبدعين.",
+      "en": "Animated gifts in messages, posts and lives, and a wallet with virtual coins to support creators.",
+      "fr": "Cadeaux animés dans les messages, publications et directs, et un portefeuille de pièces virtuelles pour soutenir les créateurs."
+     }
+    },
+    {
+     "icon": "✨",
+     "title": {
+      "ar": "مساعد ذكي",
+      "en": "AI assistant",
+      "fr": "Assistant IA"
+     },
+     "desc": {
+      "ar": "يساعدك في كتابة المنشورات والأفكار. إجاباته آلية وقد تخطئ.",
+      "en": "Helps you write posts and find ideas. Its answers are automated and can be wrong.",
+      "fr": "Il vous aide à rédiger et à trouver des idées. Ses réponses sont automatiques et peuvent être erronées."
+     }
+    },
+    {
+     "icon": "👥",
+     "title": {
+      "ar": "مجتمعات واستكشاف",
+      "en": "Communities and explore",
+      "fr": "Communautés et exploration"
+     },
+     "desc": {
+      "ar": "انضم إلى مجتمعات حسب اهتماماتك واكتشف حسابات ومحتوى جديداً.",
+      "en": "Join communities around your interests and discover new accounts and content.",
+      "fr": "Rejoignez des communautés selon vos intérêts et découvrez de nouveaux comptes et contenus."
+     }
+    },
+    {
+     "icon": "🌍",
+     "title": {
+      "ar": "ثلاث لغات ووضعان",
+      "en": "Three languages, two themes",
+      "fr": "Trois langues, deux thèmes"
+     },
+     "desc": {
+      "ar": "العربية والفرنسية والإنجليزية، مع الوضع الداكن والفاتح، على الهاتف والويب بحساب واحد.",
+      "en": "Arabic, French and English, with dark and light modes, on phone and web with one account.",
+      "fr": "Arabe, français et anglais, en mode sombre ou clair, sur mobile et web avec un seul compte."
      }
     }
    ],
    "note": {
-    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
-    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels.",
-    "fr": "Les fonctionnalités présentées décrivent l’application et peuvent évoluer avant le lancement. Nous annoncerons le lancement sur nos canaux."
+    "ar": "المزايا المعروضة تصف التطبيق وقد تتغير. الصور من نسخة تجريبية للتطبيق بحسابات تجريبية. العملات افتراضية.",
+    "en": "Listed features describe the app and may change. Screenshots are from a test build with demo accounts. Coins are virtual.",
+    "fr": "Les fonctionnalités présentées décrivent l’application et peuvent évoluer. Les captures proviennent d’une version de test avec des comptes de démonstration. Les pièces sont virtuelles."
    },
    "seo": {
     "title": {
-     "ar": "SocialNova | WHSTO",
-     "en": "SocialNova | WHSTO",
-     "fr": "SocialNova | WHSTO"
+     "ar": "WHSTO — منصة تواصل اجتماعي | WHSTO",
+     "en": "WHSTO — social platform | WHSTO",
+     "fr": "WHSTO — plateforme sociale | WHSTO"
     },
     "description": {
-     "ar": "منتج من WHX Labs ضمن علامة WHSTO: تطبيق لمجتمعك الرقمي في مكان واحد.",
-     "en": "A WHX Labs product under the WHSTO brand: your digital community in one app.",
-     "fr": "Un produit WHX Labs sous la marque WHSTO : votre communauté numérique dans une seule application."
+     "ar": "منشورات وريلز وقصص ورسائل ومكالمات وبث مباشر وغرف صوتية وألعاب جماعية في تطبيق واحد. الإطلاق الرسمي 15 جانفي 2027.",
+     "en": "Posts, reels, stories, messages, calls, live streaming, voice rooms and multiplayer games in one app. Official launch January 15, 2027.",
+     "fr": "Publications, reels, stories, messages, appels, direct, salons vocaux et jeux multijoueurs dans une seule application. Lancement officiel le 15 janvier 2027."
     }
    },
    "theme": {
-    "c1": "#4f7dff",
-    "c2": "#c34dff"
+    "c1": "#7029D9",
+    "c2": "#167BFA"
    },
-   "platforms": [],
-   "website_url": ""
+   "platforms": [
+    "android",
+    "web"
+   ],
+   "website_url": "https://whsto-2d89.onrender.com"
   },
   {
    "id": "kawn-library",
@@ -595,9 +657,9 @@
    },
    "version": "",
    "status": {
-    "ar": "قريباً",
-    "en": "Coming soon",
-    "fr": "Bientôt"
+    "ar": "الإطلاق الرسمي 15 جانفي 2027",
+    "en": "Official launch: January 15, 2027",
+    "fr": "Lancement officiel : 15 janvier 2027"
    },
    "icon": "/assets/img/kawn-library-icon.webp",
    "poster": "/assets/img/poster-kawn-library.webp",
@@ -699,9 +761,9 @@
     }
    ],
    "note": {
-    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
-    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels.",
-    "fr": "Les fonctionnalités présentées décrivent l’application et peuvent évoluer avant le lancement. Nous annoncerons le lancement sur nos canaux."
+    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. الإطلاق الرسمي في 15 جانفي 2027.",
+    "en": "Listed features describe the app and may change before launch. Official launch on January 15, 2027.",
+    "fr": "Les fonctionnalités présentées décrivent l’application et peuvent évoluer avant le lancement. Lancement officiel le 15 janvier 2027."
    },
    "seo": {
     "title": {
@@ -1078,8 +1140,8 @@
    "kind": "support"
   },
   {
-   "id": "b-socialnova-contact",
-   "scope": "app:socialnova",
+   "id": "b-whsto-contact",
+   "scope": "app:whsto",
    "placement": "hero",
    "label": {
     "ar": "تواصل معنا",
@@ -1095,8 +1157,8 @@
    "kind": "support"
   },
   {
-   "id": "b-socialnova-all",
-   "scope": "app:socialnova",
+   "id": "b-whsto-all",
+   "scope": "app:whsto",
    "placement": "hero",
    "label": {
     "ar": "كل التطبيقات",
@@ -1215,6 +1277,42 @@
   }
  ],
  "news": [
+  {
+   "id": "n-launch-jan-2027",
+   "label": "2027",
+   "date": "2026-12-22",
+   "title": {
+    "ar": "مواعيد الإطلاق الرسمي: TIKBOZ وWHSTO وKawn Library",
+    "en": "Official launch dates: TIKBOZ, WHSTO and Kawn Library",
+    "fr": "Dates de lancement officiel : TIKBOZ, WHSTO et Kawn Library"
+   },
+   "items": [
+    {
+     "ar": "TIKBOZ: الإطلاق الرسمي يوم 5 جانفي 2027",
+     "en": "TIKBOZ: official launch on January 5, 2027",
+     "fr": "TIKBOZ : lancement officiel le 5 janvier 2027"
+    },
+    {
+     "ar": "WHSTO: الإطلاق الرسمي يوم 15 جانفي 2027",
+     "en": "WHSTO: official launch on January 15, 2027",
+     "fr": "WHSTO : lancement officiel le 15 janvier 2027"
+    },
+    {
+     "ar": "Kawn Library (مكتبة الكون): الإطلاق الرسمي يوم 15 جانفي 2027",
+     "en": "Kawn Library: official launch on January 15, 2027",
+     "fr": "Kawn Library : lancement officiel le 15 janvier 2027"
+    }
+   ],
+   "published": true,
+   "slug": "launch-dates-2027",
+   "app": "whsto",
+   "image": "/assets/img/whsto-og.jpg",
+   "summary": {
+    "ar": "أعلنّا مواعيد الإطلاق الرسمي: TIKBOZ في 5 جانفي 2027، وWHSTO وKawn Library في 15 جانفي 2027.",
+    "en": "We announced the official launch dates: TIKBOZ on January 5, 2027, and WHSTO and Kawn Library on January 15, 2027.",
+    "fr": "Nous annonçons les dates de lancement officiel : TIKBOZ le 5 janvier 2027, WHSTO et Kawn Library le 15 janvier 2027."
+   }
+  },
   {
    "id": "n-tikboz-14",
    "label": "TIKBOZ 1.4",

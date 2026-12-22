@@ -186,7 +186,7 @@ test('security headers on the public site and the admin panel; the panel ships n
   assert.equal(ok(await anon.get('/health')).json.ok, true);
   // robots + sitemap + manifest
   const robots = ok(await anon.get('/robots.txt')).text; for (const d of ['/admin', '/api/', '/preview/', '/dl/']) assert.ok(robots.includes('Disallow: ' + d), d); assert.ok(robots.includes('Sitemap: https://whsto.com/sitemap.xml'));
-  const sm = ok(await anon.get('/sitemap.xml')).text; for (const p of ['/', '/contact/', '/legal/', '/privacy/', '/terms/', '/tikboz/', '/tikboz/privacy/', '/apps/socialnova/']) assert.ok(sm.includes('<loc>https://whsto.com' + p + '</loc>'), p); assert.ok(!/admin|preview|\/dl\//.test(sm));
+  const sm = ok(await anon.get('/sitemap.xml')).text; for (const p of ['/', '/contact/', '/legal/', '/privacy/', '/terms/', '/tikboz/', '/tikboz/privacy/', '/apps/whsto/']) assert.ok(sm.includes('<loc>https://whsto.com' + p + '</loc>'), p); assert.ok(!/admin|preview|\/dl\//.test(sm));
   assert.equal(JSON.parse(ok(await anon.get('/site.webmanifest')).text).short_name, 'WHSTO');
 });
 
