@@ -133,7 +133,7 @@
     ])), h('p', { class: 'hint', text: t('الصفحات العامة: /privacy/ و /terms/. صفحات التطبيقات: /apps/اسم-التطبيق/privacy/ .') })));
     if (A.can('content:write')) {
       const missing = [];
-      for (const a of apps) for (const k of ['privacy', 'terms', 'delete-account']) if (!have.has(a.id + ':' + k)) missing.push([a, k]);
+      for (const a of apps) for (const k of ['privacy', 'terms', 'delete-account', 'support']) if (!have.has(a.id + ':' + k)) missing.push([a, k]);
       for (const k of ['privacy', 'terms']) if (!have.has(k)) missing.push([{ id: '', name: 'WHSTO.com' }, k]);
       if (missing.length) root.appendChild(U.card(t('إضافة صفحة'), h('div', { class: 'quick' }, missing.map(([a, k]) => h('a', { class: 'btn', href: '#/content/docs/' + encodeURIComponent((a.id ? a.id + ':' : '') + k) }, '＋ ' + a.name + ' — ' + docKind(k))))));
     }

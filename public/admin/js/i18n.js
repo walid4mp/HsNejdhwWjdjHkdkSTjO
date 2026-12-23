@@ -141,6 +141,8 @@
   ["خروج من الكل","Sign out of all","Tout déconnecter"],
   ["تم تسجيل الخروج من كل الأجهزة","You were signed out of all devices","Vous avez été déconnecté de tous les appareils"],
   ["افتراضي (بنفسجي/أزرق)","Default (violet/blue)","Par défaut (violet/bleu)"],
+  ["WIRDAN (زمردي/ذهبي/عاجي)","WIRDAN (emerald/gold/ivory)","WIRDAN (émeraude/or/ivoire)"],
+  ["خادم الحسابات","Accounts server","Serveur des comptes"],
   ["TIKBOZ (وردي/بنفسجي)","TIKBOZ (pink/violet)","TIKBOZ (rose/violet)"],
   ["أخضر/أزرق","Green/blue","Vert/bleu"],
   ["ذهبي/بنفسجي","Gold/violet","Or/violet"],

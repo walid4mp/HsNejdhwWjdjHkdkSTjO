@@ -3,7 +3,7 @@
   'use strict';
   const A = window.A, h = A.h, t = A.t, U = A.ui;
 
-  const CARD_CLASSES = [['def', 'افتراضي (بنفسجي/أزرق)'], ['tik', 'TIKBOZ (وردي/بنفسجي)'], ['soc', 'أخضر/أزرق'], ['kwn', 'ذهبي/بنفسجي'], ['sw', 'أخضر/ذهبي'], ['wr', 'أحمر/برتقالي']];
+  const CARD_CLASSES = [['def', 'افتراضي (بنفسجي/أزرق)'], ['wdn', 'WIRDAN (زمردي/ذهبي/عاجي)'], ['tik', 'TIKBOZ (وردي/بنفسجي)'], ['soc', 'أخضر/أزرق'], ['kwn', 'ذهبي/بنفسجي'], ['sw', 'أخضر/ذهبي'], ['wr', 'أحمر/برتقالي']];
   const stateChip = s => (s === 'new' ? U.chip(t('جديد — لم يُنشر'), 'warn') : s === 'changed' ? U.chip(t('معدَّل — لم يُنشر'), 'warn') : U.chip(t('منشور'), 'ok'));
   const blank = () => ({
     slug: '', url_mode: 'apps', name: '', tagline: { ar: '', en: '' }, sub: { ar: '', en: '' }, description: { ar: '', en: '' }, bullets: [], category: { ar: '', en: '', fr: '' }, theme: { c1: '', c2: '' }, platforms: ['android'], website_url: '', version: '',
@@ -154,7 +154,7 @@
     // --- buttons + legal (existing apps only)
     if (!isNew) {
       const legal = h('div', { class: 'quick' });
-      for (const k of ['privacy', 'terms', 'delete-account']) {
+      for (const k of ['privacy', 'terms', 'delete-account', 'support']) {
         const key = a.id + ':' + k, label = k === 'privacy' ? t('سياسة الخصوصية') : k === 'terms' ? t('الشروط والأحكام') : t('حذف الحساب');
         legal.append(h('a', { class: 'btn', href: '#/content/docs/' + encodeURIComponent(key) }, (docs[k] ? '✏️ ' : '＋ ') + label), docs[k] ? U.chip(t('موجودة'), 'ok') : U.chip(t('غير موجودة'), 'mut'));
       }
