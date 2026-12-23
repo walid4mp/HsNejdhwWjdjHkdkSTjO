@@ -186,12 +186,13 @@ async function createApp(opts = {}) {
   }
   const robots = () => 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview/\nDisallow: /dl/\nSitemap: ' + origin + '/sitemap.xml\n';
 
+  const withConnect = r => (r.connect ? { 'Content-Security-Policy': CSP_PUBLIC.replace("connect-src 'self'", "connect-src 'self' " + r.connect) } : {});
   function servePage(req, res, content, pathname, preview) {
     const hit = S.renderer.resolve(content, pathname, preview);
     if (hit && hit.type === 'redirect') return redirect(res, 301, (preview ? '/preview' : '') + hit.to, baseHeaders(req));
     const opts = S.staticMode ? { preview, apiBase: (content.site && content.site.api_url) || '', cspMeta: true } : { preview };
     const r = S.renderer.render(content, hit || { type: '404', lang: S.renderer.langOf(pathname) }, opts);
-    sendHtml(req, res, r.status, r.html, preview ? { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } : undefined);
+    sendHtml(req, res, r.status, r.html, Object.assign(withConnect(r), preview ? { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } : {}));
   }
 
   // ------------------------------------------------------------------ request handler

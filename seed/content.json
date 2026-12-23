@@ -3,7 +3,7 @@
  "site": {
   "stats": [
    {
-    "n": "5",
+    "n": "6",
     "ar": "تطبيقات مبتكرة",
     "en": "Innovative apps",
     "fr": "Applications innovantes"
@@ -1119,6 +1119,357 @@
    },
    "platforms": [],
    "website_url": ""
+  },
+  {
+   "id": "wirdan",
+   "slug": "wirdan",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "WIRDAN | Qurana",
+   "tagline": {
+    "ar": "كل يوم أقرب إلى الله",
+    "en": "Closer to Allah every day",
+    "fr": "Chaque jour plus proche d’Allah"
+   },
+   "sub": {
+    "ar": "الصلاة والورد والأذكار",
+    "en": "Prayer, wird and adhkar",
+    "fr": "Prière, wird et adhkar"
+   },
+   "description": {
+    "ar": "المصحف كاملاً، ومواقيت الصلاة في مدينتك، وأذكار اليوم والليلة، وختمة تناسب وقتك. مجاني، ويعمل دون حساب.",
+    "en": "The complete Quran, prayer times for your city, daily adhkar and a khatma that fits your time. Free, and no account needed.",
+    "fr": "Le Coran complet, les horaires de prière de votre ville, les adhkar du jour et de la nuit et une khatma à votre rythme. Gratuit et sans compte."
+   },
+   "bullets": [
+    {
+     "ar": "المصحف كاملاً دون إنترنت",
+     "en": "The complete Quran offline",
+     "fr": "Le Coran complet hors ligne"
+    },
+    {
+     "ar": "تنبيه لكل صلاة",
+     "en": "An alert for each prayer",
+     "fr": "Une alerte pour chaque prière"
+    },
+    {
+     "ar": "دون إعلانات",
+     "en": "No ads",
+     "fr": "Sans publicité"
+    }
+   ],
+   "category": {
+    "ar": "إسلامي",
+    "en": "Islamic",
+    "fr": "Islamique"
+   },
+   "theme": {
+    "c1": "",
+    "c2": ""
+   },
+   "platforms": [
+    "android"
+   ],
+   "website_url": "",
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon",
+    "fr": "Bientôt disponible"
+   },
+   "icon": "/assets/img/wirdan-icon.webp",
+   "poster": "/assets/img/wirdan-phone.webp",
+   "card_image": "/assets/img/wirdan-phone.webp",
+   "og_image": "/assets/img/wirdan-og.jpg",
+   "screenshots": [
+    "/assets/img/wirdan-home-ar.webp",
+    "/assets/img/wirdan-quran-ar.webp",
+    "/assets/img/wirdan-tafsir-ar.webp",
+    "/assets/img/wirdan-prayer-ar.webp",
+    "/assets/img/wirdan-adhkar-ar.webp",
+    "/assets/img/wirdan-khatma-ar.webp",
+    "/assets/img/wirdan-ramadan-ar.webp",
+    "/assets/img/wirdan-quiz-ar.webp"
+   ],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 5,
+   "card_class": "wdn",
+   "features": [
+    {
+     "icon": "📖",
+     "title": {
+      "ar": "المصحف والتفسير",
+      "en": "Quran and tafsir",
+      "fr": "Coran et tafsir"
+     },
+     "desc": {
+      "ar": "604 صفحات بالرسم العثماني، وبحث وعلامات، والتفسير الميسر وترجمة لكل آية.",
+      "en": "604 pages in Uthmani script, search and bookmarks, with Al-Tafsir al-Muyassar (in Arabic) and a translation for every verse.",
+      "fr": "604 pages en graphie othmanienne, recherche et signets, avec At-Tafsir al-Muyassar (en arabe) et la traduction de chaque verset."
+     }
+    },
+    {
+     "icon": "🎧",
+     "title": {
+      "ar": "التلاوات",
+      "en": "Recitations",
+      "fr": "Récitations"
+     },
+     "desc": {
+      "ar": "قراء معروفون، وتكرار الآية، وتحكم في السرعة، وتنزيل للاستماع دون اتصال.",
+      "en": "Well-known reciters, verse repeat, speed control and downloads for offline listening.",
+      "fr": "Récitateurs connus, répétition de verset, vitesse réglable et téléchargement hors ligne."
+     }
+    },
+    {
+     "icon": "🕌",
+     "title": {
+      "ar": "مواقيت الصلاة والقبلة",
+      "en": "Prayer times and Qibla",
+      "fr": "Horaires de prière et qibla"
+     },
+     "desc": {
+      "ar": "تُحسب على جهازك لمدينتك بطرق حساب متعددة، مع تنبيه مستقل لكل صلاة.",
+      "en": "Calculated on your device for your city, with several methods and a separate alert for each prayer.",
+      "fr": "Calculés sur l’appareil pour votre ville, selon plusieurs méthodes, avec une alerte propre à chaque prière."
+     }
+    },
+    {
+     "icon": "📿",
+     "title": {
+      "ar": "الأذكار بمصادرها",
+      "en": "Adhkar with their sources",
+      "fr": "Adhkar avec leurs sources"
+     },
+     "desc": {
+      "ar": "أذكار الصباح والمساء والنوم وغيرها، مع المصدر والدرجة وعدّاد.",
+      "en": "Morning, evening, sleep and more, each with its source, grade and a counter.",
+      "fr": "Matin, soir, sommeil et plus, avec source, degré et compteur."
+     }
+    },
+    {
+     "icon": "🗓️",
+     "title": {
+      "ar": "ختمة على قدر وقتك",
+      "en": "A khatma that fits your time",
+      "fr": "Une khatma à votre rythme"
+     },
+     "desc": {
+      "ar": "اختر المدة، ويقسم التطبيق المصحف إلى ورد يومي، ويعيد توزيع ما فاتك.",
+      "en": "Choose how long, and the app divides the mushaf into a daily portion and spreads out what you missed.",
+      "fr": "Choisissez la durée : l’application répartit le mushaf en portions quotidiennes et redistribue le retard."
+     }
+    },
+    {
+     "icon": "🌙",
+     "title": {
+      "ar": "رمضان والتعلّم",
+      "en": "Ramadan and learning",
+      "fr": "Ramadan et apprentissage"
+     },
+     "desc": {
+      "ar": "إمساكية ومتابعة الصيام والتراويح، ومسابقات وتحديات وبطاقات تصمّمها.",
+      "en": "A timetable with fasting and taraweeh tracking, plus quizzes, challenges and cards you design.",
+      "fr": "Calendrier, suivi du jeûne et des tarawih, avec quiz, défis et cartes à créer."
+     }
+    }
+   ],
+   "lang_screenshots": {
+    "en": [
+     "/assets/img/wirdan-home-en.webp",
+     "/assets/img/wirdan-quran-en.webp",
+     "/assets/img/wirdan-tafsir-en.webp",
+     "/assets/img/wirdan-prayer-en.webp",
+     "/assets/img/wirdan-adhkar-en.webp",
+     "/assets/img/wirdan-khatma-en.webp",
+     "/assets/img/wirdan-ramadan-en.webp",
+     "/assets/img/wirdan-quiz-en.webp"
+    ],
+    "fr": [
+     "/assets/img/wirdan-home-fr.webp",
+     "/assets/img/wirdan-quran-fr.webp",
+     "/assets/img/wirdan-tafsir-fr.webp",
+     "/assets/img/wirdan-prayer-fr.webp",
+     "/assets/img/wirdan-adhkar-fr.webp",
+     "/assets/img/wirdan-khatma-fr.webp",
+     "/assets/img/wirdan-ramadan-fr.webp",
+     "/assets/img/wirdan-quiz-fr.webp"
+    ]
+   },
+   "captions": [
+    {
+     "ar": "صلاتك القادمة",
+     "en": "Your next prayer",
+     "fr": "Votre prochaine prière"
+    },
+    {
+     "ar": "المصحف كاملاً",
+     "en": "The complete mushaf",
+     "fr": "Le mushaf complet"
+    },
+    {
+     "ar": "التفسير الميسر",
+     "en": "Tafsir for each verse",
+     "fr": "Le tafsir de chaque verset"
+    },
+    {
+     "ar": "مواقيت الصلاة",
+     "en": "Prayer times",
+     "fr": "Horaires de prière"
+    },
+    {
+     "ar": "الأذكار ومصادرها",
+     "en": "Adhkar and their sources",
+     "fr": "Les adhkar et leurs sources"
+    },
+    {
+     "ar": "ختمتك وورد اليوم",
+     "en": "Your khatma and today’s portion",
+     "fr": "Votre khatma et le wird du jour"
+    },
+    {
+     "ar": "الاستعداد لرمضان",
+     "en": "Getting ready for Ramadan",
+     "fr": "Préparer le Ramadan"
+    },
+    {
+     "ar": "أسئلة كل يوم",
+     "en": "Daily questions",
+     "fr": "Questions du jour"
+    }
+   ],
+   "trust": [
+    {
+     "ar": "يعمل التطبيق كاملاً دون حساب، وتبقى بياناتك على جهازك.",
+     "en": "The app works fully without an account, and your data stays on your device.",
+     "fr": "L’application fonctionne sans compte et vos données restent sur l’appareil."
+    },
+    {
+     "ar": "لا إعلانات ولا أدوات تتبّع إعلاني في هذا الإصدار.",
+     "en": "No ads and no advertising trackers in this version.",
+     "fr": "Ni publicité ni traceur publicitaire dans cette version."
+    },
+    {
+     "ar": "المواقيت والقبلة تُحسب على جهازك، وموقعك الدقيق لا يغادره.",
+     "en": "Prayer times and the Qibla are calculated on your device. Your exact position never leaves it.",
+     "fr": "Horaires et qibla sont calculés sur l’appareil ; votre position exacte ne le quitte pas."
+    },
+    {
+     "ar": "تحذف حسابك وبياناته بنفسك، من التطبيق أو من هذا الموقع.",
+     "en": "You can delete your account and its data yourself, in the app or on this website.",
+     "fr": "Vous supprimez vous-même votre compte et ses données, dans l’application ou sur ce site."
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "ar": "هل التطبيق مجاني؟",
+      "en": "Is the app free?",
+      "fr": "L’application est-elle gratuite ?"
+     },
+     "a": {
+      "ar": "نعم، ولا يحتوي هذا الإصدار على إعلانات ولا مشتريات.",
+      "en": "Yes. This version has no ads and no purchases.",
+      "fr": "Oui. Cette version ne contient ni publicité ni achats."
+     }
+    },
+    {
+     "q": {
+      "ar": "متى يتوفر على Google Play؟",
+      "en": "When will it be on Google Play?",
+      "fr": "Quand sera-t-elle sur Google Play ?"
+     },
+     "a": {
+      "ar": "نعمل على نشره. سيظهر رابط المتجر الرسمي في هذه الصفحة فور توفره.",
+      "en": "We are preparing the release. The official store link will appear on this page as soon as it is available.",
+      "fr": "La publication est en préparation. Le lien officiel apparaîtra sur cette page dès qu’il sera disponible."
+     }
+    },
+    {
+     "q": {
+      "ar": "هل أحتاج إلى حساب؟",
+      "en": "Do I need an account?",
+      "fr": "Faut-il un compte ?"
+     },
+     "a": {
+      "ar": "لا. الحساب اختياري، ويفيدك في حفظ ختماتك وتقدمك واستعادتها على جهاز آخر.",
+      "en": "No. An account is optional. It keeps your khatmas and progress so you can restore them on another device.",
+      "fr": "Non. Le compte est facultatif ; il conserve vos khatmas et votre progression pour les retrouver sur un autre appareil."
+     }
+    },
+    {
+     "q": {
+      "ar": "ما الذي يعمل دون إنترنت؟",
+      "en": "What works offline?",
+      "fr": "Qu’est-ce qui fonctionne hors ligne ?"
+     },
+     "a": {
+      "ar": "المصحف والتفسير والأذكار والمواقيت، والتلاوات التي حمّلتها. الطقس والمزامنة وباقي التلاوات تحتاج إلى اتصال.",
+      "en": "The Quran, tafsir, adhkar, prayer times and recitations you have downloaded. Weather, sync and other recitations need a connection.",
+      "fr": "Coran, tafsir, adhkar, horaires et récitations téléchargées. Météo, synchronisation et autres récitations nécessitent une connexion."
+     }
+    },
+    {
+     "q": {
+      "ar": "لماذا تختلف المواقيت دقائق عن مسجدي؟",
+      "en": "Why do prayer times differ by minutes from my mosque?",
+      "fr": "Pourquoi les horaires diffèrent-ils de ceux de ma mosquée ?"
+     },
+     "a": {
+      "ar": "لأنها محسوبة فلكياً. اختر طريقة الحساب المعتمدة في بلدك من إعدادات المواقيت، أو عدّل كل صلاة بالدقائق. عند الاختلاف اتبع مسجدك.",
+      "en": "They are calculated astronomically. In the prayer settings, choose the method used in your country or adjust each prayer by minutes. When they differ, follow your mosque.",
+      "fr": "Ils sont calculés astronomiquement. Dans les réglages des horaires, choisissez la méthode de votre pays ou ajustez chaque prière en minutes. En cas d’écart, suivez votre mosquée."
+     }
+    },
+    {
+     "q": {
+      "ar": "لم يصلني تنبيه الصلاة، ماذا أفعل؟",
+      "en": "I did not get a prayer alert. What can I do?",
+      "fr": "Je n’ai pas reçu l’alerte de prière. Que faire ?"
+     },
+     "a": {
+      "ar": "اسمح بالإشعارات وبـ«المنبهات والتذكيرات» من إعدادات الهاتف، واستثنِ التطبيق من توفير البطارية.",
+      "en": "Allow notifications and “Alarms & reminders” in the phone’s settings, and exclude the app from battery saving.",
+      "fr": "Autorisez les notifications et « Alarmes et rappels » dans les réglages du téléphone, et excluez l’application de l’économie de batterie."
+     }
+    },
+    {
+     "q": {
+      "ar": "كيف أحذف حسابي؟",
+      "en": "How do I delete my account?",
+      "fr": "Comment supprimer mon compte ?"
+     },
+     "a": {
+      "ar": "من التطبيق: الإعدادات، ثم الحساب، ثم الخصوصية، ثم حذف الحساب. أو من صفحة «حذف الحساب» في هذا الموقع.",
+      "en": "In the app: Settings, Account, Privacy, Delete account. Or use the account deletion page on this website.",
+      "fr": "Dans l’application : Réglages, Compte, Confidentialité, Supprimer le compte. Ou via la page de suppression de ce site."
+     }
+    }
+   ],
+   "account_api": "https://wirdan-api-ba2g.onrender.com",
+   "note": {
+    "ar": "الصور من التطبيق نفسه ببيانات تجريبية.",
+    "en": "Images are from the app itself, with sample data.",
+    "fr": "Les images proviennent de l’application, avec des données d’exemple."
+   },
+   "seo": {
+    "title": {
+     "ar": "WIRDAN | Qurana: القرآن ومواقيت الصلاة والأذكار",
+     "en": "WIRDAN | Qurana: Quran, prayer times and adhkar",
+     "fr": "WIRDAN | Qurana : Coran, horaires de prière et adhkar"
+    },
+    "description": {
+     "ar": "تطبيق إسلامي مجاني من WHSTO: المصحف كاملاً مع التفسير، ومواقيت الصلاة والقبلة، والأذكار بمصادرها، والختمة ورمضان. دون حساب ودون إعلانات.",
+     "en": "A free Islamic app by WHSTO: the complete Quran with tafsir, prayer times and Qibla, sourced adhkar, khatma and Ramadan. No account, no ads.",
+     "fr": "Une application islamique gratuite de WHSTO : Coran complet et tafsir, horaires de prière et qibla, adhkar sourcés, khatma et Ramadan. Sans compte ni publicité."
+    }
+   }
   }
  ],
  "buttons": [
@@ -1599,6 +1950,146 @@
      "ar": "كيف تحذف حسابك في تطبيق Kawn Library وبياناته، من التطبيق أو دونه.",
      "en": "How to delete your Kawn Library account and its data, with or without the app.",
      "fr": "Comment supprimer votre compte Kawn Library et ses données, avec ou sans l’application."
+    }
+   }
+  },
+  "wirdan:delete-account": {
+   "id": "wirdan:delete-account",
+   "title": {
+    "ar": "حذف حساب WIRDAN | Qurana والبيانات",
+    "en": "Delete your WIRDAN | Qurana account and data",
+    "fr": "Supprimer votre compte WIRDAN | Qurana et ses données"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 23 ديسمبر 2026",
+    "en": "Last updated: December 23, 2026",
+    "fr": "Dernière mise à jour : 23 décembre 2026"
+   },
+   "note": {
+    "ar": "لتطبيق WIRDAN | Qurana من تطوير WHSTO. يمكنك الحذف من هنا ولو لم يعد التطبيق على هاتفك.",
+    "en": "For the WIRDAN | Qurana app, developed by WHSTO. You can delete your account here even if the app is no longer on your phone.",
+    "fr": "Pour l’application WIRDAN | Qurana, développée par WHSTO. Vous pouvez supprimer votre compte ici même si l’application n’est plus sur votre téléphone."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">من داخل التطبيق</h2><p>افتح الإعدادات ← الحساب ← الخصوصية ← حذف الحساب، ثم أدخل كلمة مرورك. يُحذف الحساب فوراً.</p><h2 id=\"s2\">ما الذي يُحذف</h2><ul><li>الاسم والبريد الإلكتروني وكلمة المرور</li><li>نسخة المزامنة: الإعدادات والختمات والعلامات وسجل الصلاة والصيام والأذكار</li><li>نتائج المسابقات والنقاط ومكانك في الترتيب</li><li>كل جلسات الدخول على كل الأجهزة</li></ul><h2 id=\"s3\">ما الذي يبقى ومدته</h2><ul><li>رقم الطلب وحالته وتاريخه لمدة سنة لإثبات التنفيذ، دون البريد أو ما يدل عليك.</li><li>سجلات الخادم التقنية، وفيها عنوان IP، نحو 7 أيام ثم تُحذف تلقائياً.</li><li>البيانات التي على هاتفك، وتمسحها أنت من إعدادات التطبيق أو بإزالته.</li></ul><h2 id=\"s4\">إن لم تتذكر كلمة المرور</h2><p>اترك حقل كلمة المرور فارغاً. لن يُحذف شيء قبل أن نتأكد أن الحساب لك: برمز يصل إلى بريدك إن كان الإرسال متاحاً، أو برسالة من البريد المسجّل نفسه تتضمن رقم الطلب. تنتهي الطلبات التي لا تُستكمل بعد 30 يوماً.</p><h2 id=\"s5\">حالات الطلب</h2><ul><li><b>قيد الانتظار:</b> ننتظر إثبات الملكية.</li><li><b>قيد التنفيذ:</b> يجري الحذف الآن.</li><li><b>مكتمل:</b> حُذف الحساب وبياناته.</li><li><b>مرفوض:</b> لم تثبت الملكية أو لا يوجد حساب بهذا البريد.</li></ul><h2 id=\"s6\">مساعدة</h2><p><a href=\"/apps/wirdan/support/\">صفحة الدعم</a> أو <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "en": "<h2 id=\"s1\">In the app</h2><p>Open Settings → Account → Privacy → Delete account, then enter your password. The account is deleted at once.</p><h2 id=\"s2\">What is deleted</h2><ul><li>Your name, e-mail address and password</li><li>The synced copy: settings, khatmas, bookmarks and your prayer, fasting and adhkar log</li><li>Quiz results, points and your leaderboard place</li><li>Every signed-in session on every device</li></ul><h2 id=\"s3\">What is kept, and for how long</h2><ul><li>The request number, its status and date for one year, to prove it was carried out. Your e-mail address and anything else that points to you are erased.</li><li>Technical server logs, which contain the IP address, for about 7 days. They are then deleted automatically.</li><li>Data on your phone, which you erase in the app’s settings or by removing the app.</li></ul><h2 id=\"s4\">If you have forgotten your password</h2><p>Leave the password field empty. Nothing is deleted until we know the account is yours: with a code sent to your e-mail, if sending is available, or with a message from the registered address that includes the request number. Requests that are not completed expire after 30 days.</p><h2 id=\"s5\">Request statuses</h2><ul><li><b>Pending:</b> we are waiting for proof of ownership.</li><li><b>Processing:</b> the deletion is under way.</li><li><b>Completed:</b> the account and its data have been deleted.</li><li><b>Rejected:</b> ownership was not proven, or no account uses this e-mail.</li></ul><h2 id=\"s6\">Help</h2><p><a href=\"/apps/wirdan/support/\">Support page</a> or <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "fr": "<h2 id=\"s1\">Dans l’application</h2><p>Ouvrez Réglages → Compte → Confidentialité → Supprimer le compte, puis saisissez votre mot de passe. Le compte est supprimé aussitôt.</p><h2 id=\"s2\">Ce qui est supprimé</h2><ul><li>Nom, adresse e-mail et mot de passe</li><li>La copie synchronisée : réglages, khatmas, signets et suivi des prières, du jeûne et des adhkar</li><li>Résultats de quiz, points et place au classement</li><li>Toutes les sessions, sur tous les appareils</li></ul><h2 id=\"s3\">Ce qui est conservé, et combien de temps</h2><ul><li>Le numéro de la demande, son état et sa date pendant un an, pour prouver l’exécution, sans votre e-mail ni rien qui vous désigne.</li><li>Les journaux techniques du serveur, avec l’adresse IP, environ 7 jours, puis effacement automatique.</li><li>Les données de votre téléphone, que vous effacez dans les réglages ou en désinstallant l’application.</li></ul><h2 id=\"s4\">Mot de passe oublié</h2><p>Laissez le champ du mot de passe vide. Rien n’est supprimé avant que nous ayons vérifié que le compte est le vôtre : par un code envoyé à votre e-mail, si l’envoi est disponible, ou par un message envoyé depuis l’adresse enregistrée avec le numéro de la demande. Les demandes inachevées expirent après 30 jours.</p><h2 id=\"s5\">États de la demande</h2><ul><li><b>En attente :</b> preuve de propriété attendue.</li><li><b>En cours :</b> suppression en cours.</li><li><b>Terminée :</b> le compte et ses données sont supprimés.</li><li><b>Refusée :</b> propriété non prouvée ou aucun compte avec cet e-mail.</li></ul><h2 id=\"s6\">Aide</h2><p><a href=\"/apps/wirdan/support/\">Page d’assistance</a> ou <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف حساب WIRDAN | Qurana والبيانات",
+     "en": "Delete your WIRDAN | Qurana account",
+     "fr": "Supprimer votre compte WIRDAN | Qurana"
+    },
+    "description": {
+     "ar": "احذف حسابك في WIRDAN | Qurana وبياناته المتزامنة من الموقع أو من التطبيق، وتابع حالة طلبك.",
+     "en": "Delete your WIRDAN | Qurana account and synced data on the website or in the app, and check the status of your request.",
+     "fr": "Supprimez votre compte WIRDAN | Qurana et ses données synchronisées sur le site ou dans l’application, et suivez votre demande."
+    }
+   }
+  },
+  "wirdan:support": {
+   "id": "wirdan:support",
+   "title": {
+    "ar": "الدعم",
+    "en": "Support",
+    "fr": "Assistance"
+   },
+   "updated": {
+    "ar": "",
+    "en": "",
+    "fr": ""
+   },
+   "note": {
+    "ar": "مساعدة مستخدمي WIRDAN | Qurana.",
+    "en": "Help for WIRDAN | Qurana users.",
+    "fr": "Aide pour les utilisateurs de WIRDAN | Qurana."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">راسلنا</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p><p>اذكر طراز هاتفك وإصدار التطبيق (تجده في الإعدادات، تحت «حول التطبيق والقانونية») وما حدث بالضبط. لا ترسل كلمة مرورك.</p><h2 id=\"s2\">للإبلاغ عن خطأ في نص ديني</h2><p>اكتب السورة والآية، أو اسم الذكر، وأرفق صورة الشاشة إن أمكن. نراجع هذه البلاغات أولاً.</p><h2 id=\"s3\">حسابك وبياناتك</h2><ul><li><a href=\"/apps/wirdan/delete-account/\">حذف الحساب والبيانات</a></li><li><a href=\"/apps/wirdan/privacy/\">سياسة الخصوصية</a></li><li><a href=\"/apps/wirdan/terms/\">شروط الاستخدام</a></li></ul>",
+    "en": "<h2 id=\"s1\">Write to us</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p><p>Tell us your phone model, the app version (in Settings, under “About and legal”) and exactly what happened. Never send your password.</p><h2 id=\"s2\">Reporting a mistake in a religious text</h2><p>Give the surah and verse, or the name of the dhikr, and attach a screenshot if you can. We review these reports first.</p><h2 id=\"s3\">Your account and data</h2><ul><li><a href=\"/apps/wirdan/delete-account/\">Delete account and data</a></li><li><a href=\"/apps/wirdan/privacy/\">Privacy policy</a></li><li><a href=\"/apps/wirdan/terms/\">Terms of use</a></li></ul>",
+    "fr": "<h2 id=\"s1\">Nous écrire</h2><p><a href=\"{{contact.email_link}}\">{{contact.email}}</a></p><p>Indiquez le modèle du téléphone, la version de l’application (dans Réglages, sous « À propos et mentions légales ») et ce qui s’est passé exactement. N’envoyez jamais votre mot de passe.</p><h2 id=\"s2\">Signaler une erreur dans un texte religieux</h2><p>Donnez la sourate et le verset, ou le nom du dhikr, avec une capture d’écran si possible. Nous traitons ces signalements en priorité.</p><h2 id=\"s3\">Votre compte et vos données</h2><ul><li><a href=\"/apps/wirdan/delete-account/\">Supprimer le compte et les données</a></li><li><a href=\"/apps/wirdan/privacy/\">Politique de confidentialité</a></li><li><a href=\"/apps/wirdan/terms/\">Conditions d’utilisation</a></li></ul>"
+   },
+   "seo": {
+    "title": {
+     "ar": "دعم WIRDAN | Qurana",
+     "en": "WIRDAN | Qurana support",
+     "fr": "Assistance WIRDAN | Qurana"
+    },
+    "description": {
+     "ar": "أسئلة شائعة ووسيلة التواصل لمستخدمي تطبيق WIRDAN | Qurana.",
+     "en": "Common questions and contact details for WIRDAN | Qurana users.",
+     "fr": "Questions fréquentes et contact pour les utilisateurs de WIRDAN | Qurana."
+    }
+   }
+  },
+  "wirdan:privacy": {
+   "id": "wirdan:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "fr": "Politique de confidentialité",
+    "en": "Privacy policy"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 23 ديسمبر 2026",
+    "fr": "Dernière mise à jour : 23 décembre 2026",
+    "en": "Last updated: December 23, 2026"
+   },
+   "note": {
+    "ar": "ما يحدث لبياناتك في تطبيق WIRDAN | Qurana وخادمه وصفحة حذف الحساب.",
+    "fr": "Ce que deviennent vos données dans WIRDAN | Qurana, sur son serveur et sur la page de suppression.",
+    "en": "What happens to your data in WIRDAN | Qurana, on its server and on the account deletion page."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من نحن</h2><p>WIRDAN | Qurana تطبيق إسلامي مجاني للصلاة والورد والأذكار، تطوّره WHSTO. تشرح هذه السياسة ما يحدث لبياناتك في التطبيق وخادمه وصفحة حذف الحساب.</p><p>الخلاصة: يعمل التطبيق كاملاً دون حساب، وتبقى بياناتك على جهازك. لا نبيع بياناتك، ولا يحتوي هذا الإصدار على إعلانات ولا أدوات تتبّع إعلاني.</p><h2 id=\"s2\">2. ما نجمعه</h2><p>دون حساب، لا يصل إلى خادمنا ما يعرّف بك في التطبيق:</p><ul><li>عدد مرات فتح كل شاشة، دون أي معرّف لك أو لجهازك.</li><li>تقارير الأعطال التقنية: نص الخطأ وموضعه في الكود واسم الشاشة، دون معرّف.</li><li>عنوان IP، ويظهر للخادم مع كل طلب كما في أي موقع. نستعمله لمنع إساءة الاستخدام، ولا نحفظه في قاعدة البيانات مع بياناتك.</li></ul><h2 id=\"s3\">3. بيانات الحساب الاختياري</h2><p>إن أنشأت حساباً نحفظ:</p><ul><li>الاسم الذي تختاره وبريدك الإلكتروني.</li><li>بصمة لكلمة المرور لا يمكن عكسها؛ لا نرى كلمة المرور نفسها.</li><li>نسخة من بياناتك للمزامنة: الإعدادات، ومنها المدينة وموقعها التقريبي، والعلامات، والختمات، والمنبهات، والبطاقات المحفوظة، والنقاط، وسجل الصلاة والصيام والأذكار الذي تسجّله بنفسك. قد يدل هذا السجل على معتقدك الديني، فلا يصل إلى الخادم إلا إذا أنشأت حساباً.</li><li>نتائج المسابقات، وتاريخ إنشاء الحساب وآخر استعمال له.</li></ul><p>يظهر اسمك في لوحة الترتيب فقط إن فعّلت ذلك بنفسك.</p><h2 id=\"s4\">4. ما لا نجمعه</h2><p>لا يطلب التطبيق جهات اتصالك ولا رسائلك ولا رقم هاتفك ولا الميكروفون ولا الكاميرا، ولا يقرأ صورك، ولا يستعمل معرّف الإعلان، ولا يستلم أي بيانات دفع. الصور التي تصدّرها من مصمم البطاقات تبقى على جهازك حتى تشاركها أنت.</p><h2 id=\"s5\">5. الموقع الجغرافي</h2><p>يُستعمل موقعك بإذنك، وأثناء فتح التطبيق فقط، لحساب مواقيت الصلاة والقبلة على جهازك. يمكنك رفض الإذن واختيار مدينتك يدوياً.</p><p>عند عرض الطقس يُرسل موقع تقريبي (بدقة نحو كيلومتر) إلى Open-Meteo، ويُرسل إليها ما تكتبه عند البحث عن مدينة. وإن أنشأت حساباً، تُحفظ في النسخة المتزامنة مدينتك وموقع تقريبي بالدقة نفسها. أما الموقع الدقيق فلا يغادر جهازك.</p><h2 id=\"s6\">6. كيف نستعمل البيانات</h2><p>نستعملها لتشغيل حسابك ومزامنة تقدمك بين أجهزتك، وعرض الترتيب لمن اختاره، وإصلاح الأعطال، ومعرفة الشاشات الأكثر استعمالاً، وحماية الخدمة. لا نستعملها للإعلان ولا لبناء ملف عنك.</p><h2 id=\"s7\">7. التخزين ومكان المعالجة</h2><p>على جهازك: الإعدادات والعلامات والختمات والعدّادات والسجل والمنبهات والتلاوات المحمّلة. وقد ينسخها نظام أندرويد أو iOS ضمن النسخة الاحتياطية لجهازك في حسابك لدى Google أو Apple إن كانت مفعّلة.</p><p>على خادمنا: بيانات الحساب الاختياري في قاعدة بيانات لدى Render في فرانكفورت بألمانيا.</p><h2 id=\"s8\">8. مزودو الخدمة</h2><p>يتصل التطبيق بهذه الخدمات عند الحاجة، ويصلها الطلب وعنوان IP كأي موقع:</p><ul><li>Render: استضافة الخادم وقاعدة البيانات.</li><li>Open-Meteo: الطقس والبحث عن المدن.</li><li>EveryAyah: التلاوات.</li><li>AlAdhan: تسجيلات الأذان.</li><li>HisnMuslim: صوتيات الأذكار.</li></ul><p>ويصلك التطبيق نفسه عبر المتجر الذي تنزّله منه، ولذلك المتجر سياسته الخاصة.</p><h2 id=\"s9\">9. الإشعارات</h2><p>تُجدوَل تنبيهات الصلاة والأذكار والمنبهات على جهازك نفسه، بإذنك، ويمكنك إيقاف كل واحد منها. لا نرسل إشعارات من الخادم ولا نجمع رمز إشعارات لجهازك.</p><h2 id=\"s10\">10. الإعلانات والتحليلات</h2><p>لا إعلانات في هذا الإصدار ولا أداة تحليلات من طرف ثالث. إن أُضيفت الإعلانات يوماً فسنحدّث هذه السياسة ونطلب موافقتك أولاً، ولن تظهر في المصحف أو التلاوة أو الأذكار أو الصلاة.</p><h2 id=\"s11\">11. مشاركة البيانات</h2><p>لا نبيع بياناتك ولا نشاركها مع معلنين. تصل إلى مزودي الخدمة أعلاه بالقدر اللازم لعملهم فقط، وقد نفصح عن بيانات إن ألزمنا القانون بذلك.</p><h2 id=\"s12\">12. الحماية</h2><p>تُنقل البيانات مشفّرة (HTTPS)، وتُحفظ رموز الدخول في مخزن المفاتيح الآمن بجهازك، ولا يستطيع مستخدم قراءة بيانات غيره. يقتصر الوصول الإداري على حسابات مصرّح لها، وتُسجَّل العمليات الحساسة. لا توجد حماية مطلقة، فاختر كلمة مرور قوية لا تستعملها في مكان آخر.</p><h2 id=\"s13\">13. مدة الاحتفاظ</h2><ul><li>بيانات الحساب: ما دام الحساب موجوداً، وتُحذف فور حذفه.</li><li>تقارير الأعطال: 90 يوماً بعد آخر ظهور للعطل.</li><li>عدّادات الشاشات: مجاميع يومية لا تخص شخصاً بعينه.</li><li>طلب حذف الحساب: يُمحى البريد من الطلب عند إغلاقه. يبقى رقم الطلب وحالته وتاريخه، دون ما يدل عليك، لمدة سنة لإثبات التنفيذ.</li><li>سجلات الخادم التقنية، وفيها عنوان IP: تُحذف تلقائياً لدى المستضيف خلال نحو 7 أيام.</li></ul><h2 id=\"s14\">14. حقوقك</h2><p>في التطبيق يمكنك تعديل اسمك، وتصدير نسخة من بياناتك من الإعدادات، ومسح بيانات الجهاز، وحذف الحساب. ولك أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو أن تعترض على معالجتها عبر صفحة الدعم. وقد يمنحك قانون بلدك حقوقاً إضافية، منها التقدم بشكوى إلى هيئة حماية البيانات.</p><h2 id=\"s15\">15. حذف الحساب والبيانات</h2><p>من التطبيق: الإعدادات ← الحساب ← الخصوصية ← حذف الحساب. ومن الموقع، دون التطبيق: <a href=\"/apps/wirdan/delete-account/\">whsto.com/apps/wirdan/delete-account/</a></p><p>يُنفَّذ الحذف فوراً بعد التحقق من ملكيتك للحساب، ويشمل الملف الشخصي والنسخة المتزامنة ونتائج المسابقات وكل جلسات الدخول. لا تحتفظ خطة الاستضافة الحالية بنسخ احتياطية لقاعدة البيانات. البيانات التي على جهازك تمسحها أنت من الإعدادات أو بإزالة التطبيق.</p><h2 id=\"s16\">16. الأطفال</h2><p>التطبيق موجّه لمن بلغ 13 عاماً فأكثر، ويمكن استعماله دون تقديم أي بيانات شخصية. إن علمت أن طفلاً أصغر أنشأ حساباً دون إذن وليّه فراسلنا لنحذفه.</p><h2 id=\"s17\">17. التعديلات والتواصل</h2><p>إن تغيّرت معالجة بياناتك فسنحدّث هذه الصفحة وتاريخها، وننبّهك في التطبيق إن كان التغيير مهماً.</p><p>للأسئلة والطلبات: <a href=\"/apps/wirdan/support/\">whsto.com/apps/wirdan/support/</a></p><p>أو بالبريد: <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "fr": "<h2 id=\"s1\">1. Qui sommes-nous</h2><p>WIRDAN | Qurana est une application islamique gratuite pour la prière, le wird et les adhkar, développée par WHSTO. Cette politique explique ce que deviennent vos données dans l’application, sur son serveur et sur la page de suppression du compte.</p><p>En bref : l’application fonctionne entièrement sans compte et vos données restent sur votre appareil. Nous ne vendons aucune donnée, et cette version ne contient ni publicité ni traceur publicitaire.</p><h2 id=\"s2\">2. Ce que nous collectons</h2><p>Sans compte, l’application n’envoie à notre serveur rien qui vous identifie :</p><ul><li>le nombre d’ouvertures de chaque écran, sans identifiant de vous ni de votre appareil</li><li>des rapports d’erreur techniques : message, emplacement dans le code et nom de l’écran, sans identifiant</li><li>votre adresse IP, visible à chaque requête comme sur tout site. Elle sert à prévenir les abus et n’est pas enregistrée avec vos données dans la base.</li></ul><h2 id=\"s3\">3. Compte facultatif</h2><p>Si vous créez un compte, nous conservons :</p><ul><li>le nom que vous choisissez et votre adresse e-mail</li><li>une empreinte irréversible du mot de passe : nous ne voyons jamais le mot de passe lui-même</li><li>une copie de vos données pour la synchronisation : réglages (dont la ville et sa position approximative), signets, khatmas, alarmes, cartes enregistrées, points et suivi des prières, du jeûne et des adhkar que vous notez vous-même. Ce suivi peut révéler vos convictions religieuses ; il n’est envoyé au serveur que si vous créez un compte</li><li>vos résultats de quiz, la date de création du compte et de sa dernière utilisation.</li></ul><p>Votre nom n’apparaît au classement que si vous activez vous-même cette option.</p><h2 id=\"s4\">4. Ce que nous ne collectons pas</h2><p>L’application ne demande ni vos contacts, ni vos messages, ni votre numéro, ni le micro, ni l’appareil photo ; elle ne lit pas vos photos, n’utilise pas l’identifiant publicitaire et ne reçoit aucune donnée de paiement. Les images exportées depuis le créateur de cartes restent sur l’appareil tant que vous ne les partagez pas.</p><h2 id=\"s5\">5. Localisation</h2><p>Avec votre autorisation, et seulement lorsque l’application est ouverte, votre position sert à calculer sur l’appareil les horaires de prière et la qibla. Vous pouvez refuser et choisir votre ville à la main.</p><p>Pour la météo, une position approximative (environ 1 km) est envoyée à Open-Meteo, ainsi que le texte saisi lors d’une recherche de ville. Si vous créez un compte, votre ville et une position approximative de même précision font partie de la copie synchronisée. La position exacte ne quitte pas l’appareil.</p><h2 id=\"s6\">6. Utilisation des données</h2><p>Elles servent à faire fonctionner votre compte, synchroniser votre progression, afficher le classement pour ceux qui l’ont choisi, corriger les erreurs, connaître les écrans les plus utilisés et protéger le service. Jamais à la publicité ni au profilage.</p><h2 id=\"s7\">7. Stockage et lieu de traitement</h2><p>Sur votre appareil : réglages, signets, khatmas, compteurs, suivi, alarmes et récitations téléchargées. Android ou iOS peut les inclure dans la sauvegarde de l’appareil sur votre compte Google ou Apple, si elle est activée.</p><p>Sur notre serveur : les données du compte facultatif, dans une base hébergée par Render à Francfort, en Allemagne.</p><h2 id=\"s8\">8. Prestataires</h2><p>L’application contacte ces services au besoin ; comme tout site, ils reçoivent la requête et votre adresse IP :</p><ul><li>Render : hébergement du serveur et de la base</li><li>Open-Meteo : météo et recherche de villes</li><li>EveryAyah : récitations</li><li>AlAdhan : enregistrements de l’adhan</li><li>HisnMuslim : audio des adhkar.</li></ul><p>La boutique d’où vous téléchargez l’application applique sa propre politique.</p><h2 id=\"s9\">9. Notifications</h2><p>Les alertes de prière, d’adhkar et les alarmes sont programmées sur votre appareil, avec votre autorisation, et chacune peut être désactivée. Nous n’envoyons pas de notifications depuis le serveur et ne collectons aucun jeton de notification.</p><h2 id=\"s10\">10. Publicité et statistiques</h2><p>Cette version ne contient ni publicité ni outil d’analyse tiers. Si des publicités étaient ajoutées un jour, nous mettrions cette politique à jour et demanderions d’abord votre accord ; elles n’apparaîtraient jamais dans le mushaf, les récitations, les adhkar ou la prière.</p><h2 id=\"s11\">11. Partage des données</h2><p>Nous ne vendons pas vos données et ne les partageons pas avec des annonceurs. Elles ne parviennent aux prestataires ci-dessus que dans la mesure nécessaire à leur service ; nous pouvons en communiquer si la loi nous y oblige.</p><h2 id=\"s12\">12. Sécurité</h2><p>Les échanges sont chiffrés (HTTPS), les jetons de connexion sont gardés dans le coffre sécurisé de votre appareil et aucun utilisateur ne peut lire les données d’un autre. L’accès d’administration est limité aux comptes autorisés et les opérations sensibles sont journalisées. Aucune protection n’étant absolue, choisissez un mot de passe solide et unique.</p><h2 id=\"s13\">13. Durée de conservation</h2><ul><li>Données du compte : tant que le compte existe ; effacées dès sa suppression.</li><li>Rapports d’erreur : 90 jours après la dernière apparition.</li><li>Compteurs d’écrans : totaux quotidiens, sans lien avec une personne.</li><li>Demande de suppression : l’adresse e-mail est effacée à la clôture. Le numéro, l’état et la date sont gardés un an, sans rien qui vous désigne, pour prouver l’exécution.</li><li>Journaux techniques du serveur, avec l’adresse IP : effacés automatiquement chez l’hébergeur sous environ 7 jours.</li></ul><h2 id=\"s14\">14. Vos droits</h2><p>Dans l’application, vous pouvez modifier votre nom, exporter vos données depuis les réglages, effacer celles de l’appareil et supprimer le compte. Vous pouvez aussi demander l’accès, la rectification, l’effacement ou vous opposer au traitement via la page d’assistance. La loi de votre pays peut vous accorder d’autres droits, dont une réclamation auprès de l’autorité de protection des données.</p><h2 id=\"s15\">15. Suppression du compte et des données</h2><p>Dans l’application : Réglages → Compte → Confidentialité → Supprimer le compte. Sur le site, sans l’application : <a href=\"/apps/wirdan/delete-account/\">whsto.com/apps/wirdan/delete-account/</a></p><p>La suppression est immédiate une fois votre propriété du compte vérifiée ; elle couvre le profil, la copie synchronisée, les résultats de quiz et toutes les sessions. L’offre d’hébergement actuelle ne conserve pas de sauvegarde de la base. Les données de l’appareil s’effacent depuis les réglages ou en désinstallant l’application.</p><h2 id=\"s16\">16. Enfants</h2><p>L’application s’adresse aux personnes de 13 ans et plus et s’utilise sans fournir de données personnelles. Si un enfant plus jeune a créé un compte sans l’accord d’un parent, écrivez-nous et nous le supprimerons.</p><h2 id=\"s17\">17. Modifications et contact</h2><p>Si le traitement de vos données change, nous mettrons à jour cette page et sa date, et nous vous préviendrons dans l’application si le changement est important.</p><p>Questions et demandes : <a href=\"/apps/wirdan/support/\">whsto.com/apps/wirdan/support/</a></p><p>Ou par e-mail : <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "en": "<h2 id=\"s1\">1. Who we are</h2><p>WIRDAN | Qurana is a free Islamic app for prayer, daily reading and adhkar, developed by WHSTO. This policy explains what happens to your data in the app, on its server and on the account deletion page.</p><p>In short: the app works fully without an account and your data stays on your device. We do not sell your data, and this version contains no ads and no advertising trackers.</p><h2 id=\"s2\">2. What we collect</h2><p>Without an account, the app sends our server nothing that identifies you:</p><ul><li>How many times each screen is opened, with no identifier for you or your device.</li><li>Technical error reports: the message, its place in the code and the screen name, with no identifier.</li><li>Your IP address, which reaches the server with every request as on any website. We use it to prevent abuse and do not store it with your data in the database.</li></ul><h2 id=\"s3\">3. Optional account</h2><p>If you create an account we keep:</p><ul><li>The name you choose and your email address.</li><li>A one-way hash of your password. We never see the password itself.</li><li>A copy of your data for syncing: settings (including the city and its approximate position), bookmarks, khatmas, alarms, saved cards, points, and the prayer, fasting and adhkar log you record yourself. This log can reveal your religious beliefs, and it reaches the server only if you create an account.</li><li>Your quiz results, and the dates the account was created and last used.</li></ul><p>Your name appears on the leaderboard only if you turn that on yourself.</p><h2 id=\"s4\">4. What we do not collect</h2><p>The app does not ask for your contacts, messages, phone number, microphone or camera. It does not read your photos, use the advertising ID or receive payment data. Images you export from the card designer stay on your device until you share them.</p><h2 id=\"s5\">5. Location</h2><p>With your permission, and only while the app is open, your location is used on the device to calculate prayer times and the Qibla. You can refuse and choose your city by hand.</p><p>For the weather, an approximate position (about 1 km) is sent to Open-Meteo, and so is the text you type when searching for a city. If you create an account, your city and an approximate position of the same precision are part of the synced copy. Your exact position never leaves the device.</p><h2 id=\"s6\">6. How we use data</h2><p>We use it to run your account, sync your progress between devices, show the leaderboard for those who opted in, fix errors, learn which screens are used most, and protect the service. We never use it for advertising or profiling.</p><h2 id=\"s7\">7. Storage and place of processing</h2><p>On your device: settings, bookmarks, khatmas, counters, your log, alarms and downloaded recitations. Android or iOS may include them in your device backup, in your own Google or Apple account, if you have it on.</p><p>On our server: data of the optional account, in a database hosted by Render in Frankfurt, Germany.</p><h2 id=\"s8\">8. Service providers</h2><p>The app contacts these services when needed. Like any website, they receive the request and your IP address:</p><ul><li>Render: hosting of the server and database.</li><li>Open-Meteo: weather and city search.</li><li>EveryAyah: recitations.</li><li>AlAdhan: adhan recordings.</li><li>HisnMuslim: adhkar audio.</li></ul><p>The store you download the app from has its own policy.</p><h2 id=\"s9\">9. Notifications</h2><p>Prayer, adhkar and alarm alerts are scheduled on your own device, with your permission, and you can turn each one off. We send no notifications from a server and collect no notification token.</p><h2 id=\"s10\">10. Ads and analytics</h2><p>This version has no ads and no third-party analytics. If ads are ever added we will update this policy and ask for your consent first, and they will never appear in the mushaf, recitation, adhkar or prayer screens.</p><h2 id=\"s11\">11. Sharing</h2><p>We do not sell your data or share it with advertisers. It reaches the providers above only as far as their service needs, and we may disclose data if the law requires it.</p><h2 id=\"s12\">12. Security</h2><p>Data is encrypted in transit (HTTPS), sign-in tokens are kept in your device’s secure key store, and no user can read another user’s data. Administrative access is limited to authorised accounts and sensitive operations are logged. No protection is absolute, so choose a strong password you do not use elsewhere.</p><h2 id=\"s13\">13. How long we keep data</h2><ul><li>Account data: for as long as the account exists, and erased as soon as it is deleted.</li><li>Error reports: 90 days after the error was last seen.</li><li>Screen counters: daily totals that relate to no particular person.</li><li>Account deletion requests: the email address is erased when the request closes. Its number, status and date are kept for one year, with nothing that points to you, to prove it was carried out.</li><li>Technical server logs, which contain the IP address: deleted automatically by the host within about 7 days.</li></ul><h2 id=\"s14\">14. Your rights</h2><p>In the app you can change your name, export your data from Settings, clear the data on the device and delete the account. You can also ask to see, correct or erase your data, or object to its use, through the support page. The law in your country may give you further rights, including a complaint to a data protection authority.</p><h2 id=\"s15\">15. Deleting your account and data</h2><p>In the app: Settings → Account → Privacy → Delete account. On the website, without the app: <a href=\"/apps/wirdan/delete-account/\">whsto.com/apps/wirdan/delete-account/</a></p><p>Deletion happens at once after we verify that the account is yours. It covers the profile, the synced copy, quiz results and every signed-in session. The current hosting plan keeps no backups of the database. You erase data on your device from Settings or by removing the app.</p><h2 id=\"s16\">16. Children</h2><p>The app is meant for people aged 13 and over, and can be used without giving any personal data. If a younger child has created an account without a parent’s permission, tell us and we will delete it.</p><h2 id=\"s17\">17. Changes and contact</h2><p>If the way we handle your data changes we will update this page and its date, and tell you in the app if the change is significant.</p><p>Questions and requests: <a href=\"/apps/wirdan/support/\">whsto.com/apps/wirdan/support/</a></p><p>Or by e-mail: <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة الخصوصية — WIRDAN | Qurana",
+     "fr": "Politique de confidentialité — WIRDAN | Qurana",
+     "en": "Privacy policy — WIRDAN | Qurana"
+    },
+    "description": {
+     "ar": "ما يحدث لبياناتك في تطبيق WIRDAN | Qurana وخادمه وصفحة حذف الحساب.",
+     "fr": "Ce que deviennent vos données dans WIRDAN | Qurana, sur son serveur et sur la page de suppression.",
+     "en": "What happens to your data in WIRDAN | Qurana, on its server and on the account deletion page."
+    }
+   }
+  },
+  "wirdan:terms": {
+   "id": "wirdan:terms",
+   "title": {
+    "ar": "شروط الاستخدام",
+    "fr": "Conditions d’utilisation",
+    "en": "Terms of use"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 23 ديسمبر 2026",
+    "fr": "Dernière mise à jour : 23 décembre 2026",
+    "en": "Last updated: December 23, 2026"
+   },
+   "note": {
+    "ar": "شروط استخدام تطبيق WIRDAN | Qurana وخدماته.",
+    "fr": "Les conditions d’utilisation de WIRDAN | Qurana et de ses services.",
+    "en": "The terms for using WIRDAN | Qurana and its services."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. التطبيق والخدمة</h2><p>WIRDAN | Qurana تطبيق مجاني تطوّره WHSTO، يعينك على تنظيم الصلاة وقراءة القرآن والأذكار والتعلّم. تشمل الخدمة التطبيق وخادمه وصفحاته على whsto.com.</p><h2 id=\"s2\">2. قبول الشروط</h2><p>باستعمالك التطبيق فأنت توافق على هذه الشروط. إن لم توافق عليها فلا تستعمله.</p><h2 id=\"s3\">3. من يمكنه الاستعمال</h2><p>التطبيق لمن بلغ 13 عاماً فأكثر. إن كنت دون سن الرشد في بلدك فاستعمله بعلم وليّك.</p><h2 id=\"s4\">4. حسابك</h2><p>الحساب اختياري. استعمل بريداً تملكه، واحفظ كلمة مرورك لنفسك، وأخبرنا إن شككت في أن غيرك دخل حسابك. أنت مسؤول عما يجري من خلاله.</p><h2 id=\"s5\">5. الاستعمال المسموح والممنوع</h2><p>استعمل التطبيق لأغراض شخصية مشروعة. يُمنع:</p><ul><li>محاولة الوصول إلى حسابات الآخرين أو إلى أجزاء محمية من الخدمة.</li><li>إغراق الخادم بطلبات آلية أو التلاعب بنتائج المسابقات والترتيب.</li><li>اختيار اسم ظاهر مسيء أو ينتحل شخصية غيرك.</li><li>تحريف النصوص الشرعية ونسبتها إلى التطبيق.</li></ul><h2 id=\"s6\">6. المحتوى الديني ومصادره</h2><p>نص القرآن والتفسير والترجمات والأذكار من المصادر المذكورة في صفحة «المصادر والمراجع» داخل التطبيق، ولم يُولَّد أي منها آلياً. أسئلة المسابقات كُتبت للتطبيق مع مصادرها، ولم تراجعها جهة شرعية بعد. لا يصدر التطبيق فتاوى؛ اسأل أهل العلم في مسألتك، وأخبرنا إن وجدت خطأً.</p><h2 id=\"s7\">7. المواقيت والقبلة</h2><p>المواقيت والقبلة وتواريخ رمضان محسوبة، وقد تختلف دقائق أو يوماً عن الجهة الرسمية في بلدك. عند الاختلاف اتبع مسجدك أو الجهة الرسمية.</p><p>قد يؤخر الجهاز التنبيهات بسبب توفير الطاقة أو الإعدادات، فلا تعتمد عليها وحدها.</p><h2 id=\"s8\">8. الملكية الفكرية</h2><p>اسم WIRDAN | Qurana وشعاره وتصميمه تخص WHSTO. النصوص والترجمات والتلاوات وتسجيلات الأذان والخطوط تبقى لأصحابها، وتخضع لشروطهم المذكورة في صفحة المصادر. لك أن تقرأ وتستمع وتشارك ما يتيح التطبيق مشاركته لأغراض شخصية غير تجارية.</p><h2 id=\"s9\">9. ما تشاركه أنت</h2><p>تُشارك صور البطاقات والإنجازات من جهازك مباشرة إلى التطبيق الذي تختاره، وأنت مسؤول عما تنشره منها وأين تنشره. لا توجد في التطبيق محادثات ولا نشر عام بين المستخدمين.</p><h2 id=\"s10\">10. النقاط والأوسمة</h2><p>هي للتحفيز والتنظيم فقط. لا قيمة مالية لها، ولا تدل على أجر أو منزلة دينية.</p><h2 id=\"s11\">11. توفر الخدمة وتحديثها</h2><p>يعمل المصحف والأذكار والمواقيت دون اتصال. أما المزامنة والترتيب والتلاوات والطقس فتحتاج إلى الإنترنت، وقد تتوقف للصيانة أو بسبب خدمات خارجية. قد نضيف ميزات أو نغيّرها أو نوقفها.</p><h2 id=\"s12\">12. إيقاف الحسابات</h2><p>قد نوقف حساباً يسيء استعمال الخدمة أو يضر بغيره. يمكنك الاستفسار أو الاعتراض عبر صفحة الدعم، ويبقى من حقك حذف حسابك وبياناته حتى لو كان موقوفاً.</p><h2 id=\"s13\">13. حدود المسؤولية</h2><p>نبذل جهدنا لتكون الخدمة صحيحة ومستقرة، لكنها تُقدَّم كما هي دون ضمان خلوّها من الأخطاء أو الانقطاع. لا نتحمل، في حدود ما يسمح به القانون، ما ينشأ عن تأخر تنبيه أو اختلاف في المواقيت أو فقدان بيانات. احتفظ بنسخة احتياطية من الإعدادات. لا تنتقص هذه الشروط من الحقوق التي يمنحك إياها القانون.</p><h2 id=\"s14\">14. حذف الحساب</h2><p>يمكنك حذف حسابك في أي وقت من التطبيق (الإعدادات ← الحساب ← الخصوصية ← حذف الحساب) أو من <a href=\"/apps/wirdan/delete-account/\">whsto.com/apps/wirdan/delete-account/</a></p><h2 id=\"s15\">15. تعديل الشروط والتواصل</h2><p>قد نعدّل هذه الشروط، وننشر النسخة الجديدة وتاريخها هنا، وننبّهك في التطبيق إن كان التعديل مهماً.</p><p>للتواصل: <a href=\"/apps/wirdan/support/\">whsto.com/apps/wirdan/support/</a></p><p>أو بالبريد: <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "fr": "<h2 id=\"s1\">1. L’application et le service</h2><p>WIRDAN | Qurana est une application gratuite développée par WHSTO pour vous aider à organiser prière, lecture du Coran, adhkar et apprentissage. Le service comprend l’application, son serveur et ses pages sur whsto.com.</p><h2 id=\"s2\">2. Acceptation</h2><p>En utilisant l’application, vous acceptez ces conditions. Si vous ne les acceptez pas, ne l’utilisez pas.</p><h2 id=\"s3\">3. Qui peut l’utiliser</h2><p>L’application s’adresse aux personnes de 13 ans et plus. Si vous êtes mineur dans votre pays, utilisez-la avec l’accord d’un parent.</p><h2 id=\"s4\">4. Votre compte</h2><p>Le compte est facultatif. Utilisez une adresse qui vous appartient, gardez votre mot de passe secret et prévenez-nous si vous soupçonnez un accès non autorisé. Vous répondez de ce qui est fait avec votre compte.</p><h2 id=\"s5\">5. Usages permis et interdits</h2><p>Utilisez l’application à des fins personnelles et licites. Il est interdit :</p><ul><li>de tenter d’accéder aux comptes d’autrui ou aux parties protégées du service</li><li>de saturer le serveur de requêtes automatiques ou de fausser les quiz et le classement</li><li>de choisir un nom visible offensant ou usurpant une identité</li><li>d’altérer les textes religieux en les attribuant à l’application.</li></ul><h2 id=\"s6\">6. Contenu religieux et sources</h2><p>Le texte coranique, le tafsir, les traductions et les adhkar proviennent des sources citées dans la page « Sources et références » de l’application ; aucun n’est généré automatiquement. Les questions de quiz ont été rédigées pour l’application, avec leurs sources, et n’ont pas encore été relues par une instance religieuse. L’application n’émet pas de fatwas : consultez un savant pour votre situation et signalez-nous toute erreur.</p><h2 id=\"s7\">7. Horaires et qibla</h2><p>Les horaires, la qibla et les dates du Ramadan sont calculés et peuvent différer de quelques minutes ou d’un jour de l’autorité officielle. En cas d’écart, suivez votre mosquée ou l’autorité officielle.</p><p>L’économie d’énergie ou les réglages de l’appareil peuvent retarder les alertes : ne vous y fiez pas exclusivement.</p><h2 id=\"s8\">8. Propriété intellectuelle</h2><p>Le nom, le logo et le design de WIRDAN | Qurana appartiennent à WHSTO. Textes, traductions, récitations, enregistrements de l’adhan et polices restent la propriété de leurs ayants droit, selon leurs conditions citées dans la page des sources. Vous pouvez lire, écouter et partager ce que l’application permet de partager, à titre personnel et non commercial.</p><h2 id=\"s9\">9. Ce que vous partagez</h2><p>Les images de cartes et de progression se partagent directement de votre appareil vers l’application de votre choix ; vous répondez de ce que vous publiez et de l’endroit où vous le publiez. L’application ne comporte ni messagerie ni publication entre utilisateurs.</p><h2 id=\"s10\">10. Points et badges</h2><p>Ils servent uniquement à motiver et à organiser. Ils n’ont aucune valeur monétaire et ne représentent ni récompense ni rang religieux.</p><h2 id=\"s11\">11. Disponibilité et mises à jour</h2><p>Mushaf, adhkar et horaires fonctionnent hors ligne. Synchronisation, classement, récitations et météo nécessitent Internet et peuvent s’interrompre pour maintenance ou à cause de services externes. Nous pouvons ajouter, modifier ou retirer des fonctions.</p><h2 id=\"s12\">12. Suspension des comptes</h2><p>Nous pouvons suspendre un compte qui abuse du service ou nuit à autrui. Vous pouvez demander des explications ou contester via la page d’assistance, et supprimer votre compte et ses données même s’il est suspendu.</p><h2 id=\"s13\">13. Limites de responsabilité</h2><p>Nous faisons de notre mieux pour un service exact et stable, mais il est fourni tel quel, sans garantie d’absence d’erreur ou d’interruption. Dans les limites permises par la loi, nous ne répondons pas des conséquences d’une alerte tardive, d’un écart d’horaire ou d’une perte de données. Faites une sauvegarde depuis les réglages. Ces conditions ne réduisent pas les droits que la loi vous accorde.</p><h2 id=\"s14\">14. Suppression du compte</h2><p>Vous pouvez supprimer votre compte à tout moment dans l’application (Réglages → Compte → Confidentialité → Supprimer le compte) ou sur <a href=\"/apps/wirdan/delete-account/\">whsto.com/apps/wirdan/delete-account/</a></p><h2 id=\"s15\">15. Modifications et contact</h2><p>Nous pouvons modifier ces conditions ; la nouvelle version et sa date sont publiées ici, et nous vous prévenons dans l’application si le changement est important.</p><p>Contact : <a href=\"/apps/wirdan/support/\">whsto.com/apps/wirdan/support/</a></p><p>Ou par e-mail : <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>",
+    "en": "<h2 id=\"s1\">1. The app and the service</h2><p>WIRDAN | Qurana is a free app developed by WHSTO that helps you organise prayer, Quran reading, adhkar and learning. The service covers the app, its server and its pages on whsto.com.</p><h2 id=\"s2\">2. Accepting these terms</h2><p>By using the app you accept these terms. If you do not accept them, do not use it.</p><h2 id=\"s3\">3. Who can use it</h2><p>The app is for people aged 13 and over. If you are a minor in your country, use it with a parent’s knowledge.</p><h2 id=\"s4\">4. Your account</h2><p>An account is optional. Use an email address you own, keep your password to yourself, and tell us if you suspect someone else has access. You are responsible for what is done through it.</p><h2 id=\"s5\">5. What is allowed and what is not</h2><p>Use the app for personal, lawful purposes. You may not:</p><ul><li>Try to reach other people’s accounts or protected parts of the service.</li><li>Flood the server with automated requests, or manipulate quiz results and rankings.</li><li>Choose a visible name that is offensive or impersonates someone.</li><li>Alter the religious texts and attribute the result to the app.</li></ul><h2 id=\"s6\">6. Religious content and sources</h2><p>The Quran text, tafsir, translations and adhkar come from the sources listed on the app’s “Sources and references” page, and none of them is machine generated. Quiz questions were written for the app, with their sources, and have not yet been reviewed by a scholarly body. The app does not issue fatwas: ask a scholar about your own situation, and tell us if you find a mistake.</p><h2 id=\"s7\">7. Prayer times and Qibla</h2><p>Prayer times, the Qibla and Ramadan dates are calculated and may differ by minutes, or by a day, from the official authority in your country. When they differ, follow your mosque or the official authority.</p><p>Power saving or device settings can delay alerts, so do not rely on them alone.</p><h2 id=\"s8\">8. Intellectual property</h2><p>The WIRDAN | Qurana name, logo and design belong to WHSTO. Texts, translations, recitations, adhan recordings and fonts remain the property of their owners under their own terms, listed on the sources page. You may read, listen, and share what the app lets you share, for personal and non-commercial use.</p><h2 id=\"s9\">9. What you share</h2><p>Card and progress images are shared straight from your device to the app you choose, and you are responsible for what you publish and where. The app has no chat and no public posting between users.</p><h2 id=\"s10\">10. Points and badges</h2><p>They are only for motivation and organisation. They have no monetary value and do not represent reward or religious standing.</p><h2 id=\"s11\">11. Availability and updates</h2><p>The mushaf, adhkar and prayer times work offline. Sync, the leaderboard, recitations and weather need the internet and may stop for maintenance or because of outside services. We may add, change or remove features.</p><h2 id=\"s12\">12. Suspending accounts</h2><p>We may suspend an account that abuses the service or harms others. You can ask why or object through the support page, and you can still delete a suspended account and its data.</p><h2 id=\"s13\">13. Limits of liability</h2><p>We do our best to keep the service correct and stable, but it is provided as is, without a promise that it is free of errors or interruptions. As far as the law allows, we are not liable for what follows from a late alert, a difference in prayer times or lost data. Keep a backup from Settings. These terms do not reduce the rights the law gives you.</p><h2 id=\"s14\">14. Deleting your account</h2><p>You can delete your account at any time in the app (Settings → Account → Privacy → Delete account) or at <a href=\"/apps/wirdan/delete-account/\">whsto.com/apps/wirdan/delete-account/</a></p><h2 id=\"s15\">15. Changes and contact</h2><p>We may change these terms. We publish the new version and its date here, and tell you in the app if the change is significant.</p><p>Contact: <a href=\"/apps/wirdan/support/\">whsto.com/apps/wirdan/support/</a></p><p>Or by e-mail: <a href=\"{{contact.email_link}}\">{{contact.email}}</a></p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "شروط الاستخدام — WIRDAN | Qurana",
+     "fr": "Conditions d’utilisation — WIRDAN | Qurana",
+     "en": "Terms of use — WIRDAN | Qurana"
+    },
+    "description": {
+     "ar": "شروط استخدام تطبيق WIRDAN | Qurana وخدماته.",
+     "fr": "Les conditions d’utilisation de WIRDAN | Qurana et de ses services.",
+     "en": "The terms for using WIRDAN | Qurana and its services."
     }
    }
   }

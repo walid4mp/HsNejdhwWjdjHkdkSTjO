@@ -521,3 +521,72 @@ html[data-tier=low] #fx{display:none}
 }
 @media (forced-colors:active){.btn,.chip,.wcard a,.world,.faq{border:1px solid CanvasText}.wm span,.motto,.stats b,.nf-code{color:CanvasText;background:none}}
 @media print{.hdr,.ftr,.hero-bg,.mnav,#fx,.scroll-cue,.skip{display:none!important}body{background:#fff;color:#000}a{color:#000}}
+
+/* ---------- WIRDAN | Qurana: emerald night, gold light, ivory paper ---------- */
+@font-face{font-family:"El Messiri";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/el-messiri-700.woff2) format("woff2")}
+.btn-soon{border-style:dashed;border-color:var(--gold);background:transparent;cursor:default;transform:none!important}
+.phone{border:8px solid #071f18;border-radius:34px;overflow:hidden;box-shadow:0 0 0 1.5px var(--gold),0 34px 60px -14px rgba(0,0,0,.6)}
+.phone img{width:100%;border-radius:0!important;filter:none!important}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:var(--fs-1)}
+.check input{flex:none;width:22px;height:22px;margin:4px 0 0;accent-color:#0f6b50;color-scheme:light}
+.btn-danger{border-color:transparent;background:#a8322b;color:#fff}.btn-danger:hover{border-color:transparent;background:#8f2822}
+.btn[disabled]{pointer-events:none}
+.del{margin-bottom:var(--s6)}.del .faq{margin-top:var(--s5)}
+.shots p{margin:10px 0 0;text-align:center;font-weight:600;font-size:var(--fs-1)}
+
+html[data-skin=wdn]{--bg:#062a20;--bg2:#0a3b2e;--acc:#0f6b50;--acc2:#12805f;--gold:#d9b563;--txt:#faf6ec;--mut:#b9cdc1;--glass:rgba(6,42,32,.75);--grad:linear-gradient(120deg,#f1d99b,#d9b563 55%,#c39a45);--f-display:"El Messiri","Plex Arabic",serif;background:var(--bg)}
+html[data-skin=wdn] body{background:var(--bg)}
+html[data-skin=wdn] .hdr.is-scrolled,html[data-skin=wdn] .hdr:focus-within{background:rgba(6,42,32,.88)}
+html[data-skin=wdn] .lead{color:#dce8df}
+html[data-skin=wdn] main h1,html[data-skin=wdn] main h2{font-family:var(--f-display);font-weight:700;letter-spacing:0}
+html[data-skin=wdn] .btn-pri{color:#10261d;box-shadow:0 10px 26px -12px rgba(217,181,99,.8)}
+html[data-skin=wdn] ::selection{background:#d9b563;color:#10261d}
+/* hero: the app's own skyline, lit from inside, stands on the paper below it */
+html[data-skin=wdn] .ahero{margin-top:calc(-1*var(--hdr));padding-block:calc(var(--hdr) + clamp(28px,5vw,64px)) clamp(150px,19vw,250px)}
+html[data-skin=wdn] .ahero-bg{background:url(/assets/img/wirdan-lattice.svg),linear-gradient(180deg,#041c15 0%,#0a3b2e 42%,#0f6b50 76%,#b09a5c 100%)}
+html[data-skin=wdn] .ahero-bg::after{content:"";position:absolute;inset:auto 0 -1px;height:clamp(110px,15vw,200px);background:url(/assets/img/wirdan-skyline.svg) 50% 100%/auto 100% repeat-x}
+html[data-skin=wdn] .ahero-bg i{display:none}
+html[data-skin=wdn] .ahero h1{direction:ltr;text-align:start;font-size:clamp(2.4rem,1.5rem + 3.4vw,4rem);line-height:1.2;margin-bottom:4px;unicode-bidi:isolate}
+html[lang=ar][data-skin=wdn] .ahero h1{text-align:right}
+html[data-skin=wdn] .ahero .tag{font:700 clamp(1.5rem,1.15rem + 1.5vw,2.2rem)/1.5 var(--f-display);color:#f1d99b;margin-bottom:var(--s3)}
+html[data-skin=wdn] .ahero .sub{color:#dce8df;margin-bottom:0}
+html[data-skin=wdn] .ahero .facts{display:none}
+.duo{display:block!important;width:min(100%,460px);margin-inline:auto;aspect-ratio:1/1.12;z-index:1}
+.duo .phone{position:absolute;width:52%}
+.duo .phone:first-child{inset-inline-end:0;top:12%}
+.duo .phone:last-child{inset-inline-start:0;top:0}
+@media (max-width:959px){html[data-skin=wdn] .ahero{padding-bottom:clamp(120px,24vw,200px)}.duo{width:min(88%,400px)}}
+/* ivory paper */
+html[data-skin=wdn] main{background:#faf6ec}
+html[data-skin=wdn] main>.sec,html[data-skin=wdn] .doc .prose,html[data-skin=wdn] .doc{--txt:#17352b;--mut:#55685e;--gold:#83601c;--line:rgba(10,59,46,.16);--line-2:rgba(10,59,46,.3);--surface:#fffdf7;--glass:#fffdf7;color:var(--txt)}
+html[data-skin=wdn] main>.sec{background:#faf6ec}
+html[data-skin=wdn] main>.sec:nth-of-type(odd):not(.trust){background:#f3ecda}
+html[data-skin=wdn] .feat-grid{gap:var(--s6) var(--s5)}@media (min-width:1000px){html[data-skin=wdn] .feat-grid{grid-template-columns:repeat(3,1fr)}}
+html[data-skin=wdn] .feat{background:none;border:0;border-top:2px solid var(--gold);border-radius:0;box-shadow:none;padding:var(--s4) 0 0}
+html[data-skin=wdn] .feat-ic{background:#0a3b2e}
+html[data-skin=wdn] .feat p,html[data-skin=wdn] .faq div{color:var(--mut)}
+html[data-skin=wdn] .faq,html[data-skin=wdn] .faq[open]{background:var(--surface)}
+html[data-skin=wdn] .faq a,html[data-skin=wdn] .prose a{color:#0f6b50}
+html[data-skin=wdn] .note{color:#5d4410;background:#f5e9c9;border-color:#dcc48c}
+html[data-skin=wdn] .shots{grid-auto-columns:clamp(200px,21vw,250px);padding-block:4px var(--s4)}
+html[data-skin=wdn] .shots img{border-radius:24px;border:6px solid #0a3b2e}
+html[data-skin=wdn] .pn-card{background:var(--surface)}
+html[data-skin=wdn] main>.trust.sec{--txt:#faf6ec;--gold:#d9b563;--line:rgba(250,246,236,.22);--line-2:rgba(250,246,236,.4);--surface:transparent;background:url(/assets/img/wirdan-lattice.svg),#0a3b2e!important;color:var(--txt)}
+.trust-in{display:grid;gap:var(--s6)}
+.trust li{display:flex;gap:14px;align-items:flex-start;padding-block:16px;border-bottom:1px solid var(--line)}.trust li:last-child{border:0}
+.trust .ico{flex:none;margin-top:6px;color:var(--gold)}
+@media (min-width:900px){.trust-in{grid-template-columns:1fr 1.7fr}}
+/* documents */
+html[data-skin=wdn] .doc .phero{--txt:#faf6ec;--mut:#b9cdc1;--gold:#d9b563;margin-top:calc(-1*var(--hdr));padding-top:calc(var(--hdr) + var(--s7));background:url(/assets/img/wirdan-lattice.svg),linear-gradient(180deg,#041c15,#0f6b50);color:var(--txt)}
+html[data-skin=wdn] .doc .phero-bg{display:none}
+html[data-skin=wdn] .doc .phero h1{font-size:clamp(1.8rem,1.2rem + 2.4vw,3rem);max-width:none}
+html[data-skin=wdn] .doc .phero .note{background:none;border:0;padding:0;color:#dce8df;font-size:var(--fs-2);margin:0}
+html[data-skin=wdn] .doc .prose{padding-top:var(--s6)}
+html[data-skin=wdn] .prose p,html[data-skin=wdn] .prose li{color:#2b473c}
+html[data-skin=wdn] .prose a{overflow-wrap:anywhere}
+html[data-skin=wdn] .field input{background:#fff;border-color:rgba(10,59,46,.45);color:#17352b}
+html[data-skin=wdn] .field input:focus{border-color:#0f6b50;box-shadow:0 0 0 3px rgba(15,107,80,.25)}
+html[data-skin=wdn] .prose .fnote{color:var(--mut)}
+html[data-skin=wdn] .prose .cf-msg{color:#0b5a41}html[data-skin=wdn] .prose .cf-msg.err{color:#a8322b}
+html[data-skin=wdn] .prose .cf-msg a{display:inline;color:inherit}
+html[data-skin=wdn] :focus-visible{outline-color:#d9b563}html[data-skin=wdn] main>.sec :focus-visible,html[data-skin=wdn] .prose :focus-visible{outline-color:#0f6b50}
