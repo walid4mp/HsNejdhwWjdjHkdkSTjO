@@ -3,7 +3,7 @@
  "site": {
   "stats": [
    {
-    "n": "6",
+    "n": "7",
     "ar": "تطبيقات مبتكرة",
     "en": "Innovative apps",
     "fr": "Applications innovantes"
@@ -81,9 +81,9 @@
     "fr": "WHSTO | Innovate • Create • Inspire"
    },
    "description": {
-    "ar": "بوابة WHSTO الرقمية: مركز تطبيقات TIKBOZ وWHSTO وKawn Library وSawt Al-Jazair وWarheX. نبتكر اليوم لنصنع مستقبلاً أفضل.",
-    "en": "The WHSTO digital portal: home of TIKBOZ, WHSTO, Kawn Library, Sawt Al-Jazair and WarheX. Innovating today for a better tomorrow.",
-    "fr": "Le portail numérique WHSTO : l’univers de TIKBOZ, WHSTO, Kawn Library, Sawt Al-Jazair et WarheX. Innover aujourd’hui pour un avenir meilleur."
+    "ar": "بوابة WHSTO الرقمية: مركز تطبيقات TIKBOZ وWHSTO وKawn Library وSawt Al-Jazair وWarheX وWHSTO AI. نبتكر اليوم لنصنع مستقبلاً أفضل.",
+    "en": "The WHSTO digital portal: home of TIKBOZ, WHSTO, Kawn Library, Sawt Al-Jazair, WarheX and WHSTO AI. Innovating today for a better tomorrow.",
+    "fr": "Le portail numérique WHSTO : l’univers de TIKBOZ, WHSTO, Kawn Library, Sawt Al-Jazair, WarheX et WHSTO AI. Innover aujourd’hui pour un avenir meilleur."
    }
   },
   "apps": {
@@ -1470,6 +1470,222 @@
      "fr": "Une application islamique gratuite de WHSTO : Coran complet et tafsir, horaires de prière et qibla, adhkar sourcés, khatma et Ramadan. Sans compte ni publicité."
     }
    }
+  },
+  {
+   "id": "whsto-ai",
+   "slug": "whsto-ai",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "WHSTO AI",
+   "tagline": {
+    "ar": "مساعدك الذكي الشخصي",
+    "en": "Your personal AI assistant",
+    "fr": "Votre assistant IA personnel"
+   },
+   "sub": {
+    "ar": "ذكاء واحد لأعمال يومك",
+    "en": "One assistant for your whole day",
+    "fr": "Un seul assistant pour toute la journée"
+   },
+   "description": {
+    "ar": "مساعد شخصي بالعربية والإنجليزية والفرنسية: اسأله، وأرسل له صورة أو ملفاً، ودعه يكتب معك وينظّم مهامك وتذكيراتك.",
+    "en": "A personal assistant in Arabic, English and French: ask it anything, send it a photo or a file, and let it write with you and organise your tasks and reminders.",
+    "fr": "Un assistant personnel en arabe, anglais et français : posez vos questions, envoyez une photo ou un fichier, écrivez avec lui et organisez vos tâches et rappels."
+   },
+   "bullets": [
+    {
+     "ar": "محادثة وصور وملفات",
+     "en": "Chat, images and files",
+     "fr": "Discussion, images et fichiers"
+    },
+    {
+     "ar": "مهام وتذكيرات بموافقتك",
+     "en": "Tasks and reminders, with your approval",
+     "fr": "Tâches et rappels, avec votre accord"
+    },
+    {
+     "ar": "مجاني",
+     "en": "Free",
+     "fr": "Gratuit"
+    }
+   ],
+   "category": {
+    "ar": "ذكاء اصطناعي",
+    "en": "AI assistant",
+    "fr": "Assistant IA"
+   },
+   "version": "",
+   "status": {
+    "ar": "نسخة تجريبية 0.1",
+    "en": "Beta 0.1",
+    "fr": "Bêta 0.1"
+   },
+   "icon": "/assets/img/whsto-ai-icon.webp",
+   "poster": "/assets/img/whsto-ai-phone.webp",
+   "card_image": "/assets/img/whsto-ai-phone.webp",
+   "og_image": "/assets/img/whsto-ai-og.jpg",
+   "screenshots": [
+    "/assets/img/whsto-ai-home-ar.webp",
+    "/assets/img/whsto-ai-chat-ar.webp",
+    "/assets/img/whsto-ai-tasks-ar.webp",
+    "/assets/img/whsto-ai-studio-ar.webp"
+   ],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 6,
+   "card_class": "def",
+   "features": [
+    {
+     "icon": "💬",
+     "title": {
+      "ar": "محادثة",
+      "en": "Chat",
+      "fr": "Discussion"
+     },
+     "desc": {
+      "ar": "أسئلة وخطط ودراسة ونصوص، مع حفظ محادثاتك في حسابك.",
+      "en": "Questions, plans, study help and writing, with your chats kept in your account.",
+      "fr": "Questions, plans, révisions et textes ; vos discussions restent dans votre compte."
+     }
+    },
+    {
+     "icon": "🖼️",
+     "title": {
+      "ar": "صور وملفات",
+      "en": "Images and files",
+      "fr": "Images et fichiers"
+     },
+     "desc": {
+      "ar": "أرسل صورة ليصفها أو يقرأ نصها، أو ملفاً ليلخّصه.",
+      "en": "Send a photo to describe or read, or a file to summarise.",
+      "fr": "Envoyez une photo à décrire ou à lire, ou un fichier à résumer."
+     }
+    },
+    {
+     "icon": "🌐",
+     "title": {
+      "ar": "بحث في الويب",
+      "en": "Web search",
+      "fr": "Recherche web"
+     },
+     "desc": {
+      "ar": "إجابات مع روابط مصادرها.",
+      "en": "Answers with links to their sources.",
+      "fr": "Des réponses avec les liens vers leurs sources."
+     }
+    },
+    {
+     "icon": "✅",
+     "title": {
+      "ar": "مهام وتذكيرات",
+      "en": "Tasks and reminders",
+      "fr": "Tâches et rappels"
+     },
+     "desc": {
+      "ar": "يقترحها من كلامك، ولا يحفظ شيئاً قبل موافقتك.",
+      "en": "Suggested from what you say, and saved only once you approve.",
+      "fr": "Proposés d’après vos mots, enregistrés seulement avec votre accord."
+     }
+    },
+    {
+     "icon": "✍️",
+     "title": {
+      "ar": "استوديو الكتابة",
+      "en": "Writing studio",
+      "fr": "Studio d’écriture"
+     },
+     "desc": {
+      "ar": "مقال وبريد ومنشور وتلخيص وتصحيح، ثم عدّل النتيجة بنفسك.",
+      "en": "Articles, emails, posts, summaries and proofreading, all editable.",
+      "fr": "Articles, e-mails, publications, résumés et corrections, à modifier librement."
+     }
+    },
+    {
+     "icon": "🎙️",
+     "title": {
+      "ar": "الصوت",
+      "en": "Voice",
+      "fr": "Voix"
+     },
+     "desc": {
+      "ar": "تكلّم بدل الكتابة، ويحوّل كلامك إلى نص.",
+      "en": "Speak instead of typing; your words are turned into text.",
+      "fr": "Parlez au lieu d’écrire : vos paroles deviennent du texte."
+     }
+    }
+   ],
+   "note": {
+    "ar": "نسخة تجريبية. إجابات الذكاء الاصطناعي قد تخطئ، فتحقق من المعلومات المهمة. الصور من التطبيق نفسه ببيانات تجريبية.",
+    "en": "This is a beta. AI answers can be wrong, so check important information. Images are from the app itself, with sample data.",
+    "fr": "Version bêta. Les réponses de l’IA peuvent être erronées : vérifiez les informations importantes. Images de l’application, avec des données d’exemple."
+   },
+   "seo": {
+    "title": {
+     "ar": "WHSTO AI — مساعدك الذكي الشخصي | WHSTO",
+     "en": "WHSTO AI — Your personal AI assistant | WHSTO",
+     "fr": "WHSTO AI — Votre assistant IA personnel | WHSTO"
+    },
+    "description": {
+     "ar": "مساعد شخصي بالعربية والإنجليزية والفرنسية: اسأله، وأرسل له صورة أو ملفاً، ودعه يكتب معك وينظّم مهامك وتذكيراتك.",
+     "en": "A personal assistant in Arabic, English and French: ask it anything, send it a photo or a file, and let it write with you and organise your tasks and reminders.",
+     "fr": "Un assistant personnel en arabe, anglais et français : posez vos questions, envoyez une photo ou un fichier, écrivez avec lui et organisez vos tâches et rappels."
+    }
+   },
+   "theme": {
+    "c1": "#9385ff",
+    "c2": "#e8c468"
+   },
+   "platforms": [
+    "web"
+   ],
+   "website_url": "https://whsto.com/ai/",
+   "lang_screenshots": {
+    "ar": [
+     "/assets/img/whsto-ai-home-ar.webp",
+     "/assets/img/whsto-ai-chat-ar.webp",
+     "/assets/img/whsto-ai-tasks-ar.webp",
+     "/assets/img/whsto-ai-studio-ar.webp"
+    ],
+    "en": [
+     "/assets/img/whsto-ai-home-en.webp",
+     "/assets/img/whsto-ai-chat-en.webp",
+     "/assets/img/whsto-ai-tasks-en.webp",
+     "/assets/img/whsto-ai-studio-en.webp"
+    ],
+    "fr": [
+     "/assets/img/whsto-ai-home-fr.webp",
+     "/assets/img/whsto-ai-chat-fr.webp",
+     "/assets/img/whsto-ai-tasks-fr.webp",
+     "/assets/img/whsto-ai-studio-fr.webp"
+    ]
+   },
+   "captions": [
+    {
+     "ar": "يومك في نظرة",
+     "en": "Your day at a glance",
+     "fr": "Votre journée en un coup d’œil"
+    },
+    {
+     "ar": "محادثة",
+     "en": "Chat",
+     "fr": "Discussion"
+    },
+    {
+     "ar": "المهام",
+     "en": "Tasks",
+     "fr": "Tâches"
+    },
+    {
+     "ar": "استوديو الكتابة",
+     "en": "Writing studio",
+     "fr": "Studio d’écriture"
+    }
+   ]
   }
  ],
  "buttons": [
@@ -2090,6 +2306,111 @@
      "ar": "شروط استخدام تطبيق WIRDAN | Qurana وخدماته.",
      "fr": "Les conditions d’utilisation de WIRDAN | Qurana et de ses services.",
      "en": "The terms for using WIRDAN | Qurana and its services."
+    }
+   }
+  },
+  "whsto-ai:privacy": {
+   "id": "whsto-ai:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 24 ديسمبر 2026",
+    "en": "Last updated: December 24, 2026",
+    "fr": "Dernière mise à jour : 24 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص تطبيق WHSTO AI على whsto.com/ai، الذي تطوره WHSTO.",
+    "en": "Applies to the WHSTO AI app at whsto.com/ai, developed by WHSTO.",
+    "fr": "S’applique à l’application WHSTO AI sur whsto.com/ai, développée par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. البيانات التي نحفظها</h2><ul><li><b>الحساب:</b> البريد الإلكتروني والاسم واللغة والمنطقة الزمنية، والصورة إن أضفتها. كلمة المرور تُحفظ مشفّرة ولا نطّلع عليها.</li><li><b>ما تكتبه وترفعه:</b> المحادثات والصور والملفات والمستندات والمهام والتذكيرات.</li><li><b>الذاكرة:</b> الملاحظات التي تضيفها أو توافق على حفظها. يمكنك تعديلها وحذفها وإيقافها.</li><li><b>الاستخدام:</b> عدد الطلبات ونوعها لتطبيق الحدود، وسجل الإجراءات التي وافقت عليها أو رفضتها.</li></ul><h2 id=\"s2\">2. الذكاء الاصطناعي</h2><p>للإجابة عليك يُرسل نص المحادثة وما أرفقته بها، وملاحظات الذاكرة إن كانت مفعّلة، إلى أحد هؤلاء المزودين: Google (Gemini) أو Groq أو OpenRouter والنماذج التي يوجّه إليها. نستخدم خططهم المجانية، وقد يستخدم بعضهم المحتوى لتحسين خدماته. لا ترسل كلمات مرور أو بيانات مالية أو صحية أو معلومات سرية.</p><h2 id=\"s3\">3. البحث والصوت</h2><p>عند البحث في الويب تُرسل عبارة البحث إلى Tavily. وعند التسجيل يُرسل الصوت إلى Groq لتحويله إلى نص، ولا نحفظ التسجيل نفسه.</p><h2 id=\"s4\">4. مزودو الاستضافة</h2><p>Supabase للحسابات والبيانات والملفات، وRender للخادم، وGitHub Pages لصفحات التطبيق. قد تُعالج البيانات خارج بلدك.</p><h2 id=\"s5\">5. ما لا نفعله</h2><p>لا نبيع بياناتك، ولا نعرض إعلانات في WHSTO AI، ولا يرى مستخدم آخر محتواك.</p><h2 id=\"s6\">6. مدة الحفظ وحقوقك</h2><p>نحفظ بياناتك ما دام حسابك قائماً. من الإعدادات يمكنك تنزيل بياناتك أو حذف حسابك، ويمكنك حذف أي محادثة أو ملف أو ملاحظة على حدة.</p><h2 id=\"s7\">7. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Data we keep</h2><ul><li><b>Account:</b> your email address, name, language and time zone, and a photo if you add one. Your password is stored encrypted and we cannot see it.</li><li><b>What you write and upload:</b> chats, images, files, documents, tasks and reminders.</li><li><b>Memory:</b> notes you add or agree to save. You can edit, delete or turn them off.</li><li><b>Usage:</b> the number and type of requests, to apply limits, and a record of the actions you approved or rejected.</li></ul><h2 id=\"s2\">2. Artificial intelligence</h2><p>To answer you, the text of the chat, anything attached to it, and your memory notes if memory is on, are sent to one of these providers: Google (Gemini), Groq, or OpenRouter and the models it routes to. We use their free plans, and some of them may use the content to improve their services. Do not send passwords, financial or health data, or confidential information.</p><h2 id=\"s3\">3. Search and voice</h2><p>When you search the web, the search phrase is sent to Tavily. When you record, the audio is sent to Groq to be turned into text; we do not keep the recording.</p><h2 id=\"s4\">4. Hosting providers</h2><p>Supabase for accounts, data and files, Render for the server, and GitHub Pages for the app’s pages. Data may be processed outside your country.</p><h2 id=\"s5\">5. What we do not do</h2><p>We do not sell your data, we show no ads in WHSTO AI, and no other user can see your content.</p><h2 id=\"s6\">6. Retention and your rights</h2><p>We keep your data for as long as your account exists. In Settings you can download your data or delete your account, and you can delete any single chat, file or note.</p><h2 id=\"s7\">7. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Données conservées</h2><ul><li><b>Compte :</b> adresse e-mail, nom, langue et fuseau horaire, et une photo si vous en ajoutez une. Le mot de passe est stocké chiffré et nous ne le voyons pas.</li><li><b>Ce que vous écrivez et envoyez :</b> discussions, images, fichiers, documents, tâches et rappels.</li><li><b>Mémoire :</b> les notes que vous ajoutez ou acceptez d’enregistrer. Vous pouvez les modifier, les supprimer ou les désactiver.</li><li><b>Utilisation :</b> le nombre et le type de demandes, pour appliquer les limites, et l’historique des actions approuvées ou refusées.</li></ul><h2 id=\"s2\">2. Intelligence artificielle</h2><p>Pour vous répondre, le texte de la discussion, ses pièces jointes et vos notes si la mémoire est activée sont envoyés à l’un de ces fournisseurs : Google (Gemini), Groq, ou OpenRouter et les modèles qu’il sollicite. Nous utilisons leurs offres gratuites, et certains peuvent utiliser le contenu pour améliorer leurs services. N’envoyez pas de mots de passe, de données financières ou de santé, ni d’informations confidentielles.</p><h2 id=\"s3\">3. Recherche et voix</h2><p>Lors d’une recherche web, les termes sont envoyés à Tavily. Lors d’un enregistrement, l’audio est envoyé à Groq pour être transcrit ; nous ne conservons pas l’enregistrement.</p><h2 id=\"s4\">4. Hébergeurs</h2><p>Supabase pour les comptes, données et fichiers, Render pour le serveur et GitHub Pages pour les pages de l’application. Les données peuvent être traitées hors de votre pays.</p><h2 id=\"s5\">5. Ce que nous ne faisons pas</h2><p>Nous ne vendons pas vos données, n’affichons pas de publicité dans WHSTO AI, et aucun autre utilisateur ne voit votre contenu.</p><h2 id=\"s6\">6. Conservation et droits</h2><p>Vos données sont conservées tant que votre compte existe. Dans les Paramètres, vous pouvez télécharger vos données ou supprimer votre compte, et supprimer séparément une discussion, un fichier ou une note.</p><h2 id=\"s7\">7. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة الخصوصية — WHSTO AI | WHSTO",
+     "en": "Privacy Policy — WHSTO AI | WHSTO",
+     "fr": "Politique de confidentialité — WHSTO AI | WHSTO"
+    },
+    "description": {
+     "ar": "تخص تطبيق WHSTO AI على whsto.com/ai، الذي تطوره WHSTO.",
+     "en": "Applies to the WHSTO AI app at whsto.com/ai, developed by WHSTO.",
+     "fr": "S’applique à l’application WHSTO AI sur whsto.com/ai, développée par WHSTO."
+    }
+   }
+  },
+  "whsto-ai:terms": {
+   "id": "whsto-ai:terms",
+   "title": {
+    "ar": "شروط الاستخدام",
+    "en": "Terms of Use",
+    "fr": "Conditions d’utilisation"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 24 ديسمبر 2026",
+    "en": "Last updated: December 24, 2026",
+    "fr": "Dernière mise à jour : 24 décembre 2026"
+   },
+   "note": {
+    "ar": "شروط استخدام تطبيق WHSTO AI.",
+    "en": "Terms for using the WHSTO AI app.",
+    "fr": "Conditions d’utilisation de l’application WHSTO AI."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. الخدمة</h2><p>WHSTO AI نسخة تجريبية مجانية. قد تتغير مزاياها أو تتوقف مؤقتاً، ولكل حساب حد يومي وشهري للاستخدام.</p><h2 id=\"s2\">2. إجابات الذكاء الاصطناعي</h2><p>الإجابات آلية وقد تخطئ أو تكون قديمة. ليست نصيحة طبية أو قانونية أو مالية، فتحقق من المعلومات المهمة.</p><h2 id=\"s3\">3. الإجراءات</h2><p>لا تُحفظ المهام والتذكيرات التي يقترحها المساعد إلا بعد موافقتك. راجع تفاصيلها قبل الموافقة.</p><h2 id=\"s4\">4. حسابك ومحتواك</h2><p>أنت مسؤول عن حماية حسابك وعن حقك في استخدام ما ترفعه. يبقى محتواك ملكاً لك.</p><h2 id=\"s5\">5. الاستخدام الممنوع</h2><p>يُمنع المحتوى غير القانوني أو المسيء، ومحاولات تجاوز حماية الخدمة أو حدودها. قد نوقف الحسابات المخالفة.</p><h2 id=\"s6\">6. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. The service</h2><p>WHSTO AI is a free beta. Features may change or pause, and each account has daily and monthly usage limits.</p><h2 id=\"s2\">2. AI answers</h2><p>Answers are automated and can be wrong or out of date. They are not medical, legal or financial advice, so check important information.</p><h2 id=\"s3\">3. Actions</h2><p>Tasks and reminders suggested by the assistant are saved only once you approve. Check the details first.</p><h2 id=\"s4\">4. Your account and content</h2><p>You are responsible for protecting your account and for having the right to use what you upload. Your content remains yours.</p><h2 id=\"s5\">5. Not allowed</h2><p>Illegal or abusive content, and attempts to bypass the service’s protection or limits, are not allowed. We may suspend accounts that break these terms.</p><h2 id=\"s6\">6. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Le service</h2><p>WHSTO AI est une bêta gratuite. Ses fonctions peuvent changer ou s’interrompre, et chaque compte a des limites quotidiennes et mensuelles.</p><h2 id=\"s2\">2. Réponses de l’IA</h2><p>Les réponses sont automatiques et peuvent être erronées ou dépassées. Ce ne sont pas des conseils médicaux, juridiques ou financiers : vérifiez les informations importantes.</p><h2 id=\"s3\">3. Actions</h2><p>Les tâches et rappels proposés par l’assistant ne sont enregistrés qu’avec votre accord. Vérifiez d’abord les détails.</p><h2 id=\"s4\">4. Compte et contenu</h2><p>Vous êtes responsable de la protection de votre compte et du droit d’utiliser ce que vous envoyez. Votre contenu reste le vôtre.</p><h2 id=\"s5\">5. Usages interdits</h2><p>Les contenus illégaux ou abusifs et les tentatives de contourner la protection ou les limites du service sont interdits. Nous pouvons suspendre les comptes en infraction.</p><h2 id=\"s6\">6. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "شروط الاستخدام — WHSTO AI | WHSTO",
+     "en": "Terms of Use — WHSTO AI | WHSTO",
+     "fr": "Conditions d’utilisation — WHSTO AI | WHSTO"
+    },
+    "description": {
+     "ar": "شروط استخدام تطبيق WHSTO AI.",
+     "en": "Terms for using the WHSTO AI app.",
+     "fr": "Conditions d’utilisation de l’application WHSTO AI."
+    }
+   }
+  },
+  "whsto-ai:delete-account": {
+   "id": "whsto-ai:delete-account",
+   "title": {
+    "ar": "حذف الحساب",
+    "en": "Delete your account",
+    "fr": "Supprimer votre compte"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 24 ديسمبر 2026",
+    "en": "Last updated: December 24, 2026",
+    "fr": "Dernière mise à jour : 24 décembre 2026"
+   },
+   "note": {
+    "ar": "كيف تحذف حسابك في WHSTO AI وبياناته، من التطبيق أو بالبريد.",
+    "en": "How to delete your WHSTO AI account and its data, in the app or by email.",
+    "fr": "Comment supprimer votre compte WHSTO AI et ses données, dans l’application ou par e-mail."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من التطبيق</h2><p>افتح الإعدادات ← حذف الحساب، وأدخل كلمة المرور للتأكيد. الحذف نهائي ولا يمكن التراجع عنه.</p><h2 id=\"s2\">2. بالبريد</h2><p>أرسل رسالة عنوانها «حذف حساب WHSTO AI» إلى <a href=\"{{contact.email_link}}\">{{contact.email}}</a> من البريد المسجّل في حسابك. نتحقق من أنك صاحب الحساب ثم نحذفه.</p><h2 id=\"s3\">3. ما يُحذف</h2><p>الحساب والملف الشخصي، والمحادثات والصور والملفات والمستندات، والمهام والتذكيرات والملاحظات.</p>",
+    "en": "<h2 id=\"s1\">1. In the app</h2><p>Open Settings, choose Delete account, and enter your password to confirm. Deletion is permanent.</p><h2 id=\"s2\">2. By email</h2><p>Send a message titled “Delete WHSTO AI account” to <a href=\"{{contact.email_link}}\">{{contact.email}}</a> from the address on your account. We check that the account is yours, then delete it.</p><h2 id=\"s3\">3. What is deleted</h2><p>The account and profile, chats, images, files and documents, and tasks, reminders and notes.</p>",
+    "fr": "<h2 id=\"s1\">1. Dans l’application</h2><p>Ouvrez les Paramètres, choisissez Supprimer le compte et saisissez votre mot de passe. La suppression est définitive.</p><h2 id=\"s2\">2. Par e-mail</h2><p>Envoyez un message intitulé « Suppression du compte WHSTO AI » à <a href=\"{{contact.email_link}}\">{{contact.email}}</a> depuis l’adresse de votre compte. Nous vérifions que le compte est le vôtre, puis nous le supprimons.</p><h2 id=\"s3\">3. Ce qui est supprimé</h2><p>Le compte et le profil, les discussions, images, fichiers et documents, ainsi que les tâches, rappels et notes.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف الحساب — WHSTO AI | WHSTO",
+     "en": "Delete your account — WHSTO AI | WHSTO",
+     "fr": "Supprimer votre compte — WHSTO AI | WHSTO"
+    },
+    "description": {
+     "ar": "كيف تحذف حسابك في WHSTO AI وبياناته، من التطبيق أو بالبريد.",
+     "en": "How to delete your WHSTO AI account and its data, in the app or by email.",
+     "fr": "Comment supprimer votre compte WHSTO AI et ses données, dans l’application ou par e-mail."
     }
    }
   }
