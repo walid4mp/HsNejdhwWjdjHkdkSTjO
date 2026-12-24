@@ -38,7 +38,9 @@ const EMAIL_IN = '#main input[type=email]', WA_IN = '#main input[placeholder="+3
 
 // everything the browser reports as wrong lands in `errs`
 function watch(page, errs, label) {
-  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(label + ' console.' + m.type() + ': ' + m.text()); });
+  // Screenshots of the 3D character make the software graphics driver mention its own speed. That is not the page's doing.
+  const driver = /GL Driver Message .*ReadPixels/;
+  page.on('console', m => { if (driver.test(m.text())) return; if (m.type() === 'error' || m.type() === 'warning') errs.push(label + ' console.' + m.type() + ': ' + m.text()); });
   page.on('pageerror', e => errs.push(label + ' pageerror: ' + e.message));
   page.on('requestfailed', r => errs.push(label + ' requestfailed: ' + r.url() + ' ' + ((r.failure() || {}).errorText || '')));
   page.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errs.push(label + ' http ' + r.status() + ' ' + r.url()); });

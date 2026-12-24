@@ -17,6 +17,7 @@
 | `public/` | المصدر: `css/style.css` (نظام التصميم)، `js/` (الحركة، كون التطبيقات، الإحصاءات، النموذج)، `assets/` (الخطوط والصور)، `admin/` (لوحة التحكم) |
 | `seed/content.json` | المحتوى الحقيقي الافتراضي (التطبيقات السبعة، الأخبار، الصفحات القانونية). كل نشر من اللوحة إلى GitHub يحدّثه بالمحتوى المنشور |
 | `ai/` | تطبيق WHSTO AI على `whsto.com/ai`. ملفات مبنية من مستودع `WHSTO-AI` بالأمر `npm run build:site`، فلا تُعدَّل يدوياً. لا يمسّها التصدير ولا النشر من اللوحة |
+| `public/assets/mascot/` | شخصية WHSTO AI ثلاثية الأبعاد (النموذج والمشغّل والصور). مبنية من مستودع `WHSTO-AI` بالأمر `npm run build:site -w @whsto/mascot -- <هذا المجلد>`، فلا تُعدَّل يدوياً. يشغّلها `public/js/mascot.js`. لتجربة وضع بعينه: `?mascot=3d` أو `?mascot=image` |
 | الجذر (`index.html`, `apps/`, `en/`, `fr/`, `css/`…) | **نسخة ثابتة مولَّدة** بـ `node scripts/export-static.js` — لا تُحرَّر يدويًا. `test/static-mirror.test.js` يفشل إن انحرفت عن مخرجات الخادم |
 | `render.yaml` | مخطط اختياري لتشغيل Portal API على Render كخدمة **جديدة** باسم `whsto-portal-api` |
 | `views/`, `legacy/`, `_headers` | ملفات من الإصدار السابق لم تعد مستخدمة في التوليد؛ تُركت دون حذف |

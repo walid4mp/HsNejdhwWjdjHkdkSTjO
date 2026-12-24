@@ -104,6 +104,9 @@
   function start() { if (running || !visible || document.hidden) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
+  // The 3D character brings its own particles; two moving canvases would only cost battery.
+  if (W.WHSTO) W.WHSTO.fxStop = function () { stop(); start = function () {}; cv.classList.remove("on"); };
+
   init();
   cv.classList.add("on");
   var rt = 0;
