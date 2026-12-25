@@ -1215,6 +1215,19 @@
      }
     },
     {
+     "icon": "📜",
+     "title": {
+      "ar": "رواية حفص، ثم ورش",
+      "en": "Hafs now, Warsh next",
+      "fr": "Hafs, puis Warsh"
+     },
+     "desc": {
+      "ar": "المصحف برواية حفص عن عاصم. ومصحف ورش عن نافع جاهز بنصّه وترقيمه وقرّائه، ويُفتح بعد أن يعتمده مختص بالقراءات.",
+      "en": "The mushaf follows Hafs ‘an ‘Asim. A Warsh ‘an Nafi‘ mushaf, with its own text, numbering and reciters, is ready and opens once a qira’at specialist approves it.",
+      "fr": "Le mushaf suit la lecture Hafs ‘an ‘Asim. Un mushaf Warsh ‘an Nafi‘, avec son texte, sa numérotation et ses récitateurs, est prêt et ouvrira après validation par un spécialiste."
+     }
+    },
+    {
      "icon": "🎧",
      "title": {
       "ar": "التلاوات",
@@ -1389,6 +1402,30 @@
       "ar": "نعمل على نشره. سيظهر رابط المتجر الرسمي في هذه الصفحة فور توفره.",
       "en": "We are preparing the release. The official store link will appear on this page as soon as it is available.",
       "fr": "La publication est en préparation. Le lien officiel apparaîtra sur cette page dès qu’il sera disponible."
+     }
+    },
+    {
+     "q": {
+      "ar": "بأي رواية المصحف في التطبيق؟",
+      "en": "Which riwaya does the app use?",
+      "fr": "Quelle lecture (riwaya) l’application suit-elle ?"
+     },
+     "a": {
+      "ar": "برواية حفص عن عاصم اليوم. وأعددنا مصحفاً مستقلاً برواية ورش عن نافع، نصّه من مجمع الملك فهد لطباعة المصحف الشريف، لكنه لا يظهر في التطبيق قبل أن يراجعه مختص بالقراءات.",
+      "en": "Hafs ‘an ‘Asim today. We have prepared a separate Warsh ‘an Nafi‘ mushaf, with the text of the King Fahd Complex, but it stays hidden until a qira’at specialist has reviewed it.",
+      "fr": "Hafs ‘an ‘Asim aujourd’hui. Un mushaf Warsh ‘an Nafi‘ distinct, au texte du Complexe du Roi Fahd, est préparé, mais il reste masqué jusqu’à sa relecture par un spécialiste des qira’at."
+     }
+    },
+    {
+     "q": {
+      "ar": "كيف ستُختار الرواية بعد اعتماد ورش؟",
+      "en": "How will the riwaya be chosen once Warsh is approved?",
+      "fr": "Comment la lecture sera-t-elle choisie une fois Warsh validé ?"
+     },
+     "a": {
+      "ar": "يبدأ المستخدم الجديد برواية ورش في الجزائر والمغرب وتونس وليبيا وموريتانيا، وبرواية حفص في غيرها، ويغيّرها متى شاء. من بدأ القراءة لا تتغير روايته دون موافقته، وتبقى علاماته وختماته.",
+      "en": "New readers start in Warsh in Algeria, Morocco, Tunisia, Libya and Mauritania, and in Hafs elsewhere, and can change it at any time. Nobody already reading is switched without agreeing, and bookmarks and khatmas are kept.",
+      "fr": "Les nouveaux lecteurs commencent en Warsh en Algérie, au Maroc, en Tunisie, en Libye et en Mauritanie, et en Hafs ailleurs, avec changement possible à tout moment. Rien ne change sans accord pour qui lit déjà ; signets et khatmas sont conservés."
      }
     },
     {
