@@ -442,7 +442,11 @@
     "/assets/img/whsto-shot-1.webp",
     "/assets/img/whsto-shot-2.webp",
     "/assets/img/whsto-shot-3.webp",
-    "/assets/img/whsto-shot-4.webp"
+    "/assets/img/whsto-shot-4.webp",
+    "/assets/img/whsto-shot-5.webp",
+    "/assets/img/whsto-shot-6.webp",
+    "/assets/img/whsto-shot-7.webp",
+    "/assets/img/whsto-shot-8.webp"
    ],
    "video": "",
    "video_poster": "",
@@ -583,6 +587,58 @@
       "en": "Arabic, French and English, with dark and light modes, on phone and web with one account.",
       "fr": "Arabe, français et anglais, en mode sombre ou clair, sur mobile et web avec un seul compte."
      }
+    },
+    {
+     "icon": "⭐",
+     "title": {
+      "ar": "باقات اشتراك",
+      "en": "Subscription plans",
+      "fr": "Abonnements"
+     },
+     "desc": {
+      "ar": "Plus وPremium وCreator: شارة وإطار للصورة، رفع فيديو 4K بـ60 إطاراً، وتنزيل بلا علامة مائية.",
+      "en": "Plus, Premium and Creator: a badge and avatar frame, 4K 60 fps video uploads and downloads without a watermark.",
+      "fr": "Plus, Premium et Creator : badge et cadre de photo, vidéos 4K à 60 i/s et téléchargements sans filigrane."
+     }
+    },
+    {
+     "icon": "🔒",
+     "title": {
+      "ar": "دردشة ذكية",
+      "en": "Smart chat",
+      "fr": "Discussion intelligente"
+     },
+     "desc": {
+      "ar": "صور تُفتح مرة واحدة، رسائل مؤقتة ومجدولة، استطلاعات ومشاركة موقع، وقفل للمحادثة.",
+      "en": "View-once photos, disappearing and scheduled messages, polls, location sharing and chat lock.",
+      "fr": "Photos à vue unique, messages éphémères et programmés, sondages, partage de position et verrouillage."
+     }
+    },
+    {
+     "icon": "🎲",
+     "title": {
+      "ar": "لودو وألعاب جديدة",
+      "en": "Ludo and new games",
+      "fr": "Ludo et nouveaux jeux"
+     },
+     "desc": {
+      "ar": "لودو ودومينو وشطرنج بساعة، ضد الأصدقاء أو الذكاء الاصطناعي، مع مستويات ولوحة صدارة.",
+      "en": "Ludo, dominoes and chess with a clock, against friends or the AI, with levels and a leaderboard.",
+      "fr": "Ludo, dominos et échecs avec pendule, contre des amis ou l’IA, avec niveaux et classement."
+     }
+    },
+    {
+     "icon": "✅",
+     "title": {
+      "ar": "توثيق الحسابات",
+      "en": "Account verification",
+      "fr": "Vérification des comptes"
+     },
+     "desc": {
+      "ar": "أنواع توثيق متعددة بشارة وإطار للملف الشخصي، بطلب يراجعه فريق WHSTO.",
+      "en": "Several verification types with a profile badge and frame, on request and reviewed by the WHSTO team.",
+      "fr": "Plusieurs types de vérification avec badge et cadre de profil, sur demande examinée par l’équipe WHSTO."
+     }
     }
    ],
    "note": {
@@ -610,7 +666,7 @@
     "android",
     "web"
    ],
-   "website_url": "https://whsto-2d89.onrender.com"
+   "website_url": "https://www.whsto.com/WHSTO.SOCIAL/"
   },
   {
    "id": "kawn-library",
@@ -1721,6 +1777,228 @@
      "ar": "استوديو الكتابة",
      "en": "Writing studio",
      "fr": "Studio d’écriture"
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "slug": "store",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "WHSTO Store",
+   "tagline": {
+    "ar": "متجر متعدد البائعين داخل عالم WHSTO",
+    "en": "A multi-seller store inside the WHSTO world",
+    "fr": "Une boutique multi-vendeurs dans l’univers WHSTO"
+   },
+   "sub": {
+    "ar": "افتح متجرك · بِع · اشحن",
+    "en": "Open your shop · Sell · Ship",
+    "fr": "Ouvrez votre boutique · Vendez · Livrez"
+   },
+   "description": {
+    "ar": "سوق يفتح فيه أي شخص متجره الخاص: منتجات بصور وأسعار وتخفيضات، سلة وطلبات، دفع عند الاستلام أو بالبطاقة، توصيل لكل الولايات، ومحادثة مباشرة مع البائع. مرتبط بحسابك في WHSTO.",
+    "en": "A marketplace where anyone can open their own shop: products with photos, prices and discounts, a cart and orders, cash on delivery or card, delivery across the country and direct chat with the seller. Linked to your WHSTO account.",
+    "fr": "Une place de marché où chacun ouvre sa boutique : produits avec photos, prix et remises, panier et commandes, paiement à la livraison ou par carte, livraison partout et discussion directe avec le vendeur. Lié à votre compte WHSTO."
+   },
+   "bullets": [
+    {
+     "ar": "متجرك الخاص في دقائق",
+     "en": "Your own shop in minutes",
+     "fr": "Votre boutique en quelques minutes"
+    },
+    {
+     "ar": "دفع عند الاستلام أو بالبطاقة",
+     "en": "Cash on delivery or card",
+     "fr": "Paiement à la livraison ou par carte"
+    },
+    {
+     "ar": "توصيل ومتابعة الطلبات",
+     "en": "Delivery and order tracking",
+     "fr": "Livraison et suivi des commandes"
+    }
+   ],
+   "category": {
+    "ar": "تسوق",
+    "en": "Shopping",
+    "fr": "Shopping"
+   },
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon",
+    "fr": "Bientôt"
+   },
+   "icon": "/assets/img/store-icon.webp",
+   "poster": "/assets/img/store-phone.webp",
+   "card_image": "/assets/img/store-phone.webp",
+   "og_image": "/assets/img/store-og.jpg",
+   "screenshots": [
+    "/assets/img/store-shot-1.webp",
+    "/assets/img/store-shot-2.webp",
+    "/assets/img/store-shot-3.webp",
+    "/assets/img/store-shot-4.webp"
+   ],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": false,
+   "show": true,
+   "featured": false,
+   "order": 7,
+   "card_class": "def",
+   "features": [
+    {
+     "icon": "🏪",
+     "title": {
+      "ar": "متجرك الخاص",
+      "en": "Your own shop",
+      "fr": "Votre boutique"
+     },
+     "desc": {
+      "ar": "شعار وغلاف ووصف وموقع على الخريطة، ورابط تشاركه مع زبائنك.",
+      "en": "Logo, cover, description and a map location, with a link to share with customers.",
+      "fr": "Logo, couverture, description et position sur la carte, avec un lien à partager."
+     }
+    },
+    {
+     "icon": "🛍️",
+     "title": {
+      "ar": "منتجات وتخفيضات",
+      "en": "Products and discounts",
+      "fr": "Produits et remises"
+     },
+     "desc": {
+      "ar": "صور وأسعار وخيارات ومخزون، مع سعر سابق ونسبة خصم وقسائم.",
+      "en": "Photos, prices, options and stock, with a previous price, discount badge and coupons.",
+      "fr": "Photos, prix, options et stock, avec ancien prix, remise et coupons."
+     }
+    },
+    {
+     "icon": "🛒",
+     "title": {
+      "ar": "سلة وطلبات",
+      "en": "Cart and orders",
+      "fr": "Panier et commandes"
+     },
+     "desc": {
+      "ar": "سلة واحدة من عدة متاجر، وصفحة لكل طلب تتابع حالته خطوة بخطوة.",
+      "en": "One cart across shops, and a page for each order that follows its status step by step.",
+      "fr": "Un panier pour plusieurs boutiques et une page par commande pour suivre son statut."
+     }
+    },
+    {
+     "icon": "💳",
+     "title": {
+      "ar": "دفع مرن",
+      "en": "Flexible payment",
+      "fr": "Paiement flexible"
+     },
+     "desc": {
+      "ar": "الدفع عند الاستلام، أو بالبطاقة عبر بوابة دفع آمنة.",
+      "en": "Cash on delivery, or card through a secure payment gateway.",
+      "fr": "Paiement à la livraison, ou par carte via une passerelle sécurisée."
+     }
+    },
+    {
+     "icon": "🚚",
+     "title": {
+      "ar": "توصيل",
+      "en": "Delivery",
+      "fr": "Livraison"
+     },
+     "desc": {
+      "ar": "أسعار توصيل يحددها البائع لكل ولاية، وربط مع شركات التوصيل.",
+      "en": "Delivery prices set by the seller per region, with delivery-company integration.",
+      "fr": "Tarifs de livraison fixés par le vendeur par région, avec les sociétés de livraison."
+     }
+    },
+    {
+     "icon": "💬",
+     "title": {
+      "ar": "محادثة مع البائع",
+      "en": "Chat with the seller",
+      "fr": "Discussion avec le vendeur"
+     },
+     "desc": {
+      "ar": "اسأل عن المنتج قبل الشراء، وتابع طلبك في نفس المحادثة.",
+      "en": "Ask about a product before buying and follow your order in the same chat.",
+      "fr": "Posez vos questions avant d’acheter et suivez votre commande dans la même discussion."
+     }
+    },
+    {
+     "icon": "🛡️",
+     "title": {
+      "ar": "أمان ومراجعة",
+      "en": "Safety and review",
+      "fr": "Sécurité et contrôle"
+     },
+     "desc": {
+      "ar": "مراجعة المتاجر قبل ظهورها في السوق، وبلاغات وتقييمات.",
+      "en": "Shops are reviewed before they appear in the marketplace, with reports and ratings.",
+      "fr": "Les boutiques sont vérifiées avant d’apparaître, avec signalements et avis."
+     }
+    },
+    {
+     "icon": "🌐",
+     "title": {
+      "ar": "ثلاث لغات",
+      "en": "Three languages",
+      "fr": "Trois langues"
+     },
+     "desc": {
+      "ar": "العربية والإنجليزية والفرنسية، بالوضع الداكن.",
+      "en": "Arabic, English and French, in dark mode.",
+      "fr": "Arabe, anglais et français, en mode sombre."
+     }
+    }
+   ],
+   "note": {
+    "ar": "المتجر قيد الإطلاق والمزايا قد تتغير. الصور من نسخة تجريبية بمتجر ومنتجات تجريبية.",
+    "en": "The store is launching soon and features may change. Screenshots are from a test build with a demo shop and products.",
+    "fr": "La boutique arrive bientôt et ses fonctionnalités peuvent évoluer. Captures d’une version de test avec une boutique et des produits de démonstration."
+   },
+   "seo": {
+    "title": {
+     "ar": "WHSTO Store — متجر متعدد البائعين | WHSTO",
+     "en": "WHSTO Store — multi-seller marketplace | WHSTO",
+     "fr": "WHSTO Store — place de marché multi-vendeurs | WHSTO"
+    },
+    "description": {
+     "ar": "افتح متجرك وبِع منتجاتك: سلة وطلبات، دفع عند الاستلام أو بالبطاقة، توصيل، ومحادثة مع البائع. قريباً ضمن WHSTO.",
+     "en": "Open your shop and sell: cart and orders, cash on delivery or card, delivery and chat with the seller. Coming soon to WHSTO.",
+     "fr": "Ouvrez votre boutique et vendez : panier, commandes, paiement à la livraison ou par carte, livraison et discussion. Bientôt sur WHSTO."
+    }
+   },
+   "theme": {
+    "c1": "#7C3AED",
+    "c2": "#F5C451"
+   },
+   "platforms": [
+    "web"
+   ],
+   "website_url": "",
+   "captions": [
+    {
+     "ar": "السوق والتخفيضات",
+     "en": "Marketplace and deals",
+     "fr": "Marché et promos"
+    },
+    {
+     "ar": "صفحة المتجر",
+     "en": "Shop page",
+     "fr": "Page boutique"
+    },
+    {
+     "ar": "صفحة المنتج",
+     "en": "Product page",
+     "fr": "Page produit"
+    },
+    {
+     "ar": "منتجات المتجر",
+     "en": "Shop products",
+     "fr": "Produits de la boutique"
     }
    ]
   }
