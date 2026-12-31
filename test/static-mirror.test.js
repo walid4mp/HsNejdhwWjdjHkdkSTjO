@@ -51,7 +51,7 @@ test('no trace of the old brand in the mirror; in the sources only the compatibi
 
 test('every internal link, image, script, stylesheet and CSS url() in the mirror points at a file that exists', async t => {
   const { out, written } = await seedExport(t); const missing = []; const have = new Set(written);
-  const exists = p => { p = p.split(/[?#]/)[0]; if (p === '' || p === '/') return true; const rel = decodeURIComponent(p.replace(/^\//, '')); return have.has(rel) || have.has(rel.replace(/\/?$/, '/') + 'index.html'); };
+  const exists = p => { p = p.split(/[?#]/)[0]; if (p === '' || p === '/') return true; if (p.startsWith('/hako-phone/')) return fs.existsSync(path.join(ROOT, p, 'index.html')); /* standalone shop, built by scripts/build-hako.js */ const rel = decodeURIComponent(p.replace(/^\//, '')); return have.has(rel) || have.has(rel.replace(/\/?$/, '/') + 'index.html'); };
   for (const rel of written.filter(f => f.endsWith('.html') && f !== 'admin.html' && f !== 'admin/index.html')) {
     const html = fs.readFileSync(path.join(out, rel), 'utf8');
     for (const m of html.matchAll(/\s(?:href|src|poster)="([^"]*)"/g)) { const u = m[1]; if (!u.startsWith('/') || u.startsWith('//')) continue; if (!exists(u)) missing.push(rel + ' -> ' + u); }
