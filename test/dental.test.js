@@ -29,7 +29,7 @@ test('dental: browser: every page at five sizes, no sideways scroll, no error, n
   const b = await browser(t); if (!b) return; const B = await serve(t), errs = [];
   await Promise.all([[320, 640], [390, 844], [820, 1180], [1440, 900], [2560, 1300]].map(async ([w, h]) => { const p = await b.newPage({ viewport: { width: w, height: h } });
     p.on('pageerror', e => errs.push(String(e))); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('response', r => r.status() >= 400 && errs.push(r.status() + r.url())); p.on('request', r => /^http:\/\/127|^data:/.test(r.url()) || errs.push('outside: ' + r.url()));
-    for (const l of L) for (const u of P) { await p.goto(B + l + u); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('h1,h2,.btn,.dock a')].every(e => { const r = e.getBoundingClientRect(); return !r.width || (r.left >= -1 && r.right <= innerWidth + 1 && e.scrollWidth <= e.clientWidth + 1); })), `overflow ${w} ${l}${u}`); assert.equal(await p.getAttribute('html', 'dir'), l === 'ar/' ? 'rtl' : 'ltr'); } }));
+    for (const l of L) for (const u of P) { await p.goto(B + l + u); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('h1,h2,.btn,.dock a,.top>*')].every(e => { const r = e.getBoundingClientRect(); return !r.width || (r.left >= -1 && r.right <= innerWidth + 1 && e.scrollWidth <= e.clientWidth + 1); })), `overflow ${w} ${l}${u}`); assert.equal(await p.getAttribute('html', 'dir'), l === 'ar/' ? 'rtl' : 'ltr'); } }));
   assert.deepEqual(errs, []);
 });
 test('dental: browser: open / closed follows Algiers time, whatever the visitor\'s zone', async t => {
@@ -39,7 +39,7 @@ test('dental: browser: open / closed follows Algiers time, whatever the visitor\
 });
 test('dental: browser: booking: need carried over, checks, French and Arabic messages, never "confirmed"', async t => {
   const b = await browser(t); if (!b) return; const B = await serve(t), c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.route(/wa\.me|whatsapp/, r => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
-  const p = await c.newPage(); await p.clock.setFixedTime(new Date('2027-01-04T14:00:00Z')); await p.goto(B); await p.click('a[href$="besoin=controle"]'); await p.waitForURL(/rendez-vous/); assert.ok(await p.isChecked('[value=controle]'));
+  const p = await c.newPage(); await p.clock.setFixedTime(new Date('2027-01-04T14:00:00Z')); await p.goto(B); assert.equal(await p.locator('.needs li').count(), 9); await p.click('a[href$="besoin=implants"]'); await p.waitForURL(/rendez-vous/); assert.ok(await p.isChecked('[value=implants]')); await p.check('[value=controle]');
   assert.equal(await p.locator('.days input').count(), 12); assert.ok(!(await p.locator('.days input').evaluateAll(a => a.some(i => new Date(i.value).getUTCDay() === 5))), 'no Friday');
   await p.click('[type=submit]'); assert.ok(!(await p.isVisible('.sent'))); assert.match(await p.textContent('[data-f=day] .err'), /jour/);
   await p.check('.days input >> nth=0'); assert.deepEqual(await p.locator('[name=time] option').evaluateAll(o => o.map(x => x.value)), ['', '16:00', '16:30'], 'today: only times still ahead');
@@ -47,17 +47,16 @@ test('dental: browser: booking: need carried over, checks, French and Arabic mes
   for (const bad of ['123', 'abcdefghij', '09999999999999']) { await p.fill('[name=tel]', bad); await p.click('[type=submit]'); assert.ok(!(await p.isVisible('.sent')), bad); }
   await p.fill('[name=tel]', '0550 12 34 56'); await p.fill('[name=note]', 'voir http://spam.example'); await p.click('[type=submit]'); assert.ok(!(await p.isVisible('.sent')), 'links refused'); await p.fill('[name=note]', 'Plutôt le matin & vite');
   const [pop] = await Promise.all([c.waitForEvent('page'), p.click('[type=submit]')]); await pop.waitForURL(/wa\.me/); const u = new URL(pop.url()), m = u.searchParams.get('text'); assert.equal(u.pathname, '/213776111812');
-  for (const x of ['Amina <b>Test</b>', '0550 12 34 56', 'Un contrôle', 'Mardi 05/01/2027', '09:30', 'Plutôt le matin & vite']) assert.ok(m.includes(x), x); assert.match(await p.textContent('.sent'), /pas encore un rendez-vous/); assert.equal(await p.getAttribute('.sent a', 'href'), pop.url());
+  for (const x of ['Amina <b>Test</b>', '0550 12 34 56', 'Contrôle ou consultation', 'Mardi 05/01/2027', '09:30', 'Plutôt le matin & vite']) assert.ok(m.includes(x), x); assert.match(await p.textContent('.sent'), /pas encore un rendez-vous/); assert.equal(await p.getAttribute('.sent a', 'href'), pop.url());
   await p.check('[name=ml][value="1"]'); assert.ok(await p.isHidden('.sent')); assert.match(await p.textContent('#msg'), /الثلاثاء 05\/01\/2027/); assert.equal(await p.getAttribute('#msg', 'dir'), 'rtl');
   await p.evaluate(() => { document.querySelector('[name=website]').value = 'bot'; }); await p.click('[type=submit]'); assert.ok(await p.isHidden('.sent'), 'honeypot');
-  await p.click('[data-lang][lang=ar]'); await p.waitForURL(/\/ar\/rendez-vous\/\?besoin=controle/); assert.ok(await p.isChecked('[name=ml][value="1"]'));
+  await p.click('[data-lang][lang=ar]'); await p.waitForURL(/\/ar\/rendez-vous\/\?besoin=implants/); assert.ok(await p.isChecked('[name=ml][value="1"]'));
 });
 test('dental: browser: phone menu, reduced motion, photo sections appear only with photos', async t => {
   const b = await browser(t); if (!b) return; const B = await serve(t), p = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }); await p.goto(B);
   await p.click('.top .burger'); assert.ok(await p.isVisible('#menu')); await p.click('#menu a[href$="#horaires"]'); await p.waitForSelector('#menu', { state: 'hidden', timeout: 2000 }); assert.match(p.url(), /#horaires$/); assert.equal(await p.locator('canvas.lit').count(), 0);
-  if (!JSON.parse(fs.readFileSync(path.join(ROOT, 'dental-src/photos/photos.json'), 'utf8')).length) assert.equal(await p.locator('.photos, .hero-ph').count(), 0);
   const out = tmp(t), pd = tmp(t), mk = (id, kind, w, h, hero) => { for (const e of ['avif', 'webp']) fs.copyFileSync(path.join(ROOT, 'dental-src/static/silk.webp'), path.join(pd, `${id}-640.${e}`)); return { id, kind, w, h, hero, widths: [640], alt: [id + ' "fr"', id, id] }; };
   buildDental({ out, photoDir: pd, photos: [mk('a', 'reception', 1600, 1000, true), mk('b', 'facade', 900, 1200), mk('c', 'equipment', 1600, 1000)] });
-  const B2 = await serve(t, out); await p.goto(B2 + 'ar/'); assert.equal(await p.locator('.photos').count(), 2); assert.equal(await p.locator('.hero-ph img').count(), 1); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await p.click('[data-zoom] >> nth=1'); assert.ok(await p.isVisible('dialog.zoom')); await p.keyboard.press('ArrowLeft'); assert.match(await p.getAttribute('.zoom img', 'src'), /\/c-640/); await p.keyboard.press('Escape'); assert.equal(await p.locator('dialog').count(), 0);
+  const B2 = await serve(t, out); await p.goto(B2 + 'ar/'); assert.equal(await p.locator('.photos').count(), 2); assert.equal(await p.locator('.hero-ph img').count(), 1); assert.equal(await p.locator('.street img').count(), 1); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.click('[data-zoom] >> nth=0'); assert.ok(await p.isVisible('dialog.zoom')); await p.keyboard.press('ArrowLeft'); assert.match(await p.getAttribute('.zoom img', 'src'), /\/c-640/); await p.keyboard.press('Escape'); assert.equal(await p.locator('dialog').count(), 0);
 });

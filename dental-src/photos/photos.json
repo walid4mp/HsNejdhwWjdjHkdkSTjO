@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "id": "enseigne",
+  "kind": "facade",
+  "w": 2268,
+  "h": 1990,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "alt": [
+   "L’enseigne lumineuse d’Elegancia Dental sur la façade de la clinique",
+   "لافتة Elegancia Dental المضيئة على واجهة العيادة",
+   "The lit Elegancia Dental sign on the front of the clinic"
+  ],
+  "hero": true
+ },
+ {
+  "id": "facade",
+  "kind": "facade",
+  "w": 2268,
+  "h": 2573,
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "alt": [
+   "La façade vue de la rue : le logo rond allumé, le nom et la plaque entre deux fenêtres",
+   "الواجهة من الشارع: الشعار الدائري المضيء والاسم واللوحة بين نافذتين",
+   "The front from the street: the round lit logo, the name and the plaque between two windows"
+  ]
+ }
+]

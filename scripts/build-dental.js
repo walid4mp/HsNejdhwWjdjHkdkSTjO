@@ -7,7 +7,7 @@
  */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'dental-src'), BASE = '/dental', ORIGIN = 'https://whsto.com';
-const { CLINIC: C, WEEK, DAYS, NEEDS, KINDS, T, MSG } = require('../dental-src/site');
+const { CLINIC: C, WEEK, DAYS, NEEDS, OTHER, KINDS, T, MSG } = require('../dental-src/site');
 const LANGS = ['fr', 'ar', 'en'], PRE = ['', 'ar/', 'en/'], PAGES = { home: '', book: 'rendez-vous/', priv: 'confidentialite/' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -35,13 +35,13 @@ function buildDental({ out = path.join(ROOT, 'dental'), photos = JSON.parse(fs.r
   const v = crypto.createHash('sha256').update(css + js).digest('hex').slice(0, 10);
   const pic = (p, l, sizes, eager) => { const set = e => p.widths.map(w => `${BASE}/assets/photos/${p.id}-${w}.${e} ${w}w`).join(', '), big = p.widths[p.widths.length - 1];
     return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="${BASE}/assets/photos/${p.id}-${big}.webp" srcset="${set('webp')}" sizes="${sizes}" alt="${esc(p.alt[l])}" width="${p.w}" height="${p.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`; };
-  const heroP = photos.find(p => p.hero), equip = photos.filter(p => p.kind === 'equipment'), rooms = photos.filter(p => p.kind !== 'equipment');
+  const heroP = photos.find(p => p.hero), street = photos.find(p => p.kind === 'facade' && !p.hero), equip = photos.filter(p => p.kind === 'equipment'), rooms = photos.filter(p => !['equipment', 'facade'].includes(p.kind));
   const gallery = (list, l) => `<div class="shots">${list.map(p => `<figure class="shot${p.w > p.h ? ' wide' : ''}"><button type="button" data-zoom>${pic(p, l, '(min-width:900px) 50vw, 92vw')}</button><figcaption>${esc(KINDS[p.kind][l])}</figcaption></figure>`).join('')}</div>`;
 
   LANGS.forEach((lang, l) => {
     const t = k => T[k][l], url = pg => `${BASE}/${PRE[l]}${PAGES[pg]}`, rate = l ? '4.8' : '4,8';
     const navIds = ['clinique', 'besoins', 'horaires', 'avis', 'contact'], links = navIds.map((id, i) => [url('home') + '#' + id, t('nav')[i]]);
-    if (photos.length) links.splice(2, 0, [url('home') + '#photos', t('navPhotos')]);
+    if (rooms.length + equip.length) links.splice(2, 0, [url('home') + '#photos', t('navPhotos')]);
     const status = `<p class="status" data-status hidden><i></i><span></span></p>`;
     const page = (pg, o, main) => put(PRE[l] + PAGES[pg] + 'index.html', `<!doctype html>
 <html lang="${lang}" dir="${l === 1 ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -62,11 +62,11 @@ function buildDental({ out = path.join(ROOT, 'dental'), photos = JSON.parse(fs.r
 <main id="main">${main}</main>
 <footer><a class="mark" href="${url('home')}" lang="fr" dir="ltr">Elegancia Dental</a><p>${t('addrV')}<br><a href="tel:${C.tel}">${ltr(C.telShown)}</a></p><p><a href="${url('book')}">${t('book')}</a><br><a href="${url('priv')}">${t('privacy')}</a></p></footer>
 <div class="dock"><a href="tel:${C.tel}">${IC.tel}<span>${t('call')}</span></a><a href="${waLink(l)}" ${ext}>${IC.wa}<span>WhatsApp</span></a>${pg === 'book' ? '' : `<a class="on" href="${url('book')}"><span>${t('bookShort')}</span></a>`}</div>
-<script type="application/json" id="data">${json({ lang, hours: C.hours, days: DAYS[l], msgDays: DAYS.slice(0, 2), wa: C.wa, t: { open: t('open'), shut: t('shut'), shutToday: t('shutToday'), hm: t('hm'), mm: t('mm'), copied: t('copied'), close: t('close') }, ...(pg === 'book' ? { any: t('anyTime'), pick: t('pickDay'), today: t('today'), err: Object.fromEntries(Object.entries(T.err).map(([k, x]) => [k, x[l]])), msg: MSG, needs: Object.fromEntries(NEEDS.map(n => [n.id, n.t.slice(0, 2)])) } : {}) })}</script></body></html>
+<script type="application/json" id="data">${json({ lang, hours: C.hours, days: DAYS[l], msgDays: DAYS.slice(0, 2), wa: C.wa, t: { open: t('open'), shut: t('shut'), shutToday: t('shutToday'), hm: t('hm'), mm: t('mm'), copied: t('copied'), close: t('close') }, ...(pg === 'book' ? { any: t('anyTime'), pick: t('pickDay'), today: t('today'), err: Object.fromEntries(Object.entries(T.err).map(([k, x]) => [k, x[l]])), msg: MSG, needs: Object.fromEntries([...NEEDS, ...OTHER].map(n => [n.id, n.t.slice(0, 2)])) } : {}) })}</script></body></html>
 `);
 
-    page('home', { title: t('title'), desc: t('desc'), ld: { '@context': 'https://schema.org', '@type': 'Dentist', '@id': `${ORIGIN}${BASE}/#clinic`, name: C.name, url: ORIGIN + url('home'), telephone: C.tel, image: `${ORIGIN}${BASE}/assets/og.jpg`, hasMap: C.maps, address: { '@type': 'PostalAddress', addressLocality: 'Es Senia', addressRegion: 'Oran', addressCountry: 'DZ' }, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] }, openingHoursSpecification: WEEK.filter(d => C.hours[d]).map(d => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + DAYS[2][d], opens: hm(C.hours[d][0]), closes: hm(C.hours[d][1]) })) } },
-`<section class="hero${heroP ? ' has-photo' : ''}"><div class="silk" aria-hidden="true"><canvas data-silk></canvas></div>${heroP ? `<div class="hero-ph">${pic(heroP, l, '(min-width:900px) 48vw, 100vw', true)}</div>` : ''}
+    page('home', { title: t('title'), desc: t('desc'), ld: { '@context': 'https://schema.org', '@type': 'Dentist', '@id': `${ORIGIN}${BASE}/#clinic`, name: C.name, url: ORIGIN + url('home'), telephone: C.tel, image: `${ORIGIN}${BASE}/assets/og.jpg`, hasMap: C.maps, address: { '@type': 'PostalAddress', addressLocality: 'Es Senia', addressRegion: 'Oran', addressCountry: 'DZ' }, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] }, availableService: NEEDS.map(n => ({ '@type': 'MedicalProcedure', name: n.t[l] })), openingHoursSpecification: WEEK.filter(d => C.hours[d]).map(d => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + DAYS[2][d], opens: hm(C.hours[d][0]), closes: hm(C.hours[d][1]) })) } },
+`<section class="hero${heroP ? ' has-photo' : ''}"><div class="silk" aria-hidden="true"><canvas data-silk></canvas></div>${heroP ? `<div class="hero-ph">${pic(heroP, l, '(min-width:821px) 50vw, 100vw', true)}</div>` : ''}
 <div class="hero-in"><h1>${t('h1')}</h1><p class="lead">${t('sub')}</p><div class="row"><a class="btn" href="${url('book')}">${t('book')}</a><a class="btn line" href="#clinique">${t('discover')}</a></div>
 <div class="facts"><a class="rate" href="${C.maps}" ${ext}>${IC.star}<span>${ltr(rate + '/5')} ${t('rate')}</span></a>${status}</div></div></section>
 <section class="about w" id="clinique"><h2 class="say">${t('about')}</h2><div class="about-b"><p>${t('aboutP')}</p><h3>${t('stepsT')}</h3><ol>${t('steps').map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div></section>
@@ -76,13 +76,13 @@ ${rooms.length ? `<section class="photos w" id="photos"><h2>${t('photosT')}</h2>
 <table><tbody>${WEEK.map(d => { const h = C.hours[d]; return `<tr data-day="${d}"><th scope="row">${DAYS[l][d]}<em hidden>${t('today')}</em></th><td class="bar">${h ? `<i class="d${d}"></i>` : ''}<u hidden></u></td><td class="hh">${h ? ltr(hm(h[0]) + ' – ' + hm(h[1])) : t('closed')}</td></tr>`; }).join('')}</tbody></table>
 <p class="warn">${t('hoursP')}</p><div class="row"><a class="btn gold" href="tel:${C.tel}">${IC.tel}${ltr(C.telShown)}</a><a class="btn ghost" href="${waLink(l)}" ${ext}>${IC.wa}WhatsApp</a></div></div></section>
 <section class="rev w" id="avis"><p class="big" aria-label="${rate}/5">${ltr(`<span data-count="${C.rating}">${rate}</span><small>/5</small>`)}</p><div><h2>${t('revT')}</h2><p>${t('revP')}</p><a class="btn line" href="${C.maps}" ${ext}>${t('revA')}</a></div></section>
-<section class="contact" id="contact"><div class="w card"><h2>${t('contactT')}</h2><dl><div><dt>${t('addr')}</dt><dd>${t('addrV')}</dd></div><div><dt>${t('plus')}</dt><dd>${ltr(C.plus)} <button class="copy" type="button" data-copy="${C.plus} Es Senia" hidden>${t('copy')}</button></dd></div><div><dt>${t('phone')}</dt><dd><a href="tel:${C.tel}">${ltr(C.telShown)}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="${waLink(l)}" ${ext}>${ltr('+213 776 11 18 12')}</a></dd></div></dl><div class="row"><a class="btn" href="${C.maps}" ${ext}>${t('route')}</a><a class="btn line" href="${url('book')}">${t('book')}</a></div></div></section>`);
+<section class="contact" id="contact"><div class="w card${street ? ' two' : ''}"><div><h2>${t('contactT')}</h2><dl><div><dt>${t('addr')}</dt><dd>${t('addrV')}</dd></div><div><dt>${t('plus')}</dt><dd>${ltr(C.plus)} <button class="copy" type="button" data-copy="${C.plus} Es Senia" hidden>${t('copy')}</button></dd></div><div><dt>${t('phone')}</dt><dd><a href="tel:${C.tel}">${ltr(C.telShown)}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="${waLink(l)}" ${ext}>${ltr('+213 776 11 18 12')}</a></dd></div><div><dt>${t('access')}</dt><dd>${t('accessV')}</dd></div></dl><div class="row"><a class="btn" href="${C.maps}" ${ext}>${t('route')}</a><a class="btn line" href="${url('book')}">${t('book')}</a></div></div>${street ? `<div class="street">${pic(street, l, '(min-width:900px) 34vw, 86vw')}</div>` : ''}</div></section>`);
 
     page('book', { title: t('bT') + ' | ' + C.name, desc: t('bDesc') },
 `<section class="book w"><header><h1>${t('bT')}</h1><p>${t('bP')}</p>${status}</header>
 <noscript><p class="nojs">${t('nojs')} <a href="tel:${C.tel}">${ltr(C.telShown)}</a>, <a href="${waLink(l)}">WhatsApp</a></p></noscript>
 <form id="book" novalidate autocomplete="on"><ol>
-<li><fieldset data-f="need"><legend>${t('f1')}</legend><div class="picks">${NEEDS.map(n => `<label><input type="radio" name="need" value="${n.id}"><span>${n.t[l]}</span></label>`).join('')}</div><p class="err" role="alert"></p></fieldset></li>
+<li><fieldset data-f="need"><legend>${t('f1')}</legend><div class="picks">${[...NEEDS, ...OTHER].map(n => `<label><input type="radio" name="need" value="${n.id}"><span>${n.t[l]}</span></label>`).join('')}</div><p class="err" role="alert"></p></fieldset></li>
 <li><fieldset data-f="day"><legend>${t('f2')}</legend><p class="lab" id="dl">${t('day')}</p><div class="days" role="group" aria-labelledby="dl"></div><p class="err" role="alert"></p><label class="fld"><span>${t('time')}</span><select name="time" disabled><option value="">${t('pickDay')}</option></select></label></fieldset></li>
 <li><fieldset><legend>${t('f3')}</legend><label class="fld" data-f="name"><span>${t('name')}</span><input name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><small class="err" id="e-name" role="alert"></small></label>
 <label class="fld" data-f="tel"><span>${t('tel')}</span><input name="tel" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="20" required placeholder="0550 12 34 56" aria-describedby="e-tel"><small class="err" id="e-tel" role="alert"></small></label>
