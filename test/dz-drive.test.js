@@ -24,8 +24,11 @@ test('DZ DRIVE: nine real pictures per language, and no store link before one ex
   for (const [lang, dir] of LANGS) { const h = read(dir, ''), shots = app.lang_screenshots[lang] || app.screenshots; assert.equal(shots.length, 9); for (const s of shots) assert.ok(fs.existsSync(path.join(ROOT, s)) && h.includes(s), s); if (!app.play_url) assert.ok(!/href="[^"]*play\.google/.test(h)); }
 });
 
-test('DZ DRIVE: the download button points straight at the released APK, and there is none before it is released', () => {
+test('DZ DRIVE: the download button opens the download page, and the parts there make up exactly the listed APK', () => {
   const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'seed/content.json'), 'utf8')).apps.find(a => a.id === 'dz-drive');
-  if (app.apk_url) assert.equal(app.apk_url, 'https://github.com/walid4mp/dz-drive/releases/download/v' + app.version + '/DZ-DRIVE-' + app.version + '.apk');
-  for (const [, dir] of LANGS) { const h = read(dir, ''); assert.equal(h.includes('data-store="apk"'), !!app.apk_url, dir); if (app.apk_url) assert.ok(h.includes('href="' + app.apk_url + '"') && !h.includes('/dl/')); }
+  for (const [, dir] of LANGS) { const h = read(dir, ''); assert.ok(h.includes('data-store="apk"') && h.includes('href="' + app.apk_url + '"') && !h.includes('/dl/'), dir); }
+  const D = path.join(ROOT, 'get/dz-drive'), list = JSON.parse(fs.readFileSync(path.join(D, 'list.json'), 'utf8')), sha = b => require('node:crypto').createHash('sha256').update(b).digest('hex');
+  assert.equal(list.version, app.version);
+  const parts = list.parts.map(([n, size, sum]) => { const b = fs.readFileSync(path.join(D, list.version, n)); assert.equal(b.length, size); assert.equal(sha(b), sum, n); return b; }), all = Buffer.concat(parts);
+  assert.equal(all.length, list.size); assert.equal(sha(all), list.sha256);
 });
