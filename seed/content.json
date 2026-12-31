@@ -3,7 +3,7 @@
  "site": {
   "stats": [
    {
-    "n": "10",
+    "n": "11",
     "ar": "تطبيقات مبتكرة",
     "en": "Innovative apps",
     "fr": "Applications innovantes"
@@ -2601,6 +2601,274 @@
      "fr": "Un jeu de tuiles musicales pour Android : 69 morceaux, 540 niveaux, un défi du jour et un classement mondial. Hors ligne et sans compte."
     }
    }
+  },
+  {
+   "id": "dz-drive",
+   "slug": "dz-drive",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "DZ DRIVE",
+   "tagline": {
+    "ar": "قُد في مدن الجزائر مع أصدقائك",
+    "en": "Drive the cities of Algeria with your friends",
+    "fr": "Roulez dans les villes d’Algérie avec vos amis"
+   },
+   "sub": {
+    "ar": "قيادة · عالم مفتوح · أصدقاء",
+    "en": "Driving · Open world · Friends",
+    "fr": "Conduite · Monde ouvert · Amis"
+   },
+   "description": {
+    "ar": "لعبة قيادة وعالم مفتوح لهواتف Android. تجوّل في وهران والعاصمة وقسنطينة وعنابة على شوارع مأخوذة من خرائط حقيقية، وقُد السيارات والدراجات والشاحنات والحافلات، واتصل بأصدقائك من هاتف داخل اللعبة. يمكنك اللعب وحدك دون إنترنت ودون حساب.",
+    "en": "An open-world driving game for Android. Explore Oran, Algiers, Constantine and Annaba on streets taken from real maps, drive cars, bikes, trucks and buses, and call your friends from a phone inside the game. You can play alone offline, with no account.",
+    "fr": "Un jeu de conduite en monde ouvert pour Android. Parcourez Oran, Alger, Constantine et Annaba sur des rues issues de vraies cartes, conduisez voitures, motos, camions et bus, et appelez vos amis depuis un téléphone dans le jeu. Jouable seul, hors ligne et sans compte."
+   },
+   "bullets": [
+    {
+     "ar": "66 مركبة",
+     "en": "66 vehicles",
+     "fr": "66 véhicules"
+    },
+    {
+     "ar": "مكالمات بين اللاعبين",
+     "en": "Calls between players",
+     "fr": "Appels entre joueurs"
+    },
+    {
+     "ar": "مجانية",
+     "en": "Free",
+     "fr": "Gratuit"
+    }
+   ],
+   "category": {
+    "ar": "لعبة قيادة",
+    "en": "Driving game",
+    "fr": "Jeu de conduite"
+   },
+   "theme": {
+    "c1": "#0b7a4b",
+    "c2": "#ffb21a"
+   },
+   "platforms": [
+    "android"
+   ],
+   "website_url": "",
+   "version": "0.13.0",
+   "status": {
+    "ar": "نسخة تجريبية",
+    "en": "Test version",
+    "fr": "Version de test"
+   },
+   "icon": "/assets/img/dz-icon.webp",
+   "poster": "/assets/img/dz-poster.webp",
+   "card_image": "/assets/img/dz-poster.webp",
+   "og_image": "/assets/img/dz-og.jpg",
+   "screenshots": [
+    "/assets/img/dz-drive-ar.webp",
+    "/assets/img/dz-call-ar.webp",
+    "/assets/img/dz-sahara.webp",
+    "/assets/img/dz-garage-ar.webp",
+    "/assets/img/dz-map-ar.webp",
+    "/assets/img/dz-phone-ar.webp",
+    "/assets/img/dz-truck.webp",
+    "/assets/img/dz-algiers.webp",
+    "/assets/img/dz-home-ar.webp"
+   ],
+   "shots_wide": true,
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 10,
+   "card_class": "def",
+   "features": [
+    {
+     "icon": "🗺️",
+     "title": {
+      "ar": "مدن جزائرية",
+      "en": "Algerian cities",
+      "fr": "Villes d’Algérie"
+     },
+     "desc": {
+      "ar": "شوارع وهران والعاصمة وقسنطينة وعنابة بحجمها من خرائط OpenStreetMap، وتلمسان وغرداية والصحراء، وطرق بين الولايات.",
+      "en": "Full-size streets of Oran, Algiers, Constantine and Annaba from OpenStreetMap, plus Tlemcen, Ghardaia, the Sahara and roads between provinces.",
+      "fr": "Les rues d’Oran, Alger, Constantine et Annaba à taille réelle, issues d’OpenStreetMap, plus Tlemcen, Ghardaïa, le Sahara et les routes entre wilayas."
+     }
+    },
+    {
+     "icon": "📱",
+     "title": {
+      "ar": "هاتف داخل اللعبة",
+      "en": "A phone in the game",
+      "fr": "Un téléphone dans le jeu"
+     },
+     "desc": {
+      "ar": "رقم خاص بك داخل اللعبة، ومكالمات فردية وجماعية حتى 10 لاعبين، ورسائل وصور من كاميرا اللعبة.",
+      "en": "Your own in-game number, private calls and group calls for up to 10 players, messages and pictures from the game camera.",
+      "fr": "Votre numéro dans le jeu, des appels privés et de groupe jusqu’à 10 joueurs, des messages et des photos prises dans le jeu."
+     }
+    },
+    {
+     "icon": "🚗",
+     "title": {
+      "ar": "66 مركبة",
+      "en": "66 vehicles",
+      "fr": "66 véhicules"
+     },
+     "desc": {
+      "ar": "سيارات ودراجات نارية وشاحنات وحافلات، مع ألوان وعجلات وتعديلات.",
+      "en": "Cars, motorbikes, trucks and buses, with colours, wheels and upgrades.",
+      "fr": "Voitures, motos, camions et bus, avec couleurs, jantes et améliorations."
+     }
+    },
+    {
+     "icon": "🚚",
+     "title": {
+      "ar": "نقل البضائع والركاب",
+      "en": "Cargo and passengers",
+      "fr": "Marchandises et passagers"
+     },
+     "desc": {
+      "ar": "حمّل المقطورات، وانقل المسافرين بين المدن، وأسس شركتك.",
+      "en": "Load trailers, carry passengers between cities and start your own company.",
+      "fr": "Chargez des remorques, transportez des passagers entre les villes et créez votre société."
+     }
+    },
+    {
+     "icon": "👥",
+     "title": {
+      "ar": "اللعب مع الأصدقاء",
+      "en": "Play with friends",
+      "fr": "Jouez entre amis"
+     },
+     "desc": {
+      "ar": "غرف حتى 8 لاعبين عبر الإنترنت برمز، أو على شبكة Wi‑Fi نفسها.",
+      "en": "Rooms for up to 8 players, online with a code or on the same Wi‑Fi.",
+      "fr": "Des salons jusqu’à 8 joueurs, en ligne avec un code ou sur le même Wi‑Fi."
+     }
+    },
+    {
+     "icon": "🏁",
+     "title": {
+      "ar": "سباقات ومهمات",
+      "en": "Races and missions",
+      "fr": "Courses et missions"
+     },
+     "desc": {
+      "ar": "سباقات وتوصيل وطاكسي ومطاردات شرطة، وطريق سريع طوله 10 كم.",
+      "en": "Races, deliveries, taxi rides, police chases and a 10 km motorway.",
+      "fr": "Courses, livraisons, taxi, poursuites et une autoroute de 10 km."
+     }
+    }
+   ],
+   "captions": [
+    {
+     "ar": "القيادة في وهران",
+     "en": "Driving in Oran",
+     "fr": "Sur les routes d’Oran"
+    },
+    {
+     "ar": "مكالمة جماعية بين اللاعبين",
+     "en": "A group call between players",
+     "fr": "Un appel de groupe entre joueurs"
+    },
+    {
+     "ar": "الطريق السريع في الصحراء",
+     "en": "The motorway in the desert",
+     "fr": "L’autoroute dans le désert"
+    },
+    {
+     "ar": "المرآب",
+     "en": "The garage",
+     "fr": "Le garage"
+    },
+    {
+     "ar": "خريطة وهران",
+     "en": "The map of Oran",
+     "fr": "La carte d’Oran"
+    },
+    {
+     "ar": "الهاتف داخل اللعبة",
+     "en": "The in-game phone",
+     "fr": "Le téléphone du jeu"
+    },
+    {
+     "ar": "من مقصورة الشاحنة",
+     "en": "From the truck cab",
+     "fr": "Dans la cabine du camion"
+    },
+    {
+     "ar": "العاصمة ومقام الشهيد",
+     "en": "Algiers and the Martyrs’ Memorial",
+     "fr": "Alger et le Mémorial du Martyr"
+    },
+    {
+     "ar": "الشاشة الرئيسية",
+     "en": "Home screen",
+     "fr": "Écran d’accueil"
+    }
+   ],
+   "lang_screenshots": {
+    "en": [
+     "/assets/img/dz-drive-en.webp",
+     "/assets/img/dz-call-en.webp",
+     "/assets/img/dz-sahara.webp",
+     "/assets/img/dz-garage-en.webp",
+     "/assets/img/dz-map-en.webp",
+     "/assets/img/dz-phone-en.webp",
+     "/assets/img/dz-truck.webp",
+     "/assets/img/dz-algiers.webp",
+     "/assets/img/dz-home-en.webp"
+    ],
+    "fr": [
+     "/assets/img/dz-drive-fr.webp",
+     "/assets/img/dz-call-fr.webp",
+     "/assets/img/dz-sahara.webp",
+     "/assets/img/dz-garage-fr.webp",
+     "/assets/img/dz-map-fr.webp",
+     "/assets/img/dz-phone-fr.webp",
+     "/assets/img/dz-truck.webp",
+     "/assets/img/dz-algiers.webp",
+     "/assets/img/dz-home-fr.webp"
+    ]
+   },
+   "trust": [
+    {
+     "ar": "العب دون حساب، ولا نطلب بريدك أو رقم هاتفك الحقيقي.",
+     "en": "Play without an account. We do not ask for your e-mail or real phone number.",
+     "fr": "Jouez sans compte. Nous ne demandons ni votre e-mail ni votre vrai numéro."
+    },
+    {
+     "ar": "لا نسجّل المكالمات. الميكروفون يعمل فقط عندما تستخدم الصوت أو المكالمات.",
+     "en": "We do not record calls. The microphone is used only for voice chat and calls.",
+     "fr": "Nous n’enregistrons pas les appels. Le micro ne sert qu’au chat vocal et aux appels."
+    },
+    {
+     "ar": "لا إعلانات ولا شراء بمال حقيقي في هذا الإصدار.",
+     "en": "This version has no ads and no real-money purchases.",
+     "fr": "Aucune publicité et aucun achat réel dans cette version."
+    }
+   ],
+   "note": {
+    "ar": "ملف APK تجريبي بحجم 272 ميغابايت، ويحتاج Android 7 أو أحدث. قد يطلب هاتفك السماح بالتثبيت من المتصفح. اللعبة لمن عمره 13 سنة فأكثر. الصور من اللعبة نفسها. أسماء السيارات والأماكن ملك لأصحابها، واللعبة غير تابعة لهم. بيانات الخرائط © مساهمو OpenStreetMap.",
+    "en": "The APK is a 272 MB test version and needs Android 7 or later. Your phone may ask you to allow installs from your browser. For ages 13 and up. The pictures are from the game itself. Vehicle and place names belong to their owners, and the game is not affiliated with them. Map data © OpenStreetMap contributors.",
+    "fr": "L’APK est une version de test de 272 Mo, pour Android 7 ou plus. Votre téléphone peut demander d’autoriser l’installation depuis le navigateur. À partir de 13 ans. Les images proviennent du jeu. Les noms de véhicules et de lieux appartiennent à leurs propriétaires, auxquels le jeu n’est pas affilié. Données cartographiques © les contributeurs d’OpenStreetMap."
+   },
+   "seo": {
+    "title": {
+     "ar": "DZ DRIVE | لعبة قيادة في مدن الجزائر",
+     "en": "DZ DRIVE | Open-world driving in Algeria",
+     "fr": "DZ DRIVE | Conduite en monde ouvert en Algérie"
+    },
+    "description": {
+     "ar": "لعبة قيادة وعالم مفتوح في الجزائر لهواتف Android: وهران والعاصمة وقسنطينة، 66 مركبة، ومكالمات بين اللاعبين.",
+     "en": "An open-world driving game set in Algeria for Android: Oran, Algiers and Constantine, 66 vehicles and calls between players.",
+     "fr": "Un jeu de conduite en monde ouvert en Algérie pour Android : Oran, Alger, Constantine, 66 véhicules et des appels entre joueurs."
+    }
+   }
   }
  ],
  "buttons": [
@@ -3641,6 +3909,111 @@
      "ar": "احذف حسابك في لعبة WarheX من هنا أو من داخل اللعبة.",
      "en": "Delete your WarheX account here or in the game.",
      "fr": "Supprimez votre compte WarheX ici ou dans le jeu."
+    }
+   }
+  },
+  "dz-drive:privacy": {
+   "id": "dz-drive:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة DZ DRIVE (com.whsto.dzdrive) التي تطورها WHSTO.",
+    "en": "Applies to the DZ DRIVE game (com.whsto.dzdrive), developed by WHSTO.",
+    "fr": "S’applique au jeu DZ DRIVE (com.whsto.dzdrive), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. اللعب وحدك</h2><p>تعمل اللعبة وحدك دون إنترنت ودون حساب. اسمك في اللعبة وتقدمك وعملاتك وإعداداتك وصور كاميرا اللعبة تُحفظ على هاتفك. لا نطلب اسمك الحقيقي أو بريدك أو رقم هاتفك أو موقعك الجغرافي.</p><h2 id=\"s2\">2. هاتف اللعبة</h2><p>عند الاتصال بالإنترنت يتصل هاتف اللعبة بخادمنا، ويمكنك إيقافه من إعداداته. يعالج الخادم:</p><ul><li>رقماً افتراضياً عشوائياً يعمل داخل اللعبة فقط.</li><li>اسمك في اللعبة، والصورة التي تختارها من كاميرا اللعبة، وحالتك مثل متاح أو مشغول.</li><li>أرقام من تتصل بهم أو تحظرهم، وأعضاء مجموعاتك.</li><li>رسائلك والصور والأماكن التي ترسلها. يحتفظ الخادم بالرسالة حتى تصل، وبحد أقصى 7 أيام.</li></ul><p>سجل المكالمات والمحادثات محفوظ على هاتفك.</p><h2 id=\"s3\">3. الصوت والميكروفون</h2><p>تطلب اللعبة إذن الميكروفون للمكالمات والصوت بين اللاعبين. يمر الصوت عبر الخادم إلى من معك في المكالمة أو الغرفة، ولا نسجّله ولا نحفظه. يمكنك رفض الإذن ومتابعة اللعب.</p><h2 id=\"s4\">4. اللعب في غرفة</h2><p>يرى من في الغرفة اسمك في اللعبة وشخصيتك ومركبتك ومكانك على خريطة اللعبة. عبر الإنترنت يمر الاتصال بخادمنا. على شبكة Wi‑Fi نفسها تتصل الهواتف مباشرة ببعضها.</p><h2 id=\"s5\">5. ما يراه الآخرون</h2><p>يرى الآخرون اسمك ورقمك داخل اللعبة وصورتك وحالتك. لا تعرض اللعبة عنوان IP الخاص بك للاعبين. تختار من الإعدادات من يستطيع الاتصال بك أو دعوتك.</p><h2 id=\"s6\">6. البلاغات</h2><p>عندما تبلّغ عن لاعب نحفظ رقمك ورقمه واسمه في اللعبة وسبب البلاغ لمراجعته.</p><h2 id=\"s7\">7. الخادم</h2><p>يعمل الخادم لدى Render في فرانكفورت بألمانيا، والاتصال به مشفّر. يصله عنوان IP الخاص بك كأي خدمة إنترنت، وقد يبقى في السجلات التقنية مدة محدودة. لا نبيع بياناتك، ولا توجد إعلانات في هذا الإصدار.</p><h2 id=\"s8\">8. حسابات اللاعبين</h2><p>الحسابات غير مفعّلة في هذا الإصدار. عند تفعيلها ستكون اختيارية، باسم وكلمة سر دون بريد، وتحفظ على الخادم تقدمك وأصدقاءك ورقمك داخل اللعبة. كلمة السر تُحفظ مشفّرة ولا نستطيع قراءتها. سنحدّث هذه الصفحة عند التفعيل.</p><h2 id=\"s9\">9. الحذف وحقوقك</h2><p>يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذفها. انظر <a href=\"/apps/dz-drive/delete-account/\">كيف تحذف بياناتك</a>.</p><h2 id=\"s10\">10. العمر</h2><p>اللعبة ليست موجهة لمن هم دون 13 سنة.</p><h2 id=\"s11\">11. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. إذا تغيرت هذه السياسة ننشر النسخة الجديدة هنا مع تاريخها.</p>",
+    "en": "<h2 id=\"s1\">1. Playing alone</h2><p>You can play alone offline and without an account. Your in-game name, progress, coins, settings and game-camera pictures are saved on your phone. We do not ask for your real name, e-mail, phone number or location.</p><h2 id=\"s2\">2. The in-game phone</h2><p>When you are online, the in-game phone connects to our server. You can turn it off in its settings. The server handles:</p><ul><li>A random virtual number that works only in the game.</li><li>Your in-game name, the picture you choose from the game camera, and your status, such as available or busy.</li><li>The numbers you call or block, and the members of your groups.</li><li>Your messages and the pictures and places you send. The server keeps a message until it is delivered, for 7 days at most.</li></ul><p>Your call log and chats are kept on your phone.</p><h2 id=\"s3\">3. Voice and microphone</h2><p>The game asks for the microphone for calls and voice chat between players. Your voice passes through the server to the people in your call or room. We do not record or store it. You can refuse and keep playing.</p><h2 id=\"s4\">4. Playing in a room</h2><p>People in your room see your in-game name, character, vehicle and position on the game map. Online, the connection goes through our server. On the same Wi‑Fi, the phones connect directly to each other.</p><h2 id=\"s5\">5. What others can see</h2><p>Others see your in-game name and number, your picture and your status. The game does not show your IP address to players. In the settings you choose who can call or invite you.</p><h2 id=\"s6\">6. Reports</h2><p>When you report a player, we keep your number, their number and in-game name, and the reason, so we can review it.</p><h2 id=\"s7\">7. The server</h2><p>The server runs at Render in Frankfurt, Germany, over an encrypted connection. Like any online service it receives your IP address, which may stay in technical logs for a limited time. We do not sell your data, and this version has no ads.</p><h2 id=\"s8\">8. Player accounts</h2><p>Accounts are not active in this version. When they are, they will be optional, with a name and a password and no e-mail, and will keep your progress, friends and in-game number on the server. The password is stored in a protected form that we cannot read. We will update this page when accounts start.</p><h2 id=\"s9\">9. Deletion and your rights</h2><p>You can ask for a copy of your data, or for it to be corrected or deleted. See <a href=\"/apps/dz-drive/delete-account/\">how to delete your data</a>.</p><h2 id=\"s10\">10. Age</h2><p>The game is not intended for children under 13.</p><h2 id=\"s11\">11. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. If this policy changes, we publish the new version here with its date.</p>",
+    "fr": "<h2 id=\"s1\">1. Jouer seul</h2><p>Vous pouvez jouer seul, hors ligne et sans compte. Votre nom dans le jeu, votre progression, vos pièces, vos réglages et vos photos prises dans le jeu sont enregistrés sur votre téléphone. Nous ne demandons ni votre vrai nom, ni votre e-mail, ni votre numéro, ni votre position.</p><h2 id=\"s2\">2. Le téléphone du jeu</h2><p>En ligne, le téléphone du jeu se connecte à notre serveur. Vous pouvez le désactiver dans ses réglages. Le serveur traite :</p><ul><li>Un numéro virtuel aléatoire, valable uniquement dans le jeu.</li><li>Votre nom dans le jeu, la photo choisie depuis la caméra du jeu et votre statut, par exemple disponible ou occupé.</li><li>Les numéros que vous appelez ou bloquez, et les membres de vos groupes.</li><li>Vos messages, ainsi que les images et les lieux envoyés. Le serveur garde un message jusqu’à sa réception, 7 jours au maximum.</li></ul><p>Le journal d’appels et les discussions sont conservés sur votre téléphone.</p><h2 id=\"s3\">3. Voix et micro</h2><p>Le jeu demande l’accès au micro pour les appels et le chat vocal entre joueurs. Votre voix passe par le serveur vers les personnes de votre appel ou de votre salon. Nous ne l’enregistrons pas. Vous pouvez refuser et continuer à jouer.</p><h2 id=\"s4\">4. Jouer dans un salon</h2><p>Les personnes du salon voient votre nom dans le jeu, votre personnage, votre véhicule et votre position sur la carte du jeu. En ligne, la connexion passe par notre serveur. Sur le même Wi‑Fi, les téléphones se connectent directement entre eux.</p><h2 id=\"s5\">5. Ce que voient les autres</h2><p>Les autres voient votre nom et votre numéro dans le jeu, votre photo et votre statut. Le jeu n’affiche pas votre adresse IP aux joueurs. Dans les réglages, vous choisissez qui peut vous appeler ou vous inviter.</p><h2 id=\"s6\">6. Signalements</h2><p>Lorsque vous signalez un joueur, nous conservons votre numéro, le sien, son nom dans le jeu et le motif, afin de l’examiner.</p><h2 id=\"s7\">7. Le serveur</h2><p>Le serveur est hébergé par Render à Francfort, en Allemagne, avec une connexion chiffrée. Comme tout service en ligne, il reçoit votre adresse IP, qui peut rester un temps limité dans les journaux techniques. Nous ne vendons pas vos données et cette version ne contient pas de publicité.</p><h2 id=\"s8\">8. Comptes des joueurs</h2><p>Les comptes ne sont pas actifs dans cette version. Ils seront facultatifs, avec un nom et un mot de passe, sans e-mail, et conserveront sur le serveur votre progression, vos amis et votre numéro du jeu. Le mot de passe est stocké sous une forme protégée que nous ne pouvons pas lire. Cette page sera mise à jour à leur lancement.</p><h2 id=\"s9\">9. Suppression et droits</h2><p>Vous pouvez demander une copie de vos données, leur correction ou leur suppression. Voir <a href=\"/apps/dz-drive/delete-account/\">comment supprimer vos données</a>.</p><h2 id=\"s10\">10. Âge</h2><p>Le jeu ne s’adresse pas aux enfants de moins de 13 ans.</p><h2 id=\"s11\">11. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. Si cette politique change, nous publions la nouvelle version ici avec sa date.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة الخصوصية | DZ DRIVE",
+     "en": "Privacy Policy | DZ DRIVE",
+     "fr": "Politique de confidentialité | DZ DRIVE"
+    },
+    "description": {
+     "ar": "ما تستخدمه لعبة DZ DRIVE من بيانات، ولماذا، وكيف تحذفها.",
+     "en": "What data the DZ DRIVE game uses, why, and how to delete it.",
+     "fr": "Les données utilisées par le jeu DZ DRIVE, pourquoi, et comment les supprimer."
+    }
+   }
+  },
+  "dz-drive:terms": {
+   "id": "dz-drive:terms",
+   "title": {
+    "ar": "الشروط والأحكام",
+    "en": "Terms of Use",
+    "fr": "Conditions d’utilisation"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة DZ DRIVE (com.whsto.dzdrive) التي تطورها WHSTO.",
+    "en": "Applies to the DZ DRIVE game (com.whsto.dzdrive), developed by WHSTO.",
+    "fr": "S’applique au jeu DZ DRIVE (com.whsto.dzdrive), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من يمكنه اللعب</h2><p>اللعبة لمن عمره 13 سنة فأكثر.</p><h2 id=\"s2\">2. استخدامك للعبة</h2><p>نمنحك استخداماً شخصياً غير تجاري للعبة. لا تبعها أو تعد نشرها باسمك، ولا تعطّل خادمها أو تتجاوز حمايته. المكوّنات والخرائط مفتوحة المصدر تبقى تحت تراخيصها.</p><h2 id=\"s3\">3. المكالمات والرسائل</h2><ul><li>لا تشتم أو تهدد أو تضايق أحداً.</li><li>لا تنتحل شخصية غيرك، ولا ترسل محتوى مخالفاً للقانون.</li><li>لا تسجّل صوت الآخرين دون موافقتهم.</li><li>لا تشارك معلوماتك الشخصية مع من لا تعرفه.</li></ul><p>يمكنك حظر أي لاعب أو الإبلاغ عنه من صفحته في الهاتف. قد نوقف وصول من يخالف هذه القواعد. إذا رأيت أن ذلك خطأ فراسلنا.</p><h2 id=\"s4\">4. أرقام اللعبة</h2><p>الرقم افتراضي ويعمل داخل اللعبة فقط. لا يتصل بالهواتف الحقيقية، <strong>ولا يصلح لمكالمات الطوارئ</strong>. في هذا الإصدار يضيع الرقم إذا حذفت اللعبة.</p><h2 id=\"s5\">5. اللعب النظيف</h2><p>لا تستخدم تعديلات تزوّر العملات أو النتائج أو تفسد اللعب على غيرك.</p><h2 id=\"s6\">6. العملات</h2><p>العملات والمركبات والعناصر افتراضية، وليست لها قيمة مالية، ولا تُستبدل بمال. لا يوجد شراء بمال حقيقي في هذا الإصدار.</p><h2 id=\"s7\">7. لعبة وليست واقعاً</h2><p>الشوارع مأخوذة من خرائط حقيقية، لكن المباني والمحلات والطرق قد تختلف عن الواقع. لا تستخدم اللعبة للملاحة، ولا تلعب وأنت تقود. أسماء المركبات والأماكن ملك لأصحابها، واللعبة غير تابعة لهم.</p><h2 id=\"s8\">8. توفر الخدمة</h2><p>هذه نسخة تجريبية نقدمها كما هي. قد تتغير مزاياها أو يتوقف الخادم مؤقتاً أو يضيع بعض التقدم. لا يحدّ هذا البند من حقوقك التي يضمنها القانون.</p><h2 id=\"s9\">9. الخصوصية وتعديل الشروط</h2><p>توضح <a href=\"/apps/dz-drive/privacy/\">سياسة الخصوصية</a> كيف نتعامل مع البيانات. إذا عدّلنا هذه الشروط ننشر النسخة الجديدة هنا مع تاريخها.</p><h2 id=\"s10\">10. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Who can play</h2><p>The game is for ages 13 and up.</p><h2 id=\"s2\">2. Using the game</h2><p>We grant you personal, non-commercial use of the game. Do not sell it or republish it as yours, and do not disrupt its server or bypass its protection. Open-source components and maps stay under their own licences.</p><h2 id=\"s3\">3. Calls and messages</h2><ul><li>Do not insult, threaten or harass anyone.</li><li>Do not impersonate others or send unlawful content.</li><li>Do not record other people’s voices without their consent.</li><li>Do not share personal information with people you do not know.</li></ul><p>You can block or report any player from their page in the phone. We may stop access for anyone who breaks these rules. If you think we made a mistake, write to us.</p><h2 id=\"s4\">4. In-game numbers</h2><p>The number is virtual and works only in the game. It cannot reach real phones <strong>and cannot be used for emergency calls</strong>. In this version the number is lost if you uninstall the game.</p><h2 id=\"s5\">5. Fair play</h2><p>Do not use modifications that fake coins or results, or that spoil the game for others.</p><h2 id=\"s6\">6. Coins</h2><p>Coins, vehicles and items are virtual, have no monetary value and cannot be exchanged for money. This version has no real-money purchases.</p><h2 id=\"s7\">7. A game, not reality</h2><p>Streets come from real maps, but buildings, shops and roads may differ from reality. Do not use the game for navigation, and never play while driving. Vehicle and place names belong to their owners, and the game is not affiliated with them.</p><h2 id=\"s8\">8. Availability</h2><p>This is a test version, provided as it is. Features may change, the server may stop temporarily and some progress may be lost. This does not limit the rights the law gives you.</p><h2 id=\"s9\">9. Privacy and changes</h2><p>The <a href=\"/apps/dz-drive/privacy/\">privacy policy</a> explains how we handle data. If we change these terms, we publish the new version here with its date.</p><h2 id=\"s10\">10. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Qui peut jouer</h2><p>Le jeu est destiné aux personnes de 13 ans et plus.</p><h2 id=\"s2\">2. Utilisation du jeu</h2><p>Nous vous accordons un usage personnel et non commercial du jeu. Ne le vendez pas, ne le republiez pas à votre nom, et ne perturbez pas son serveur ni sa protection. Les composants et cartes open source restent sous leurs licences.</p><h2 id=\"s3\">3. Appels et messages</h2><ul><li>N’insultez, ne menacez et ne harcelez personne.</li><li>N’usurpez aucune identité et n’envoyez pas de contenu illégal.</li><li>N’enregistrez pas la voix des autres sans leur accord.</li><li>Ne partagez pas d’informations personnelles avec des inconnus.</li></ul><p>Vous pouvez bloquer ou signaler un joueur depuis sa page dans le téléphone. Nous pouvons couper l’accès en cas d’infraction. Si vous pensez que c’est une erreur, écrivez-nous.</p><h2 id=\"s4\">4. Numéros du jeu</h2><p>Le numéro est virtuel et ne fonctionne que dans le jeu. Il ne joint pas les vrais téléphones <strong>et ne permet pas d’appeler les urgences</strong>. Dans cette version, il est perdu si vous désinstallez le jeu.</p><h2 id=\"s5\">5. Jeu loyal</h2><p>N’utilisez pas de modification qui falsifie les pièces ou les résultats, ou qui gâche la partie des autres.</p><h2 id=\"s6\">6. Pièces</h2><p>Les pièces, véhicules et objets sont virtuels, sans valeur monétaire et non échangeables contre de l’argent. Cette version ne propose aucun achat réel.</p><h2 id=\"s7\">7. Un jeu, pas la réalité</h2><p>Les rues proviennent de vraies cartes, mais les bâtiments, commerces et routes peuvent différer de la réalité. N’utilisez pas le jeu pour vous orienter et ne jouez jamais au volant. Les noms de véhicules et de lieux appartiennent à leurs propriétaires, auxquels le jeu n’est pas affilié.</p><h2 id=\"s8\">8. Disponibilité</h2><p>Il s’agit d’une version de test, fournie telle quelle. Des fonctionnalités peuvent changer, le serveur peut s’interrompre et une partie de la progression peut être perdue. Cela ne limite pas vos droits légaux.</p><h2 id=\"s9\">9. Confidentialité et modifications</h2><p>La <a href=\"/apps/dz-drive/privacy/\">politique de confidentialité</a> explique le traitement des données. Si nous modifions ces conditions, nous publions la nouvelle version ici avec sa date.</p><h2 id=\"s10\">10. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "الشروط والأحكام | DZ DRIVE",
+     "en": "Terms of Use | DZ DRIVE",
+     "fr": "Conditions d’utilisation | DZ DRIVE"
+    },
+    "description": {
+     "ar": "شروط لعبة DZ DRIVE وقواعد المكالمات واللعب النظيف.",
+     "en": "Terms for the DZ DRIVE game, with its rules for calls and fair play.",
+     "fr": "Conditions du jeu DZ DRIVE, avec les règles des appels et du jeu loyal."
+    }
+   }
+  },
+  "dz-drive:delete-account": {
+   "id": "dz-drive:delete-account",
+   "title": {
+    "ar": "حذف الحساب والبيانات",
+    "en": "Delete your account and data",
+    "fr": "Supprimer votre compte et vos données"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة DZ DRIVE (com.whsto.dzdrive) التي تطورها WHSTO.",
+    "en": "Applies to the DZ DRIVE game (com.whsto.dzdrive), developed by WHSTO.",
+    "fr": "S’applique au jeu DZ DRIVE (com.whsto.dzdrive), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. الإصدار الحالي</h2><p>لا توجد حسابات مفعّلة في هذا الإصدار. بياناتك على هاتفك، ولحذفها:</p><ol><li>افتح إعدادات الهاتف ← التطبيقات ← DZ DRIVE.</li><li>اختر التخزين ثم «مسح البيانات»، أو أزل اللعبة.</li></ol><p>يُحذف التقدم والرقم والمحادثات والصور من هاتفك، ولا يمكن التراجع.</p><h2 id=\"s2\">2. طلب الحذف من الخادم</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a> بعنوان «حذف بيانات DZ DRIVE»، واكتب رقمك واسمك في اللعبة. تجد الرقم في هاتف اللعبة ← الإعدادات، فانسخه قبل حذف اللعبة. قد نطلب معلومة من اللعبة للتأكد أن الرقم لك. نحذف البيانات خلال 30 يوماً ونؤكد لك ذلك. لا ترسل كلمات مرور أو وثائق هوية.</p><h2 id=\"s3\">3. ما يُحذف من الخادم</h2><p>الرسائل التي لم تصل بعد، والبلاغات المرتبطة برقمك التي نستطيع حذفها، وعضويتك في المجموعات المحفوظة. الرسائل المنتظرة تُحذف تلقائياً بعد 7 أيام.</p><h2 id=\"s4\">4. عند تفعيل الحسابات</h2><p>ستحذف الحساب بنفسك: الشاشة الرئيسية ← اسمك في الأعلى ← «حذف الحساب»، ثم تكتب كلمة السر. يُحذف الاسم والتقدم والأصدقاء والرقم من الخادم فوراً.</p><h2 id=\"s5\">5. ما قد يبقى</h2><ul><li>الرسائل التي استلمها لاعبون آخرون تبقى على هواتفهم.</li><li>السجلات التقنية للخادم تبقى مدة محدودة ثم تُحذف تلقائياً.</li></ul>",
+    "en": "<h2 id=\"s1\">1. The current version</h2><p>Accounts are not active in this version. Your data is on your phone. To delete it:</p><ol><li>Open your phone’s Settings → Apps → DZ DRIVE.</li><li>Choose Storage, then “Clear data”, or uninstall the game.</li></ol><p>This deletes your progress, number, chats and pictures from your phone and cannot be undone.</p><h2 id=\"s2\">2. Asking us to delete server data</h2><p>Write to <a href=\"{{contact.email_link}}\">{{contact.email}}</a> with the subject “Delete my DZ DRIVE data”, giving your in-game number and name. The number is in the in-game phone → Settings, so copy it before you uninstall. We may ask for a detail from the game to make sure the number is yours. We delete the data within 30 days and confirm it to you. Do not send passwords or identity documents.</p><h2 id=\"s3\">3. What is deleted from the server</h2><p>Messages not yet delivered, the reports tied to your number that we are able to delete, and your membership in saved groups. Waiting messages are deleted automatically after 7 days.</p><h2 id=\"s4\">4. When accounts are active</h2><p>You will delete the account yourself: home screen → your name at the top → “Delete the account”, then type your password. Your name, progress, friends and number are deleted from the server immediately.</p><h2 id=\"s5\">5. What may remain</h2><ul><li>Messages other players have received stay on their phones.</li><li>Technical server logs stay for a limited time, then are removed automatically.</li></ul>",
+    "fr": "<h2 id=\"s1\">1. La version actuelle</h2><p>Les comptes ne sont pas actifs dans cette version. Vos données sont sur votre téléphone. Pour les supprimer :</p><ol><li>Ouvrez Paramètres → Applications → DZ DRIVE sur votre téléphone.</li><li>Choisissez Stockage puis « Effacer les données », ou désinstallez le jeu.</li></ol><p>La progression, le numéro, les discussions et les photos sont supprimés du téléphone, sans retour possible.</p><h2 id=\"s2\">2. Demander la suppression côté serveur</h2><p>Écrivez à <a href=\"{{contact.email_link}}\">{{contact.email}}</a> avec l’objet « Supprimer mes données DZ DRIVE », en indiquant votre numéro et votre nom dans le jeu. Le numéro se trouve dans le téléphone du jeu → Réglages : copiez-le avant de désinstaller. Nous pouvons demander un détail du jeu pour vérifier que le numéro est le vôtre. Nous supprimons les données sous 30 jours et vous le confirmons. N’envoyez ni mot de passe ni pièce d’identité.</p><h2 id=\"s3\">3. Ce qui est supprimé du serveur</h2><p>Les messages non encore remis, les signalements liés à votre numéro que nous pouvons supprimer et votre appartenance aux groupes enregistrés. Les messages en attente sont supprimés automatiquement après 7 jours.</p><h2 id=\"s4\">4. Quand les comptes seront actifs</h2><p>Vous supprimerez le compte vous-même : écran d’accueil → votre nom en haut → « Supprimer », puis votre mot de passe. Le nom, la progression, les amis et le numéro sont supprimés du serveur immédiatement.</p><h2 id=\"s5\">5. Ce qui peut rester</h2><ul><li>Les messages reçus par d’autres joueurs restent sur leurs téléphones.</li><li>Les journaux techniques du serveur restent un temps limité, puis sont effacés automatiquement.</li></ul>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف الحساب والبيانات | DZ DRIVE",
+     "en": "Delete your account and data | DZ DRIVE",
+     "fr": "Supprimer votre compte et vos données | DZ DRIVE"
+    },
+    "description": {
+     "ar": "كيف تحذف بياناتك في لعبة DZ DRIVE من هاتفك ومن الخادم.",
+     "en": "How to delete your DZ DRIVE data from your phone and from the server.",
+     "fr": "Comment supprimer vos données DZ DRIVE du téléphone et du serveur."
     }
    }
   }
