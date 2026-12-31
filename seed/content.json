@@ -1016,9 +1016,9 @@
    "old_slugs": [],
    "name": "WarheX",
    "tagline": {
-    "ar": "لعبة شطرنج استراتيجية بمواجهات مباشرة",
-    "en": "A strategy chess game with live matches",
-    "fr": "Un jeu d’échecs stratégique avec des parties en direct"
+    "ar": "شطرنج بطابع حربي، وحدك أو ضد أصدقائك",
+    "en": "Battle-style chess, alone or against friends",
+    "fr": "Des échecs façon champ de bataille, seul ou entre amis"
    },
    "sub": {
     "ar": "استراتيجية · قوة · نصر",
@@ -1026,25 +1026,25 @@
     "fr": "Stratégie · Puissance · Victoire"
    },
    "description": {
-    "ar": "لعبة شطرنج استراتيجية بمواجهات مباشرة بين اللاعبين.",
-    "en": "A strategy chess game with live matches between players.",
-    "fr": "Un jeu d’échecs stratégique avec des parties en direct entre joueurs."
+    "ar": "لعبة شطرنج لهواتف Android: 14 خصماً من الكمبيوتر، ومباريات مباشرة أونلاين مع محادثة صوتية، وغرف خاصة للأصدقاء، و60 لغزاً، وقطع ورقع تجمعها باللعب.",
+    "en": "A chess game for Android: 14 computer rivals, live online matches with voice chat, private rooms for friends, 60 puzzles, and pieces and boards you earn by playing.",
+    "fr": "Un jeu d’échecs pour Android : 14 adversaires virtuels, des parties en ligne avec chat vocal, des salons privés entre amis, 60 problèmes, et des pièces et plateaux à gagner en jouant."
    },
    "bullets": [
     {
-     "ar": "لعب جماعي مباشر",
-     "en": "Real-time multiplayer",
-     "fr": "Multijoueur en temps réel"
+     "ar": "مباريات مباشرة أونلاين",
+     "en": "Live online matches",
+     "fr": "Parties en ligne en direct"
     },
     {
-     "ar": "دردشة صوتية",
-     "en": "Voice chat",
-     "fr": "Chat vocal"
+     "ar": "محادثة صوتية بموافقة الطرفين",
+     "en": "Voice chat when both players agree",
+     "fr": "Chat vocal si les deux joueurs l’acceptent"
     },
     {
-     "ar": "مكافآت يومية",
-     "en": "Daily rewards",
-     "fr": "Récompenses quotidiennes"
+     "ar": "تعمل ضد الكمبيوتر دون إنترنت",
+     "en": "Play the computer offline",
+     "fr": "Jouable hors ligne contre l’ordinateur"
     }
    ],
    "category": {
@@ -1061,8 +1061,17 @@
    "icon": "/assets/img/warhex-icon.webp",
    "poster": "/assets/img/poster-warhex.webp",
    "card_image": "/assets/img/warhex-phone.webp",
-   "og_image": "",
-   "screenshots": [],
+   "og_image": "/assets/img/warhex-og.jpg",
+   "screenshots": [
+    "/assets/img/warhex-home-ar.webp",
+    "/assets/img/warhex-match-ar.webp",
+    "/assets/img/warhex-tables-ar.webp",
+    "/assets/img/warhex-wheel-ar.webp",
+    "/assets/img/warhex-store-ar.webp",
+    "/assets/img/warhex-quests-ar.webp",
+    "/assets/img/warhex-levels-ar.webp",
+    "/assets/img/warhex-profile-ar.webp"
+   ],
    "video": "",
    "video_poster": "",
    "apk_url": "",
@@ -1076,105 +1085,199 @@
     {
      "icon": "⚔️",
      "title": {
-      "ar": "لعب جماعي مباشر",
-      "en": "Real-time multiplayer",
-      "fr": "Multijoueur en temps réel"
+      "ar": "مباريات أونلاين",
+      "en": "Online matches",
+      "fr": "Parties en ligne"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "ضد لاعب عشوائي أو صديق برمز غرفة، والخادم يتحقق من كل نقلة ومن الوقت.",
+      "en": "Against anyone, or a friend with a room code. The server checks every move and the clock.",
+      "fr": "Contre un inconnu ou un ami avec un code de salon. Le serveur vérifie chaque coup et le temps."
      }
     },
     {
      "icon": "🎙️",
      "title": {
-      "ar": "دردشة صوتية",
+      "ar": "محادثة صوتية",
       "en": "Voice chat",
       "fr": "Chat vocal"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "تعمل فقط عندما يفتح اللاعبان المايك، ولا تُسجَّل.",
+      "en": "Works only when both players turn the microphone on, and is never recorded.",
+      "fr": "Active seulement si les deux joueurs ouvrent leur micro, et jamais enregistrée."
+     }
+    },
+    {
+     "icon": "♟️",
+     "title": {
+      "ar": "14 خصماً من الكمبيوتر",
+      "en": "14 computer rivals",
+      "fr": "14 adversaires virtuels"
+     },
+     "desc": {
+      "ar": "من المبتدئ إلى القوي جداً، دون إنترنت، مع بطولات وتلميحات.",
+      "en": "From beginner to very strong, offline, with tournaments and hints.",
+      "fr": "Du débutant au très fort, hors ligne, avec tournois et indices."
+     }
+    },
+    {
+     "icon": "🧩",
+     "title": {
+      "ar": "60 لغزاً",
+      "en": "60 puzzles",
+      "fr": "60 problèmes"
+     },
+     "desc": {
+      "ar": "كش مات في نقلة أو نقلتين، بصعوبة متدرجة.",
+      "en": "Checkmate in one or two moves, getting harder as you go.",
+      "fr": "Mat en un ou deux coups, de plus en plus difficiles."
      }
     },
     {
      "icon": "🎁",
      "title": {
-      "ar": "مكافآت ومهام يومية",
-      "en": "Daily rewards & quests",
-      "fr": "Récompenses et quêtes quotidiennes"
+      "ar": "مهام وعجلات",
+      "en": "Quests and wheels",
+      "fr": "Quêtes et roues"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "هدية يومية ومهام وعجلة مختلفة كل يوم، وساعة ذهبية يتضاعف فيها الربح.",
+      "en": "A daily gift, quests, a different wheel every day, and a golden hour with double winnings.",
+      "fr": "Un cadeau quotidien, des quêtes, une roue différente chaque jour et une heure dorée aux gains doublés."
      }
     },
     {
      "icon": "🎨",
      "title": {
-      "ar": "تخصيص الرقعة والقطع",
-      "en": "Board & piece customization",
-      "fr": "Personnalisation du plateau et des pièces"
+      "ar": "قطع ورقع وأبطال",
+      "en": "Pieces, boards, heroes",
+      "fr": "Pièces, plateaux, héros"
      },
      "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
-     }
-    },
-    {
-     "icon": "🛡️",
-     "title": {
-      "ar": "نظام العشائر",
-      "en": "Clan system",
-      "fr": "Système de clans"
-     },
-     "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
-     }
-    },
-    {
-     "icon": "🏆",
-     "title": {
-      "ar": "لوحات الصدارة",
-      "en": "Leaderboards",
-      "fr": "Classements"
-     },
-     "desc": {
-      "ar": "",
-      "en": "",
-      "fr": ""
+      "ar": "غيّر شكل الرقعة والقطع والإطار، بثلاثة مظاهر: ذهبي ووردي وجليدي.",
+      "en": "Change the board, pieces and frame, in a gold, rose or ice look.",
+      "fr": "Changez le plateau, les pièces et le cadre, en style or, rose ou glace."
      }
     }
    ],
    "note": {
-    "ar": "المزايا المعروضة هي وصف للتطبيق وقد تتغير قبل الإطلاق. سنعلن عن موعد الإطلاق عبر قنواتنا.",
-    "en": "Listed features describe the app and may change before launch. We will announce the launch through our channels.",
-    "fr": "Les fonctionnalités présentées décrivent l’application et peuvent évoluer avant le lancement. Nous annoncerons le lancement sur nos canaux."
+    "ar": "اللعبة لمن عمره 13 سنة فأكثر، بالعربية والإنجليزية. الصور من اللعبة نفسها. قد تتغير المزايا قبل الإطلاق.",
+    "en": "For ages 13 and up, in Arabic and English. The pictures are from the game itself. Features may change before launch.",
+    "fr": "À partir de 13 ans, en arabe et en anglais. Les images proviennent du jeu. Les fonctionnalités peuvent évoluer avant le lancement."
    },
    "seo": {
     "title": {
-     "ar": "WarheX | WHSTO",
-     "en": "WarheX | WHSTO",
-     "fr": "WarheX | WHSTO"
+     "ar": "WarheX | لعبة شطرنج أونلاين",
+     "en": "WarheX | Online chess game",
+     "fr": "WarheX | Jeu d’échecs en ligne"
     },
     "description": {
-     "ar": "لعبة شطرنج استراتيجية بمواجهات مباشرة بين اللاعبين.",
-     "en": "A strategy chess game with live matches between players.",
-     "fr": "Un jeu d’échecs stratégique avec des parties en direct entre joueurs."
+     "ar": "لعبة شطرنج لهواتف Android: مباريات أونلاين مع صوت، و14 خصماً من الكمبيوتر، و60 لغزاً، وغرف للأصدقاء.",
+     "en": "A chess game for Android: online matches with voice, 14 computer rivals, 60 puzzles and rooms for friends.",
+     "fr": "Un jeu d’échecs pour Android : parties en ligne avec voix, 14 adversaires virtuels, 60 problèmes et salons entre amis."
     }
    },
    "theme": {
     "c1": "#d6b25e",
     "c2": "#8a6428"
    },
-   "platforms": [],
-   "website_url": ""
+   "platforms": [
+    "android"
+   ],
+   "website_url": "",
+   "lang_screenshots": {
+    "ar": [
+     "/assets/img/warhex-home-ar.webp",
+     "/assets/img/warhex-match-ar.webp",
+     "/assets/img/warhex-tables-ar.webp",
+     "/assets/img/warhex-wheel-ar.webp",
+     "/assets/img/warhex-store-ar.webp",
+     "/assets/img/warhex-quests-ar.webp",
+     "/assets/img/warhex-levels-ar.webp",
+     "/assets/img/warhex-profile-ar.webp"
+    ],
+    "en": [
+     "/assets/img/warhex-home-en.webp",
+     "/assets/img/warhex-match-en.webp",
+     "/assets/img/warhex-tables-en.webp",
+     "/assets/img/warhex-wheel-en.webp",
+     "/assets/img/warhex-store-en.webp",
+     "/assets/img/warhex-quests-en.webp",
+     "/assets/img/warhex-levels-en.webp",
+     "/assets/img/warhex-profile-en.webp"
+    ],
+    "fr": [
+     "/assets/img/warhex-home-en.webp",
+     "/assets/img/warhex-match-en.webp",
+     "/assets/img/warhex-tables-en.webp",
+     "/assets/img/warhex-wheel-en.webp",
+     "/assets/img/warhex-store-en.webp",
+     "/assets/img/warhex-quests-en.webp",
+     "/assets/img/warhex-levels-en.webp",
+     "/assets/img/warhex-profile-en.webp"
+    ]
+   },
+   "captions": [
+    {
+     "ar": "الشاشة الرئيسية",
+     "en": "Home",
+     "fr": "Accueil"
+    },
+    {
+     "ar": "المباراة",
+     "en": "The match",
+     "fr": "La partie"
+    },
+    {
+     "ar": "طاولات الذهب",
+     "en": "Gold tables",
+     "fr": "Tables d’or"
+    },
+    {
+     "ar": "عجلة اليوم",
+     "en": "Wheel of the day",
+     "fr": "La roue du jour"
+    },
+    {
+     "ar": "المتجر",
+     "en": "The store",
+     "fr": "La boutique"
+    },
+    {
+     "ar": "المهام اليومية",
+     "en": "Daily quests",
+     "fr": "Quêtes du jour"
+    },
+    {
+     "ar": "مكافآت المستويات",
+     "en": "Level rewards",
+     "fr": "Récompenses de niveau"
+    },
+    {
+     "ar": "ملف اللاعب",
+     "en": "Player profile",
+     "fr": "Profil du joueur"
+    }
+   ],
+   "trust": [
+    {
+     "ar": "يمكنك اللعب ضيفاً دون حساب، ويبقى تقدمك على هاتفك.",
+     "en": "You can play as a guest without an account; your progress then stays on your phone.",
+     "fr": "Vous pouvez jouer en invité, sans compte : la progression reste alors sur votre téléphone."
+    },
+    {
+     "ar": "الحساب يحتاج بريداً وكلمة سر فقط، وتحذفه من التطبيق أو من هذا الموقع.",
+     "en": "An account needs only an e-mail and a password. Delete it in the app or on this site.",
+     "fr": "Un compte ne demande qu’un e-mail et un mot de passe. Supprimez-le dans l’application ou sur ce site."
+    },
+    {
+     "ar": "الذهب والجواهر افتراضية: لا تُشترى بمال ولا تُستبدل به.",
+     "en": "Gold and gems are virtual: they cannot be bought with money or exchanged for it.",
+     "fr": "L’or et les gemmes sont virtuels : ni achetables ni échangeables contre de l’argent."
+    }
+   ],
+   "account_api": "https://warhex-game-server.onrender.com"
   },
   {
    "id": "wirdan",
@@ -3433,6 +3536,111 @@
      "ar": "كيف تحذف حسابك في لعبة WHSTO TILES وبياناته، من داخل اللعبة أو بالبريد.",
      "en": "How to delete your WHSTO TILES account and its data, in the game or by e-mail.",
      "fr": "Comment supprimer votre compte WHSTO TILES et ses données, dans le jeu ou par e-mail."
+    }
+   }
+  },
+  "warhex:privacy": {
+   "id": "warhex:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة WarheX (com.warhex.game) التي تطورها WHSTO.",
+    "en": "Applies to the WarheX game (com.warhex.game), developed by WHSTO.",
+    "fr": "S’applique au jeu WarheX (com.warhex.game), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. اللعب ضيفاً</h2><p>لا يحتاج اللعب حساباً. اسمك المستعار وتقدمك وذهبك وأصدقاؤك تبقى على هاتفك. قد تتضمنها نسخة Google الاحتياطية إن كانت مفعّلة في هاتفك.</p><h2 id=\"s2\">2. عند فتح حساب</h2><p>نحفظ:</p><ul><li>بريدك الإلكتروني، وكلمة سرك بصيغة مشفّرة لا نستطيع قراءتها.</li><li>اسمك المستعار ورمز اللاعب واللغة والمنطقة الزمنية وتاريخ الفتح وآخر دخول.</li><li>تقدمك وذهبك وعناصرك وسجل رصيدك وقائمة أصدقائك.</li></ul><p>نستخدمها لحفظ تقدمك وتشغيل المباريات ومنع الغش.</p><h2 id=\"s3\">3. اللعب أونلاين</h2><ul><li><b>خصمك</b> يرى اسمك المستعار ومظهرك وتصنيفك ونقلاتك ورسائلك.</li><li><b>أصدقاؤك</b> يرون أيضاً هل أنت متصل.</li><li><b>المباريات بين الحسابات</b> تُحفظ نقلاتها ونتيجتها والاسمان المستعاران مدة 180 يوماً لمراجعة الغش.</li><li><b>عنوان IP</b> يصل إلى خادمنا، ونستخدمه لمنع الحسابات المتكررة والغش وحماية الخادم.</li></ul><h2 id=\"s4\">4. الصوت والمحادثة</h2><p>لا يعمل المايك إلا عندما تضغط زره، ولا يصل صوتك إلا إذا فتح خصمك مايكه أيضاً. ينقله الخادم لحظياً ولا يسجله. الرسائل لا تُحفظ، إلا آخر رسائل المباراة عندما يبلّغ أحد اللاعبين عنها.</p><h2 id=\"s5\">5. البلاغات والإدارة</h2><p>يُحفظ البلاغ مع سببه والاسمين والرسائل والنقلات مدة 180 يوماً. تُحفظ إجراءات فريق اللعبة، مثل الحظر، مدة سنة.</p><h2 id=\"s6\">6. الإعلانات</h2><p>تعرض اللعبة إعلانات من Google AdMob. قد تجمع Google معرّف الإعلانات وعنوان IP وبيانات عن الجهاز والتفاعل مع الإعلان. انظر <a href=\"https://policies.google.com/technologies/partner-sites\">كيف تستخدم Google البيانات</a>.</p><h2 id=\"s7\">7. من يعالج البيانات</h2><p>لا نبيع بياناتك. نستعين بـ Supabase لقاعدة البيانات وتسجيل الدخول، وRender لخادم اللعبة، وكلاهما في فرانكفورت بألمانيا، وGoogle للإعلانات. الاتصال بخادمنا مشفّر.</p><h2 id=\"s8\">8. الحذف وحقوقك</h2><p>احذف حسابك من اللعبة: الملف ← الحساب ← «حذف الحساب»، أو من <a href=\"/apps/warhex/delete-account/\">صفحة حذف الحساب</a>. راسلنا إن أردت نسخة من بياناتك أو تصحيحها.</p><h2 id=\"s9\">9. العمر</h2><p>اللعبة ليست موجهة لمن هم دون 13 سنة. إن علمنا بحساب لطفل دون هذا العمر حذفناه.</p><h2 id=\"s10\">10. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. إذا عدّلنا هذه السياسة ننشر النسخة الجديدة هنا مع تاريخها.</p>",
+    "en": "<h2 id=\"s1\">1. Playing as a guest</h2><p>You can play without an account. Your nickname, progress, gold and friends stay on your phone. Google’s backup may include them if it is on in your phone.</p><h2 id=\"s2\">2. When you open an account</h2><p>We store:</p><ul><li>Your e-mail, and your password in hashed form that we cannot read.</li><li>Your nickname, player ID, language, time zone, and the dates of opening and last sign-in.</li><li>Your progress, gold, items, balance history and friends list.</li></ul><p>We use this to save your progress, run matches and prevent cheating.</p><h2 id=\"s3\">3. Playing online</h2><ul><li><b>Your opponent</b> sees your nickname, look, rating, moves and messages.</li><li><b>Your friends</b> also see whether you are online.</li><li><b>Matches between accounts</b> are kept for 180 days, with the moves, the result and both nicknames, to review cheating.</li><li><b>Your IP address</b> reaches our server. We use it to prevent repeated accounts and cheating, and to protect the server.</li></ul><h2 id=\"s4\">4. Voice and chat</h2><p>The microphone works only when you press its button, and your voice is heard only if your opponent has turned theirs on too. The server relays it live and never records it. Messages are not stored, except the last ones of a match that a player reports.</p><h2 id=\"s5\">5. Reports and moderation</h2><p>A report is kept for 180 days with its reason, both nicknames, the messages and the moves. Actions by the game’s team, such as bans, are kept for one year.</p><h2 id=\"s6\">6. Ads</h2><p>The game shows Google AdMob ads. Google may collect the advertising ID, IP address, and device and ad interaction data. See <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses data</a>.</p><h2 id=\"s7\">7. Who processes the data</h2><p>We do not sell your data. We use Supabase for the database and sign-in and Render for the game server, both in Frankfurt, Germany, and Google for ads. The connection to our server is encrypted.</p><h2 id=\"s8\">8. Deletion and your rights</h2><p>Delete your account in the game: Profile → Account → “Delete account”, or on the <a href=\"/apps/warhex/delete-account/\">account deletion page</a>. Write to us for a copy of your data or to correct it.</p><h2 id=\"s9\">9. Age</h2><p>The game is not directed to children under 13. If we learn of an account of a younger child, we delete it.</p><h2 id=\"s10\">10. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. If we change this policy, the new version is posted here with its date.</p>",
+    "fr": "<h2 id=\"s1\">1. Jouer en invité</h2><p>Vous pouvez jouer sans compte. Votre pseudo, votre progression, votre or et vos amis restent sur votre téléphone. La sauvegarde Google peut les inclure si elle est activée.</p><h2 id=\"s2\">2. Quand vous ouvrez un compte</h2><p>Nous conservons :</p><ul><li>Votre e-mail et votre mot de passe sous forme hachée, que nous ne pouvons pas lire.</li><li>Votre pseudo, votre code joueur, la langue, le fuseau horaire et les dates d’ouverture et de dernière connexion.</li><li>Votre progression, votre or, vos objets, l’historique de votre solde et votre liste d’amis.</li></ul><p>Cela sert à sauvegarder votre progression, à faire fonctionner les parties et à empêcher la triche.</p><h2 id=\"s3\">3. Jouer en ligne</h2><ul><li><b>Votre adversaire</b> voit votre pseudo, votre apparence, votre classement, vos coups et vos messages.</li><li><b>Vos amis</b> voient aussi si vous êtes en ligne.</li><li><b>Les parties entre comptes</b> sont gardées 180 jours, avec les coups, le résultat et les deux pseudos, pour contrôler la triche.</li><li><b>Votre adresse IP</b> parvient à notre serveur. Elle sert à empêcher les comptes répétés et la triche, et à protéger le serveur.</li></ul><h2 id=\"s4\">4. Voix et messages</h2><p>Le micro ne fonctionne que si vous appuyez sur son bouton, et votre voix n’est entendue que si votre adversaire a aussi ouvert le sien. Le serveur la transmet en direct sans l’enregistrer. Les messages ne sont pas conservés, sauf les derniers d’une partie signalée par un joueur.</p><h2 id=\"s5\">5. Signalements et modération</h2><p>Un signalement est gardé 180 jours avec son motif, les deux pseudos, les messages et les coups. Les actions de l’équipe, comme les exclusions, sont gardées un an.</p><h2 id=\"s6\">6. Publicités</h2><p>Le jeu affiche des publicités Google AdMob. Google peut collecter l’identifiant publicitaire, l’adresse IP et des données sur l’appareil et les interactions. Voir <a href=\"https://policies.google.com/technologies/partner-sites\">comment Google utilise les données</a>.</p><h2 id=\"s7\">7. Qui traite les données</h2><p>Nous ne vendons pas vos données. Nous utilisons Supabase pour la base de données et la connexion et Render pour le serveur du jeu, tous deux à Francfort, en Allemagne, et Google pour les publicités. La connexion à notre serveur est chiffrée.</p><h2 id=\"s8\">8. Suppression et droits</h2><p>Supprimez votre compte dans le jeu : Profil → Compte → « Delete account », ou sur la <a href=\"/apps/warhex/delete-account/\">page de suppression</a>. Écrivez-nous pour obtenir une copie de vos données ou les corriger.</p><h2 id=\"s9\">9. Âge</h2><p>Le jeu ne s’adresse pas aux enfants de moins de 13 ans. Si nous apprenons l’existence d’un tel compte, nous le supprimons.</p><h2 id=\"s10\">10. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. Si cette politique change, la nouvelle version est publiée ici avec sa date.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة خصوصية WarheX",
+     "en": "WarheX Privacy Policy",
+     "fr": "Politique de confidentialité de WarheX"
+    },
+    "description": {
+     "ar": "ما الذي تحفظه لعبة WarheX ولماذا وكم مدة.",
+     "en": "What the WarheX game stores, why and for how long.",
+     "fr": "Ce que le jeu WarheX conserve, pourquoi et combien de temps."
+    }
+   }
+  },
+  "warhex:terms": {
+   "id": "warhex:terms",
+   "title": {
+    "ar": "الشروط والأحكام",
+    "en": "Terms of Use",
+    "fr": "Conditions d’utilisation"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "باستخدامك لعبة WarheX فأنت توافق على هذه الشروط.",
+    "en": "By using the WarheX game you accept these terms.",
+    "fr": "En utilisant le jeu WarheX, vous acceptez ces conditions."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من يمكنه اللعب</h2><p>اللعبة لمن عمره 13 سنة فأكثر. حسابك لك وحدك، واحفظ كلمة سره.</p><h2 id=\"s2\">2. استخدامك للعبة</h2><p>نمنحك استخداماً شخصياً غير تجاري للعبة. لا تبعها أو تعد نشرها باسمك، ولا تعطّل خادمها أو تتجاوز حمايته.</p><h2 id=\"s3\">3. اللعب النظيف</h2><ul><li>لا تستخدم برامج شطرنج أو تطبيقاً معدّلاً أثناء اللعب ضد الناس.</li><li>لا تخسر عمداً لنقل الذهب، ولا تفتح حسابات متعددة لذلك.</li><li>لا تستغل خطأ في اللعبة، وأبلغنا به.</li></ul><h2 id=\"s4\">4. السلوك</h2><p>لا إساءة ولا تهديد ولا كراهية ولا محتوى جنسي في الأسماء أو الرسائل أو الصوت. لا تطلب معلومات شخصية من أحد. يمكنك الإبلاغ عن خصمك بعد المباراة.</p><h2 id=\"s5\">5. الذهب والجواهر والرهان</h2><p>الذهب والجواهر وجوائز العجلة والبطولات افتراضية وتُكسب باللعب أو بمشاهدة الإعلانات. ليست لها قيمة مالية، ولا تُشترى بمال حقيقي ولا تُستبدل به ولا تُباع. ما تضعه على طاولة ذهب تخسره إن خسرت المباراة، وتأخذ الطاولة رسماً من الربح يظهر قبل اللعب.</p><h2 id=\"s6\">6. الإيقاف</h2><p>قد نكتم أو نوقف حساباً يخالف هذه الشروط، أو نزيل ذهباً جاء من الغش. إن رأيت أن القرار خطأ فراسلنا.</p><h2 id=\"s7\">7. توفر الخدمة</h2><p>نقدّم اللعبة كما هي ونعمل على تحسينها. قد تتغير المزايا والأسعار داخل اللعبة، أو يتوقف اللعب أونلاين مؤقتاً. لا يحدّ هذا البند من حقوقك التي يضمنها القانون.</p><h2 id=\"s8\">8. الخصوصية وتعديل الشروط</h2><p>توضح <a href=\"/apps/warhex/privacy/\">سياسة الخصوصية</a> كيف نتعامل مع البيانات، ويمكنك <a href=\"/apps/warhex/delete-account/\">حذف حسابك</a> في أي وقت. إذا عدّلنا هذه الشروط ننشر النسخة الجديدة هنا مع تاريخها.</p><h2 id=\"s9\">9. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Who can play</h2><p>The game is for ages 13 and up. Your account is yours alone; keep its password safe.</p><h2 id=\"s2\">2. Your use of the game</h2><p>You may use the game for personal, non-commercial purposes. Do not sell it, republish it as your own, disrupt its server or bypass its protections.</p><h2 id=\"s3\">3. Fair play</h2><ul><li>Do not use chess programs or a modified app when playing against people.</li><li>Do not lose on purpose to pass gold, or open several accounts for that.</li><li>Do not exploit a bug in the game; tell us about it.</li></ul><h2 id=\"s4\">4. Conduct</h2><p>No abuse, threats, hate or sexual content in names, messages or voice. Do not ask anyone for personal information. You can report your opponent after a match.</p><h2 id=\"s5\">5. Gold, gems and stakes</h2><p>Gold, gems, and wheel and tournament prizes are virtual and earned by playing or watching ads. They have no monetary value and cannot be bought with real money, exchanged for it or sold. What you put on a gold table is lost if you lose the match, and the table takes a fee from the winnings, shown before you play.</p><h2 id=\"s6\">6. Suspension</h2><p>We may mute or suspend an account that breaks these terms, or remove gold gained by cheating. If you think a decision is wrong, write to us.</p><h2 id=\"s7\">7. Availability</h2><p>The game is provided as is and we keep improving it. Features and in-game prices may change, and online play may be unavailable at times. Nothing here limits rights the law guarantees you.</p><h2 id=\"s8\">8. Privacy and changes</h2><p>The <a href=\"/apps/warhex/privacy/\">privacy policy</a> explains how data is handled, and you can <a href=\"/apps/warhex/delete-account/\">delete your account</a> at any time. If we change these terms, the new version is posted here with its date.</p><h2 id=\"s9\">9. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Qui peut jouer</h2><p>Le jeu est destiné aux personnes de 13 ans et plus. Votre compte est personnel ; protégez son mot de passe.</p><h2 id=\"s2\">2. Votre utilisation du jeu</h2><p>Vous pouvez utiliser le jeu à titre personnel et non commercial. Il est interdit de le vendre, de le republier sous votre nom, de perturber son serveur ou de contourner ses protections.</p><h2 id=\"s3\">3. Jeu loyal</h2><ul><li>N’utilisez ni programme d’échecs ni application modifiée contre d’autres joueurs.</li><li>Ne perdez pas volontairement pour transférer de l’or et n’ouvrez pas plusieurs comptes dans ce but.</li><li>N’exploitez pas un bug : signalez-le-nous.</li></ul><h2 id=\"s4\">4. Conduite</h2><p>Pas d’insultes, de menaces, de haine ni de contenu sexuel dans les noms, les messages ou la voix. Ne demandez pas d’informations personnelles. Vous pouvez signaler votre adversaire après une partie.</p><h2 id=\"s5\">5. Or, gemmes et mises</h2><p>L’or, les gemmes et les prix des roues et des tournois sont virtuels et s’obtiennent en jouant ou en regardant des publicités. Ils n’ont aucune valeur monétaire et ne peuvent être ni achetés avec de l’argent réel, ni échangés contre de l’argent, ni vendus. Votre mise à une table d’or est perdue si vous perdez la partie, et la table prélève sur le gain des frais affichés avant de jouer.</p><h2 id=\"s6\">6. Suspension</h2><p>Nous pouvons rendre muet ou suspendre un compte qui enfreint ces conditions, ou retirer l’or obtenu par la triche. Si vous contestez une décision, écrivez-nous.</p><h2 id=\"s7\">7. Disponibilité</h2><p>Le jeu est fourni tel quel et nous l’améliorons. Les fonctionnalités et les prix dans le jeu peuvent changer, et le jeu en ligne peut être momentanément indisponible. Rien ici ne limite les droits que la loi vous garantit.</p><h2 id=\"s8\">8. Confidentialité et modifications</h2><p>La <a href=\"/apps/warhex/privacy/\">politique de confidentialité</a> explique le traitement des données, et vous pouvez <a href=\"/apps/warhex/delete-account/\">supprimer votre compte</a> à tout moment. Si ces conditions changent, la nouvelle version est publiée ici avec sa date.</p><h2 id=\"s9\">9. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "شروط وأحكام WarheX",
+     "en": "WarheX Terms of Use",
+     "fr": "Conditions d’utilisation de WarheX"
+    },
+    "description": {
+     "ar": "شروط استخدام لعبة WarheX: اللعب النظيف والسلوك والذهب الافتراضي.",
+     "en": "Terms for the WarheX game: fair play, conduct and virtual gold.",
+     "fr": "Conditions du jeu WarheX : jeu loyal, conduite et or virtuel."
+    }
+   }
+  },
+  "warhex:delete-account": {
+   "id": "warhex:delete-account",
+   "title": {
+    "ar": "حذف الحساب والبيانات",
+    "en": "Delete your account and data",
+    "fr": "Supprimer votre compte et vos données"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "كيف تحذف حسابك في لعبة WarheX التي تطورها WHSTO.",
+    "en": "How to delete your account in the WarheX game, developed by WHSTO.",
+    "fr": "Comment supprimer votre compte du jeu WarheX, développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من داخل اللعبة</h2><ol><li>افتح «الملف»، ثم «الحساب».</li><li>اضغط «حذف الحساب».</li><li>أدخل كلمة سرك وأكّد. يُحذف الحساب فوراً ولا يمكن استرجاعه.</li></ol><h2 id=\"s2\">2. ما الذي يُحذف</h2><ul><li>البريد وكلمة السر والاسم المستعار ورمز اللاعب.</li><li>الذهب والجواهر والعناصر والمستوى والتصنيف وسجل الرصيد.</li><li>قائمة أصدقائك وطلباتك وكل جلسات الدخول.</li></ul><h2 id=\"s3\">3. ما الذي يبقى ومدته</h2><ul><li>سجل المباريات ضد لاعبين آخرين والبلاغات، وفيها اسمك المستعار ورمز اللاعب: حتى 180 يوماً من تاريخها، لمراجعة الغش والإساءة.</li><li>إجراءات فريق اللعبة على الحساب، بالرمز فقط: حتى سنة.</li><li>رقم طلب الحذف وحالته، دون بريدك: سنة.</li><li>بيانات الإعلانات لدى Google تديرها من إعدادات الإعلانات في هاتفك.</li></ul><h2 id=\"s4\">4. إن نسيت كلمة السر</h2><p>اترك حقل كلمة السر فارغاً، ثم أرسل لنا رقم الطلب من البريد نفسه لنتأكد أن الحساب لك. تنتهي الطلبات التي لا تُستكمل بعد 30 يوماً.</p><h2 id=\"s5\">5. إن كنت تلعب ضيفاً</h2><p>لا يوجد لك حساب عندنا. أزل اللعبة من هاتفك فيُحذف تقدمك معها. إن كانت نسخة Google الاحتياطية مفعّلة فاحذفها من إعدادات هاتفك.</p><h2 id=\"s6\">6. مساعدة</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. لا ترسل كلمات سر أو وثائق هوية.</p>",
+    "en": "<h2 id=\"s1\">1. In the game</h2><ol><li>Open Profile, then Account.</li><li>Tap “Delete account”.</li><li>Enter your password and confirm. The account is deleted at once and cannot be restored.</li></ol><h2 id=\"s2\">2. What is deleted</h2><ul><li>E-mail, password, nickname and player ID.</li><li>Gold, gems, items, level, rating and balance history.</li><li>Your friends list, requests and every signed-in session.</li></ul><h2 id=\"s3\">3. What remains, and for how long</h2><ul><li>Records of matches against other players and reports, with your nickname and player ID: up to 180 days from their date, to review cheating and abuse.</li><li>Actions by the game’s team on the account, by player ID only: up to one year.</li><li>The deletion request number and its status, without your e-mail: one year.</li><li>Ad data held by Google is managed from your phone’s ads settings.</li></ul><h2 id=\"s4\">4. If you forgot the password</h2><p>Leave the password empty, then send us the request number from the same e-mail address so we can check that the account is yours. Requests that are not completed end after 30 days.</p><h2 id=\"s5\">5. If you play as a guest</h2><p>You have no account with us. Uninstall the game and your progress goes with it. If Google’s backup is on, delete it in your phone settings.</p><h2 id=\"s6\">6. Help</h2><p>Write to <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. Do not send passwords or identity documents.</p>",
+    "fr": "<h2 id=\"s1\">1. Dans le jeu</h2><ol><li>Ouvrez Profil (Profile), puis Compte (Account).</li><li>Appuyez sur « Delete account ».</li><li>Saisissez votre mot de passe et confirmez. Le compte est supprimé aussitôt, sans retour possible.</li></ol><h2 id=\"s2\">2. Ce qui est supprimé</h2><ul><li>E-mail, mot de passe, pseudo et code joueur.</li><li>Or, gemmes, objets, niveau, classement et historique du solde.</li><li>Votre liste d’amis, vos demandes et toutes les sessions ouvertes.</li></ul><h2 id=\"s3\">3. Ce qui reste, et combien de temps</h2><ul><li>Les parties contre d’autres joueurs et les signalements, avec votre pseudo et votre code joueur : jusqu’à 180 jours après leur date, pour contrôler la triche et les abus.</li><li>Les actions de l’équipe sur le compte, avec le code joueur seulement : jusqu’à un an.</li><li>Le numéro de la demande de suppression et son état, sans votre e-mail : un an.</li><li>Les données publicitaires détenues par Google se gèrent dans les réglages des annonces de votre téléphone.</li></ul><h2 id=\"s4\">4. Mot de passe oublié</h2><p>Laissez le mot de passe vide, puis envoyez-nous le numéro de la demande depuis la même adresse e-mail pour prouver que le compte est le vôtre. Les demandes non terminées expirent après 30 jours.</p><h2 id=\"s5\">5. Si vous jouez en invité</h2><p>Vous n’avez pas de compte chez nous. Désinstallez le jeu et votre progression disparaît avec lui. Si la sauvegarde Google est activée, supprimez-la dans les réglages du téléphone.</p><h2 id=\"s6\">6. Aide</h2><p>Écrivez à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. N’envoyez ni mot de passe ni pièce d’identité.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف حساب WarheX والبيانات",
+     "en": "Delete your WarheX account and data",
+     "fr": "Supprimer votre compte et vos données WarheX"
+    },
+    "description": {
+     "ar": "احذف حسابك في لعبة WarheX من هنا أو من داخل اللعبة.",
+     "en": "Delete your WarheX account here or in the game.",
+     "fr": "Supprimez votre compte WarheX ici ou dans le jeu."
     }
    }
   }
