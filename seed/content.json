@@ -2239,6 +2239,265 @@
     }
    },
    "shots_wide": true
+  },
+  {
+   "id": "whsto-tiles",
+   "slug": "whsto-tiles",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "WHSTO TILES",
+   "tagline": {
+    "ar": "المس المربعات على إيقاع الموسيقى",
+    "en": "Tap the tiles to the beat",
+    "fr": "Touchez les tuiles en rythme"
+   },
+   "sub": {
+    "ar": "موسيقى · إيقاع · تحدٍّ",
+    "en": "Music · Rhythm · Challenge",
+    "fr": "Musique · Rythme · Défi"
+   },
+   "description": {
+    "ar": "لعبة موسيقية لهواتف Android: مربعات تنزل مع النغم، وأنت تلمسها في وقتها. 69 أغنية بين ألحان أصلية وكلاسيكيات عالمية، ومراحل تزداد صعوبة كلما تقدمت. تعمل دون إنترنت ودون حساب.",
+    "en": "A music game for Android: tiles fall with the notes and you tap them on time. 69 songs, from original tunes to world classics, with stages that get harder as you go. It works offline and needs no account.",
+    "fr": "Un jeu musical pour Android : les tuiles tombent avec les notes et vous les touchez au bon moment. 69 morceaux, entre compositions originales et grands classiques, et des niveaux de plus en plus difficiles. Il fonctionne hors ligne et sans compte."
+   },
+   "bullets": [
+    {
+     "ar": "69 أغنية و540 مستوى",
+     "en": "69 songs and 540 levels",
+     "fr": "69 morceaux et 540 niveaux"
+    },
+    {
+     "ar": "تحدٍّ يومي وترتيب عالمي",
+     "en": "Daily challenge and world ranking",
+     "fr": "Défi du jour et classement mondial"
+    },
+    {
+     "ar": "تعمل دون إنترنت",
+     "en": "Plays offline",
+     "fr": "Jouable hors ligne"
+    }
+   ],
+   "category": {
+    "ar": "لعبة موسيقية",
+    "en": "Music game",
+    "fr": "Jeu musical"
+   },
+   "theme": {
+    "c1": "#7029d9",
+    "c2": "#2f86ff"
+   },
+   "platforms": [
+    "android"
+   ],
+   "website_url": "",
+   "version": "",
+   "status": {
+    "ar": "نسخة تجريبية",
+    "en": "Test version",
+    "fr": "Version de test"
+   },
+   "icon": "/assets/img/tiles-icon.webp",
+   "poster": "/assets/img/tiles-poster.webp",
+   "card_image": "/assets/img/tiles-poster.webp",
+   "og_image": "/assets/img/tiles-og.jpg",
+   "screenshots": [
+    "/assets/img/tiles-home-ar.webp",
+    "/assets/img/tiles-play-ar.webp",
+    "/assets/img/tiles-stage-ar.webp",
+    "/assets/img/tiles-songs-ar.webp",
+    "/assets/img/tiles-tour-ar.webp",
+    "/assets/img/tiles-shop-ar.webp",
+    "/assets/img/tiles-duel-ar.webp",
+    "/assets/img/tiles-results-ar.webp"
+   ],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 9,
+   "card_class": "def",
+   "features": [
+    {
+     "icon": "🎵",
+     "title": {
+      "ar": "69 أغنية",
+      "en": "69 songs",
+      "fr": "69 morceaux"
+     },
+     "desc": {
+      "ar": "ألحان أصلية وراي وبحر وصحراء، وبيتهوفن وموزارت وتشايكوفسكي بتوزيع جديد.",
+      "en": "Original tunes, raï and desert beats, plus new arrangements of Beethoven, Mozart and Tchaikovsky.",
+      "fr": "Compositions originales, raï et rythmes du désert, et de nouveaux arrangements de Beethoven, Mozart et Tchaïkovski."
+     }
+    },
+    {
+     "icon": "🗺️",
+     "title": {
+      "ar": "540 مستوى في 27 مدينة",
+      "en": "540 levels in 27 cities",
+      "fr": "540 niveaux dans 27 villes"
+     },
+     "desc": {
+      "ar": "أربع صعوبات من المبتدئ إلى الاحتراف، وكل جولة تتسارع حتى 5 نجوم.",
+      "en": "Four difficulties from beginner to expert, and every round speeds up until you reach 5 stars.",
+      "fr": "Quatre difficultés, de débutant à expert, et chaque partie accélère jusqu’à 5 étoiles."
+     }
+    },
+    {
+     "icon": "🏆",
+     "title": {
+      "ar": "ترتيب عالمي",
+      "en": "World ranking",
+      "fr": "Classement mondial"
+     },
+     "desc": {
+      "ar": "قارن نتيجتك بالعالم أو ببلدك أو بأصدقائك. يحتاج الترتيب إلى حساب ضيف اختياري.",
+      "en": "Compare your score with the world, your country or your friends. Ranking needs an optional guest account.",
+      "fr": "Comparez votre score au monde, à votre pays ou à vos amis. Le classement demande un compte invité facultatif."
+     }
+    },
+    {
+     "icon": "📅",
+     "title": {
+      "ar": "تحديات متجددة",
+      "en": "Fresh challenges",
+      "fr": "Défis renouvelés"
+     },
+     "desc": {
+      "ar": "تحدٍّ كل يوم وكل أسبوع، ومهرجان وماراثون ومهام وهدايا.",
+      "en": "A new challenge every day and every week, with festivals, marathons, missions and gifts.",
+      "fr": "Un défi chaque jour et chaque semaine, des festivals, des marathons, des missions et des cadeaux."
+     }
+    },
+    {
+     "icon": "🎨",
+     "title": {
+      "ar": "32 مسرحاً و11 شكلاً للمربعات",
+      "en": "32 stages, 11 tile styles",
+      "fr": "32 scènes, 11 styles de tuiles"
+     },
+     "desc": {
+      "ar": "مسارح مرسومة من القصبة إلى القمر، وأشكال للمربعات تفتحها بعملات اللعبة.",
+      "en": "Painted stages from the Casbah to the moon, and tile styles you unlock with game coins.",
+      "fr": "Des scènes peintes, de la Casbah à la Lune, et des styles de tuiles à débloquer avec les pièces du jeu."
+     }
+    },
+    {
+     "icon": "🌍",
+     "title": {
+      "ar": "ثلاث لغات",
+      "en": "Three languages",
+      "fr": "Trois langues"
+     },
+     "desc": {
+      "ar": "العربية والإنجليزية والفرنسية، مع ضبط سرعة المربعات وتوقيت الصوت.",
+      "en": "Arabic, English and French, with adjustable tile speed and audio timing.",
+      "fr": "Arabe, anglais et français, avec réglage de la vitesse des tuiles et de la synchronisation du son."
+     }
+    }
+   ],
+   "captions": [
+    {
+     "ar": "الشاشة الرئيسية",
+     "en": "Home screen",
+     "fr": "Écran d’accueil"
+    },
+    {
+     "ar": "أثناء العزف",
+     "en": "Playing a song",
+     "fr": "En pleine partie"
+    },
+    {
+     "ar": "مسرح الفضاء",
+     "en": "The space stage",
+     "fr": "La scène de l’espace"
+    },
+    {
+     "ar": "مكتبة الأغاني",
+     "en": "Song library",
+     "fr": "Bibliothèque de morceaux"
+    },
+    {
+     "ar": "خريطة الجولة",
+     "en": "The tour map",
+     "fr": "La carte de la tournée"
+    },
+    {
+     "ar": "متجر المسارح",
+     "en": "Stage shop",
+     "fr": "Boutique de scènes"
+    },
+    {
+     "ar": "مبارزة ضد الحاسوب",
+     "en": "Duel against the computer",
+     "fr": "Duel contre l’ordinateur"
+    },
+    {
+     "ar": "نتيجة الجولة",
+     "en": "Round results",
+     "fr": "Résultats de la partie"
+    }
+   ],
+   "lang_screenshots": {
+    "en": [
+     "/assets/img/tiles-home-en.webp",
+     "/assets/img/tiles-play-en.webp",
+     "/assets/img/tiles-stage-en.webp",
+     "/assets/img/tiles-songs-en.webp",
+     "/assets/img/tiles-tour-en.webp",
+     "/assets/img/tiles-shop-en.webp",
+     "/assets/img/tiles-duel-en.webp",
+     "/assets/img/tiles-results-en.webp"
+    ],
+    "fr": [
+     "/assets/img/tiles-home-fr.webp",
+     "/assets/img/tiles-play-fr.webp",
+     "/assets/img/tiles-stage-fr.webp",
+     "/assets/img/tiles-songs-fr.webp",
+     "/assets/img/tiles-tour-fr.webp",
+     "/assets/img/tiles-shop-fr.webp",
+     "/assets/img/tiles-duel-fr.webp",
+     "/assets/img/tiles-results-fr.webp"
+    ]
+   },
+   "trust": [
+    {
+     "ar": "العب دون حساب ودون إنترنت، ولا نطلب بريدك أو رقم هاتفك.",
+     "en": "Play without an account or a connection. We do not ask for your e-mail or phone number.",
+     "fr": "Jouez sans compte ni connexion. Nous ne demandons ni votre e-mail ni votre numéro."
+    },
+    {
+     "ar": "حساب الضيف اختياري، وتحذفه مع بياناته من داخل اللعبة في أي وقت.",
+     "en": "The guest account is optional, and you can delete it with its data inside the game at any time.",
+     "fr": "Le compte invité est facultatif et se supprime avec ses données depuis le jeu, à tout moment."
+    },
+    {
+     "ar": "لا شراء بمال حقيقي في هذا الإصدار، ومشاهدة إعلان المكافأة اختيارك.",
+     "en": "This version has no real-money purchases, and watching a reward ad is your choice.",
+     "fr": "Aucun achat réel dans cette version, et regarder une publicité récompensée reste votre choix."
+    }
+   ],
+   "note": {
+    "ar": "اللعبة لمن عمره 13 سنة فأكثر. الصور من اللعبة نفسها. قد تتغير المزايا قبل الإطلاق.",
+    "en": "For ages 13 and up. The pictures are from the game itself. Features may change before launch.",
+    "fr": "À partir de 13 ans. Les images proviennent du jeu. Les fonctionnalités peuvent évoluer avant le lancement."
+   },
+   "seo": {
+    "title": {
+     "ar": "WHSTO TILES | لعبة المربعات الموسيقية",
+     "en": "WHSTO TILES | Music tiles game",
+     "fr": "WHSTO TILES | Jeu de tuiles musicales"
+    },
+    "description": {
+     "ar": "لعبة مربعات موسيقية لهواتف Android: 69 أغنية و540 مستوى وتحدٍّ يومي وترتيب عالمي. تعمل دون إنترنت ودون حساب.",
+     "en": "A music tiles game for Android: 69 songs, 540 levels, a daily challenge and a world ranking. Works offline and without an account.",
+     "fr": "Un jeu de tuiles musicales pour Android : 69 morceaux, 540 niveaux, un défi du jour et un classement mondial. Hors ligne et sans compte."
+    }
+   }
   }
  ],
  "buttons": [
@@ -3069,6 +3328,111 @@
      "ar": "خطوات حذف بياناتك من لعبة WHSTO Adventure فوراً.",
      "en": "Steps to delete your WHSTO Adventure data immediately.",
      "fr": "Les étapes pour supprimer immédiatement vos données WHSTO Adventure."
+    }
+   }
+  },
+  "whsto-tiles:privacy": {
+   "id": "whsto-tiles:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة WHSTO TILES (com.whsto.tiles) التي تطورها WHSTO.",
+    "en": "Applies to the WHSTO TILES game (com.whsto.tiles), developed by WHSTO.",
+    "fr": "S’applique au jeu WHSTO TILES (com.whsto.tiles), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. اللعب دون حساب</h2><p>تعمل اللعبة كاملة دون حساب. اسمك في اللعبة وتقدمك ونتائجك وعملاتك وإعداداتك تُحفظ على هاتفك. قد يشملها النسخ الاحتياطي من Google إذا كان مفعّلاً في هاتفك. لا نطلب اسمك الحقيقي أو بريدك أو رقم هاتفك أو موقعك.</p><h2 id=\"s2\">2. حساب الضيف الاختياري</h2><p>إذا أنشأت حساب ضيف للترتيب والأصدقاء، نحفظ على خادمنا:</p><ul><li>رقم حساب عشوائي ورمز صداقة.</li><li>الاسم الذي كتبته في اللعبة، والصورة الرمزية، والبلد إذا اخترته.</li><li>نسخة من تقدمك في اللعبة.</li><li>نتائجك في الترتيب، ومنها النقاط والدقة ووقت التسجيل، ووقت بدء كل جولة لكشف الغش.</li><li>قائمة أصدقائك في اللعبة.</li><li>البلاغات التي ترسلها أو تصل عنك.</li></ul><h2 id=\"s3\">3. ما يراه الآخرون</h2><p>يرى اللاعبون في الترتيب اسمك في اللعبة أو رمزك وصورتك الرمزية وبلدك ونتيجتك. لا تكتب اسمك الحقيقي إن لم ترد أن يظهر.</p><h2 id=\"s4\">4. أين تُحفظ البيانات</h2><p>تُحفظ في قاعدة بيانات لدى Supabase في باريس بفرنسا، وتنتقل باتصال مشفّر. يصل الخادم عنوان IP الخاص بك كأي خدمة إنترنت، ويبقى في سجلاته التقنية مدة محدودة. لا نبيع بياناتك.</p><h2 id=\"s5\">5. الإعلانات</h2><p>تعرض اللعبة إعلانات مكافأة من Google AdMob عندما تختار مشاهدتها. قد تجمع Google معرّف الإعلانات وعنوان IP وبيانات عن الجهاز والتفاعل مع الإعلان، وقد يحدث ذلك عند تحميل الإعلان قبل عرضه. انظر <a href=\"https://policies.google.com/technologies/partner-sites\">كيف تستخدم Google البيانات</a>. يمكنك إعادة ضبط معرّف الإعلانات أو حذفه من إعدادات هاتفك.</p><h2 id=\"s6\">6. فريق الإدارة</h2><p>يستطيع فريق WHSTO المخوّل رؤية بيانات حسابات اللعبة لمعالجة البلاغات والغش. تُسجَّل كل عملية يقوم بها.</p><h2 id=\"s7\">7. مدة الحفظ والحذف</h2><p>نحفظ بيانات الحساب حتى تحذفه. تحذفه بنفسك من داخل اللعبة: حسابي ← صفحة الحساب ← «احذف الحساب». انظر <a href=\"/apps/whsto-tiles/delete-account/\">تفاصيل الحذف</a>.</p><h2 id=\"s8\">8. حقوقك</h2><p>يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذفها بمراسلتنا مع رمز صداقتك.</p><h2 id=\"s9\">9. العمر</h2><p>اللعبة ليست موجهة لمن هم دون 13 سنة.</p><h2 id=\"s10\">10. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. إذا تغيرت هذه السياسة ننشر النسخة الجديدة هنا مع تاريخها.</p>",
+    "en": "<h2 id=\"s1\">1. Playing without an account</h2><p>The whole game works without an account. Your in-game name, progress, scores, coins and settings are saved on your phone. Google’s backup may include them if it is on in your phone. We do not ask for your real name, e-mail, phone number or location.</p><h2 id=\"s2\">2. The optional guest account</h2><p>If you create a guest account for ranking and friends, we keep on our server:</p><ul><li>A random account number and a friend code.</li><li>The name you typed in the game, your avatar, and your country if you chose one.</li><li>A copy of your game progress.</li><li>Your ranking results, including score, accuracy and time, and the start time of each round to detect cheating.</li><li>Your list of friends in the game.</li><li>Reports you send or that are made about you.</li></ul><h2 id=\"s3\">3. What others can see</h2><p>Players in the ranking see your in-game name or code, avatar, country and score. Do not type your real name if you do not want it shown.</p><h2 id=\"s4\">4. Where data is kept</h2><p>Data is kept in a database at Supabase in Paris, France, and travels over an encrypted connection. Like any online service, the server receives your IP address, which stays in its technical logs for a limited time. We do not sell your data.</p><h2 id=\"s5\">5. Ads</h2><p>The game shows Google AdMob reward ads when you choose to watch them. Google may collect the advertising ID, IP address, device data and how you interact with the ad, and this can happen when an ad loads, before it is shown. See <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses data</a>. You can reset or delete the advertising ID in your phone’s settings.</p><h2 id=\"s6\">6. Our staff</h2><p>Authorised WHSTO staff can see game account data to handle reports and cheating. Every change they make is logged.</p><h2 id=\"s7\">7. Retention and deletion</h2><p>We keep account data until you delete the account. You can do it yourself in the game: Me → account page → “Delete the account”. See the <a href=\"/apps/whsto-tiles/delete-account/\">deletion details</a>.</p><h2 id=\"s8\">8. Your rights</h2><p>You can ask for a copy of your data, or for it to be corrected or deleted, by writing to us with your friend code.</p><h2 id=\"s9\">9. Age</h2><p>The game is not intended for children under 13.</p><h2 id=\"s10\">10. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. If this policy changes, we publish the new version here with its date.</p>",
+    "fr": "<h2 id=\"s1\">1. Jouer sans compte</h2><p>Tout le jeu fonctionne sans compte. Votre nom dans le jeu, votre progression, vos scores, vos pièces et vos réglages sont enregistrés sur votre téléphone. La sauvegarde Google peut les inclure si elle est activée. Nous ne demandons ni votre vrai nom, ni votre e-mail, ni votre numéro, ni votre position.</p><h2 id=\"s2\">2. Le compte invité facultatif</h2><p>Si vous créez un compte invité pour le classement et les amis, nous conservons sur notre serveur :</p><ul><li>Un numéro de compte aléatoire et un code ami.</li><li>Le nom saisi dans le jeu, votre avatar et votre pays si vous l’avez choisi.</li><li>Une copie de votre progression.</li><li>Vos résultats au classement, dont le score, la précision et l’heure, ainsi que l’heure de début de chaque partie pour détecter la triche.</li><li>Votre liste d’amis dans le jeu.</li><li>Les signalements que vous envoyez ou qui vous concernent.</li></ul><h2 id=\"s3\">3. Ce que voient les autres</h2><p>Les joueurs du classement voient votre nom dans le jeu ou votre code, votre avatar, votre pays et votre score. N’indiquez pas votre vrai nom si vous ne voulez pas qu’il apparaisse.</p><h2 id=\"s4\">4. Où sont les données</h2><p>Les données sont conservées dans une base Supabase à Paris, en France, et transitent par une connexion chiffrée. Comme tout service en ligne, le serveur reçoit votre adresse IP, conservée un temps limité dans ses journaux techniques. Nous ne vendons pas vos données.</p><h2 id=\"s5\">5. Publicités</h2><p>Le jeu affiche des publicités récompensées Google AdMob lorsque vous choisissez de les regarder. Google peut collecter l’identifiant publicitaire, l’adresse IP, des données sur l’appareil et vos interactions avec la publicité, y compris au chargement, avant l’affichage. Voir <a href=\"https://policies.google.com/technologies/partner-sites\">comment Google utilise les données</a>. Vous pouvez réinitialiser ou supprimer l’identifiant publicitaire dans les réglages du téléphone.</p><h2 id=\"s6\">6. Notre équipe</h2><p>L’équipe WHSTO autorisée peut consulter les données des comptes du jeu pour traiter les signalements et la triche. Chaque modification est enregistrée.</p><h2 id=\"s7\">7. Conservation et suppression</h2><p>Nous conservons les données du compte jusqu’à sa suppression. Vous pouvez le supprimer vous-même dans le jeu : Profil → page du compte → « Supprimer le compte ». Voir les <a href=\"/apps/whsto-tiles/delete-account/\">détails de la suppression</a>.</p><h2 id=\"s8\">8. Vos droits</h2><p>Vous pouvez demander une copie de vos données, leur correction ou leur suppression en nous écrivant avec votre code ami.</p><h2 id=\"s9\">9. Âge</h2><p>Le jeu ne s’adresse pas aux enfants de moins de 13 ans.</p><h2 id=\"s10\">10. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>. Si cette politique change, nous publions la nouvelle version ici avec sa date.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة الخصوصية | WHSTO TILES",
+     "en": "Privacy Policy | WHSTO TILES",
+     "fr": "Politique de confidentialité | WHSTO TILES"
+    },
+    "description": {
+     "ar": "ما تحفظه لعبة WHSTO TILES من بيانات، ولماذا، وكيف تحذفها.",
+     "en": "What data the WHSTO TILES game keeps, why, and how to delete it.",
+     "fr": "Les données conservées par le jeu WHSTO TILES, pourquoi, et comment les supprimer."
+    }
+   }
+  },
+  "whsto-tiles:terms": {
+   "id": "whsto-tiles:terms",
+   "title": {
+    "ar": "الشروط والأحكام",
+    "en": "Terms of Use",
+    "fr": "Conditions d’utilisation"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة WHSTO TILES (com.whsto.tiles) التي تطورها WHSTO.",
+    "en": "Applies to the WHSTO TILES game (com.whsto.tiles), developed by WHSTO.",
+    "fr": "S’applique au jeu WHSTO TILES (com.whsto.tiles), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من يمكنه اللعب</h2><p>اللعبة لمن عمره 13 سنة فأكثر.</p><h2 id=\"s2\">2. استخدامك للعبة</h2><p>نمنحك استخداماً شخصياً غير تجاري للعبة. لا تبع اللعبة أو تعد نشرها باسمك، ولا تستخرج موسيقاها أو رسوماتها لنشرها، ولا تعطّل خادمها أو تتجاوز حمايته. المكوّنات مفتوحة المصدر تبقى تحت تراخيصها.</p><h2 id=\"s3\">3. الترتيب واللعب النظيف</h2><ul><li>لا تستخدم برامج أو تعديلات تعزف بدلاً منك أو تغيّر نتيجتك.</li><li>اختر اسماً لا يسيء إلى أحد ولا ينتحل شخصية غيرك.</li></ul><p>يمكن للاعبين الإبلاغ عن الأسماء المسيئة والغش. قد نحذف اسماً أو نتيجة، أو نستبعد حساباً من الترتيب، أو نحذف الحساب عند المخالفة. إذا رأيت أن ذلك خطأ فراسلنا.</p><h2 id=\"s4\">4. التحديات والجوائز</h2><p>لكل تحدٍّ يومي أو أسبوعي موعد نهاية يظهر في اللعبة. تُحسب أفضل نتيجة سُجلت قبل انتهائه أثناء الاتصال بالإنترنت. الجوائز افتراضية داخل اللعبة فقط.</p><h2 id=\"s5\">5. العملات والإعلانات</h2><p>عملات اللعبة وعناصرها افتراضية، وليست لها قيمة مالية، ولا تُستبدل بمال ولا تُنقل. لا يوجد شراء بمال حقيقي في هذا الإصدار، وإن أُضيف لاحقاً فسيكون عبر Google Play ووفق سياسته. مشاهدة إعلان المكافأة اختيارية.</p><h2 id=\"s6\">6. الحساب والتقدم</h2><p>حساب الضيف مرتبط بهاتفك. إذا أزلت اللعبة أو سجلت الخروج أو فقدت الهاتف فقد لا نستطيع إعادته إليك.</p><h2 id=\"s7\">7. توفر الخدمة</h2><p>نقدّم اللعبة كما هي ونعمل على تحسينها، وقد تتغير مزاياها أو يتوقف الترتيب مؤقتاً. لا يحدّ هذا البند من حقوقك التي يضمنها القانون.</p><h2 id=\"s8\">8. الخصوصية وتعديل الشروط</h2><p>توضح <a href=\"/apps/whsto-tiles/privacy/\">سياسة الخصوصية</a> كيف نتعامل مع البيانات. إذا عدّلنا هذه الشروط ننشر النسخة الجديدة هنا مع تاريخها.</p><h2 id=\"s9\">9. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Who can play</h2><p>The game is for ages 13 and up.</p><h2 id=\"s2\">2. Using the game</h2><p>We grant you personal, non-commercial use of the game. Do not sell it or republish it as yours, do not extract its music or artwork to publish them, and do not disrupt its server or bypass its protection. Open-source components stay under their own licences.</p><h2 id=\"s3\">3. Ranking and fair play</h2><ul><li>Do not use software or modifications that play for you or change your score.</li><li>Choose a name that does not insult anyone or impersonate someone else.</li></ul><p>Players can report offensive names and cheating. We may remove a name or a score, exclude an account from the ranking, or delete it if these rules are broken. If you think we made a mistake, write to us.</p><h2 id=\"s4\">4. Challenges and prizes</h2><p>Each daily or weekly challenge has an end time shown in the game. Your best score recorded online before it ends counts. Prizes are virtual and exist only in the game.</p><h2 id=\"s5\">5. Coins and ads</h2><p>Game coins and items are virtual, have no monetary value, and cannot be exchanged for money or transferred. This version has no real-money purchases. If they are added later, they will go through Google Play under its policy. Watching a reward ad is optional.</p><h2 id=\"s6\">6. Account and progress</h2><p>A guest account is tied to your phone. If you remove the game, sign out or lose the phone, we may not be able to give it back to you.</p><h2 id=\"s7\">7. Availability</h2><p>We provide the game as it is and keep improving it. Features may change and the ranking may stop temporarily. This does not limit the rights the law gives you.</p><h2 id=\"s8\">8. Privacy and changes</h2><p>The <a href=\"/apps/whsto-tiles/privacy/\">privacy policy</a> explains how we handle data. If we change these terms, we publish the new version here with its date.</p><h2 id=\"s9\">9. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Qui peut jouer</h2><p>Le jeu est destiné aux personnes de 13 ans et plus.</p><h2 id=\"s2\">2. Utilisation du jeu</h2><p>Nous vous accordons un usage personnel et non commercial du jeu. Ne le vendez pas, ne le republiez pas à votre nom, n’en extrayez pas la musique ou les images pour les publier, et ne perturbez pas son serveur ni sa protection. Les composants open source restent sous leurs licences.</p><h2 id=\"s3\">3. Classement et jeu loyal</h2><ul><li>N’utilisez pas de logiciel ou de modification qui joue à votre place ou change votre score.</li><li>Choisissez un nom qui n’insulte personne et n’usurpe aucune identité.</li></ul><p>Les joueurs peuvent signaler les noms offensants et la triche. En cas d’infraction, nous pouvons retirer un nom ou un score, exclure un compte du classement ou le supprimer. Si vous pensez que c’est une erreur, écrivez-nous.</p><h2 id=\"s4\">4. Défis et récompenses</h2><p>Chaque défi quotidien ou hebdomadaire a une heure de fin affichée dans le jeu. Votre meilleur score enregistré en ligne avant la fin est retenu. Les récompenses sont virtuelles et n’existent que dans le jeu.</p><h2 id=\"s5\">5. Pièces et publicités</h2><p>Les pièces et objets du jeu sont virtuels, sans valeur monétaire, non échangeables contre de l’argent et non transférables. Cette version ne propose aucun achat réel. S’il y en a plus tard, ils passeront par Google Play selon ses règles. Regarder une publicité récompensée est facultatif.</p><h2 id=\"s6\">6. Compte et progression</h2><p>Le compte invité est lié à votre téléphone. Si vous désinstallez le jeu, vous déconnectez ou perdez le téléphone, nous ne pourrons peut-être pas vous le rendre.</p><h2 id=\"s7\">7. Disponibilité</h2><p>Nous fournissons le jeu tel quel et continuons de l’améliorer. Des fonctionnalités peuvent changer et le classement peut s’interrompre temporairement. Cela ne limite pas vos droits légaux.</p><h2 id=\"s8\">8. Confidentialité et modifications</h2><p>La <a href=\"/apps/whsto-tiles/privacy/\">politique de confidentialité</a> explique le traitement des données. Si nous modifions ces conditions, nous publions la nouvelle version ici avec sa date.</p><h2 id=\"s9\">9. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "الشروط والأحكام | WHSTO TILES",
+     "en": "Terms of Use | WHSTO TILES",
+     "fr": "Conditions d’utilisation | WHSTO TILES"
+    },
+    "description": {
+     "ar": "شروط استخدام لعبة WHSTO TILES وقواعد الترتيب واللعب النظيف.",
+     "en": "Terms for using the WHSTO TILES game, with its ranking and fair play rules.",
+     "fr": "Conditions du jeu WHSTO TILES, avec les règles du classement et du jeu loyal."
+    }
+   }
+  },
+  "whsto-tiles:delete-account": {
+   "id": "whsto-tiles:delete-account",
+   "title": {
+    "ar": "حذف الحساب والبيانات",
+    "en": "Delete your account and data",
+    "fr": "Supprimer votre compte et vos données"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة WHSTO TILES (com.whsto.tiles) التي تطورها WHSTO.",
+    "en": "Applies to the WHSTO TILES game (com.whsto.tiles), developed by WHSTO.",
+    "fr": "S’applique au jeu WHSTO TILES (com.whsto.tiles), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من داخل اللعبة</h2><ol><li>افتح «حسابي» وأنت متصل بالإنترنت.</li><li>افتح صفحة حسابك.</li><li>اضغط «احذف الحساب» أسفل الصفحة ثم أكّد.</li></ol><p>يُحذف الحساب من الخادم فوراً، ولا يمكن التراجع.</p><h2 id=\"s2\">2. دون فتح اللعبة</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a> بعنوان «حذف حساب WHSTO TILES»، واكتب رمز صداقتك واسمك في اللعبة. قد نطلب معلومة من اللعبة للتأكد أن الحساب لك. نحذفه خلال 30 يوماً ونؤكد لك ذلك. لا ترسل كلمات مرور أو وثائق هوية.</p><h2 id=\"s3\">3. ما يُحذف</h2><p>رقم الحساب ورمز الصداقة والاسم والصورة الرمزية والبلد والتقدم المحفوظ على الخادم والنتائج في الترتيب والأصدقاء والبلاغات.</p><h2 id=\"s4\">4. ما قد يبقى</h2><ul><li>إذا اتخذ فريقنا إجراءً على الحساب، يبقى في سجل العمليات نوع الإجراء ووقته وسببه ورقم الحساب المحذوف ورمزه، دون الاسم.</li><li>سجلات الخادم التقنية والنسخ الاحتياطية مدة محدودة ثم تُحذف تلقائياً.</li></ul><h2 id=\"s5\">5. البيانات على هاتفك</h2><p>حذف الحساب لا يحذف تقدمك المحفوظ على الهاتف، فتستطيع متابعة اللعب دون حساب. لحذفه أزل اللعبة من هاتفك، أو امسح بياناتها من إعدادات التطبيقات.</p><h2 id=\"s6\">6. بيانات الإعلانات</h2><p>بيانات الإعلانات لدى Google تديرها من إعدادات الإعلانات في هاتفك.</p>",
+    "en": "<h2 id=\"s1\">1. In the game</h2><ol><li>Open “Me” while connected to the internet.</li><li>Open your account page.</li><li>Tap “Delete the account” at the bottom, then confirm.</li></ol><p>The account is deleted from the server immediately and cannot be restored.</p><h2 id=\"s2\">2. Without the game</h2><p>Write to <a href=\"{{contact.email_link}}\">{{contact.email}}</a> with the subject “Delete my WHSTO TILES account”, giving your friend code and in-game name. We may ask for a detail from the game to make sure the account is yours. We delete it within 30 days and confirm it to you. Do not send passwords or identity documents.</p><h2 id=\"s3\">3. What is deleted</h2><p>The account number, friend code, name, avatar, country, progress saved on the server, ranking results, friends and reports.</p><h2 id=\"s4\">4. What may remain</h2><ul><li>If our staff acted on the account, the action log keeps the type of action, its time and reason, and the deleted account’s number and code, without the name.</li><li>Technical server logs and backups, for a limited time, after which they are removed automatically.</li></ul><h2 id=\"s5\">5. Data on your phone</h2><p>Deleting the account does not delete the progress saved on your phone, so you can keep playing without an account. To delete it, uninstall the game or clear its data in your phone’s app settings.</p><h2 id=\"s6\">6. Ad data</h2><p>You manage ad data held by Google in your phone’s ad settings.</p>",
+    "fr": "<h2 id=\"s1\">1. Dans le jeu</h2><ol><li>Ouvrez « Profil » en étant connecté à Internet.</li><li>Ouvrez la page de votre compte.</li><li>Appuyez sur « Supprimer le compte » en bas, puis confirmez.</li></ol><p>Le compte est supprimé du serveur immédiatement et ne peut pas être restauré.</p><h2 id=\"s2\">2. Sans le jeu</h2><p>Écrivez à <a href=\"{{contact.email_link}}\">{{contact.email}}</a> avec l’objet « Supprimer mon compte WHSTO TILES », en indiquant votre code ami et votre nom dans le jeu. Nous pouvons demander un détail du jeu pour vérifier que le compte est le vôtre. Nous le supprimons sous 30 jours et vous le confirmons. N’envoyez ni mot de passe ni pièce d’identité.</p><h2 id=\"s3\">3. Ce qui est supprimé</h2><p>Le numéro de compte, le code ami, le nom, l’avatar, le pays, la progression enregistrée sur le serveur, les résultats au classement, les amis et les signalements.</p><h2 id=\"s4\">4. Ce qui peut rester</h2><ul><li>Si notre équipe est intervenue sur le compte, le journal conserve le type d’action, son heure, son motif, ainsi que le numéro et le code du compte supprimé, sans le nom.</li><li>Les journaux techniques et les sauvegardes du serveur, pour une durée limitée, puis ils sont effacés automatiquement.</li></ul><h2 id=\"s5\">5. Données sur votre téléphone</h2><p>Supprimer le compte n’efface pas la progression enregistrée sur votre téléphone : vous pouvez continuer sans compte. Pour l’effacer, désinstallez le jeu ou videz ses données dans les réglages des applications.</p><h2 id=\"s6\">6. Données publicitaires</h2><p>Vous gérez les données publicitaires détenues par Google dans les réglages de votre téléphone.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف الحساب والبيانات | WHSTO TILES",
+     "en": "Delete your account and data | WHSTO TILES",
+     "fr": "Supprimer votre compte et vos données | WHSTO TILES"
+    },
+    "description": {
+     "ar": "كيف تحذف حسابك في لعبة WHSTO TILES وبياناته، من داخل اللعبة أو بالبريد.",
+     "en": "How to delete your WHSTO TILES account and its data, in the game or by e-mail.",
+     "fr": "Comment supprimer votre compte WHSTO TILES et ses données, dans le jeu ou par e-mail."
     }
    }
   }
