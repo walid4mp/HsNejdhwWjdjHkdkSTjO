@@ -2394,7 +2394,7 @@
     "android"
    ],
    "website_url": "",
-   "version": "",
+   "version": "0.10.1",
    "status": {
     "ar": "نسخة تجريبية",
     "en": "Test version",
@@ -2416,7 +2416,7 @@
    ],
    "video": "",
    "video_poster": "",
-   "apk_url": "",
+   "apk_url": "https://github.com/walid4mp/WHSTO-TILES/releases/download/v0.10.1/whsto-tiles-0.10.1-test.apk",
    "play_url": "",
    "show_download": true,
    "show": true,
@@ -2585,9 +2585,9 @@
     }
    ],
    "note": {
-    "ar": "اللعبة لمن عمره 13 سنة فأكثر. الصور من اللعبة نفسها. قد تتغير المزايا قبل الإطلاق.",
-    "en": "For ages 13 and up. The pictures are from the game itself. Features may change before launch.",
-    "fr": "À partir de 13 ans. Les images proviennent du jeu. Les fonctionnalités peuvent évoluer avant le lancement."
+    "ar": "نسخة APK تجريبية بحجم 151 ميغابايت، وإعلاناتها تجريبية. قد يطلب هاتفك السماح بالتثبيت من المتصفح. اللعبة لمن عمره 13 سنة فأكثر. الصور من اللعبة نفسها. قد تتغير المزايا قبل الإطلاق.",
+    "en": "The APK is a 151 MB test version with test ads. Your phone may ask you to allow installs from your browser. For ages 13 and up. The pictures are from the game itself. Features may change before launch.",
+    "fr": "L’APK est une version de test de 151 Mo, avec des publicités de test. Votre téléphone peut demander d’autoriser l’installation depuis le navigateur. À partir de 13 ans. Les images proviennent du jeu. Les fonctionnalités peuvent évoluer avant le lancement."
    },
    "seo": {
     "title": {

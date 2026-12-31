@@ -23,3 +23,9 @@ test('WHSTO TILES: eight real pictures per language, and no store link before on
   assert.equal(app.captions.length, 8); for (const f of [app.icon, app.poster, app.og_image]) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
   for (const [lang, dir] of LANGS) { const h = read(dir, ''), shots = app.lang_screenshots[lang] || app.screenshots; assert.equal(shots.length, 8); for (const s of shots) assert.ok(fs.existsSync(path.join(ROOT, s)) && h.includes(s), s); if (!app.play_url) assert.ok(!/href="[^"]*play\.google/.test(h)); }
 });
+
+test('WHSTO TILES: the download button points straight at the released APK', () => {
+  const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'seed/content.json'), 'utf8')).apps.find(a => a.id === 'whsto-tiles');
+  assert.ok(app.apk_url.startsWith('https://github.com/walid4mp/WHSTO-TILES/releases/download/v' + app.version + '/'));
+  for (const [, dir] of LANGS) { const h = read(dir, ''); assert.ok(h.includes(`href="${app.apk_url}"`) && !h.includes('/dl/'), dir); }
+});
