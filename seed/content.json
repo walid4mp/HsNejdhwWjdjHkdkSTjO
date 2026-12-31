@@ -3,7 +3,7 @@
  "site": {
   "stats": [
    {
-    "n": "7",
+    "n": "9",
     "ar": "تطبيقات مبتكرة",
     "en": "Innovative apps",
     "fr": "Applications innovantes"
@@ -2001,6 +2001,244 @@
      "fr": "Produits de la boutique"
     }
    ]
+  },
+  {
+   "id": "whsto-adventure",
+   "slug": "whsto-adventure",
+   "url_mode": "apps",
+   "old_slugs": [],
+   "name": "WHSTO Adventure",
+   "tagline": {
+    "ar": "قاتل الوحوش في 16 عالماً، وارقص مع أصدقائك",
+    "en": "Fight monsters across 16 worlds, and dance with friends",
+    "fr": "Affrontez des monstres dans 16 mondes et dansez avec vos amis"
+   },
+   "sub": {
+    "ar": "مغامرة · معارك · أصدقاء",
+    "en": "Adventure · Battles · Friends",
+    "fr": "Aventure · Combats · Amis"
+   },
+   "description": {
+    "ar": "لعبة مغامرات وقتال لهواتف Android، بمناظر مصممة ثلاثية الأبعاد: غابات وصحارى وبراكين وأعماق بحر ومحطة على القمر. المغامرة تعمل دون إنترنت ودون حساب.",
+    "en": "An action adventure for Android with rendered 3D landscapes: forests, deserts, volcanoes, the deep sea and a base on the moon. The adventure works offline and needs no account.",
+    "fr": "Un jeu d’action et d’aventure pour Android aux décors rendus en 3D : forêts, déserts, volcans, fonds marins et base lunaire. L’aventure fonctionne hors ligne et sans compte."
+   },
+   "bullets": [
+    {
+     "ar": "16 عالماً و46 مرحلة",
+     "en": "16 worlds and 46 stages",
+     "fr": "16 mondes et 46 niveaux"
+    },
+    {
+     "ar": "غرف خاصة مع الأصدقاء",
+     "en": "Private rooms with friends",
+     "fr": "Salons privés entre amis"
+    },
+    {
+     "ar": "المغامرة دون إنترنت",
+     "en": "Offline adventure",
+     "fr": "Aventure hors ligne"
+    }
+   ],
+   "category": {
+    "ar": "لعبة مغامرات",
+    "en": "Adventure game",
+    "fr": "Jeu d’aventure"
+   },
+   "theme": {
+    "c1": "#6a3df0",
+    "c2": "#ffb21a"
+   },
+   "platforms": [
+    "android"
+   ],
+   "website_url": "",
+   "version": "",
+   "status": {
+    "ar": "قريباً",
+    "en": "Coming soon",
+    "fr": "Bientôt disponible"
+   },
+   "icon": "/assets/img/adventure-icon.webp",
+   "poster": "/assets/img/adventure-poster.webp",
+   "card_image": "/assets/img/adventure-poster.webp",
+   "og_image": "/assets/img/adventure-og.jpg",
+   "screenshots": [
+    "/assets/img/adventure-sea.webp",
+    "/assets/img/adventure-worlds.webp",
+    "/assets/img/adventure-space.webp",
+    "/assets/img/adventure-candy.webp",
+    "/assets/img/adventure-pirate.webp",
+    "/assets/img/adventure-jungle.webp",
+    "/assets/img/adventure-map.webp",
+    "/assets/img/adventure-room.webp"
+   ],
+   "video": "",
+   "video_poster": "",
+   "apk_url": "",
+   "play_url": "",
+   "show_download": true,
+   "show": true,
+   "featured": false,
+   "order": 8,
+   "card_class": "def",
+   "features": [
+    {
+     "icon": "🗺️",
+     "title": {
+      "ar": "16 عالماً",
+      "en": "16 worlds",
+      "fr": "16 mondes"
+     },
+     "desc": {
+      "ar": "46 مرحلة و16 زعيماً، والطريق إليهم مليء بالفخاخ والمتاهات والكهوف.",
+      "en": "46 stages and 16 bosses, with traps, mazes and caves on the way.",
+      "fr": "46 niveaux et 16 boss, avec pièges, labyrinthes et grottes en chemin."
+     }
+    },
+    {
+     "icon": "⚔️",
+     "title": {
+      "ar": "30 سلاحاً و35 وحشاً",
+      "en": "30 weapons, 35 monsters",
+      "fr": "30 armes, 35 monstres"
+     },
+     "desc": {
+      "ar": "سيوف وأقواس وبنادق ليزر وصواريخ، ولكل وحش طريقته في القتال.",
+      "en": "Swords, bows, laser rifles and rockets, against monsters that each fight their own way.",
+      "fr": "Épées, arcs, fusils laser et roquettes, face à des monstres aux attaques variées."
+     }
+    },
+    {
+     "icon": "🧥",
+     "title": {
+      "ar": "4 أبطال و38 زياً",
+      "en": "4 heroes, 38 outfits",
+      "fr": "4 héros, 38 tenues"
+     },
+     "desc": {
+      "ar": "اختر بطلك ومظهره، وخذ معك رفاقاً يقاتلون إلى جانبك.",
+      "en": "Pick your hero and look, and bring companions who fight beside you.",
+      "fr": "Choisissez votre héros et son style, avec des compagnons qui combattent à vos côtés."
+     }
+    },
+    {
+     "icon": "🎉",
+     "title": {
+      "ar": "غرف خاصة",
+      "en": "Private rooms",
+      "fr": "Salons privés"
+     },
+     "desc": {
+      "ar": "حتى 6 أصدقاء برمز سري عبر الإنترنت، أو على نفس الواي فاي، للقاء والرقص.",
+      "en": "Up to 6 friends with a secret code online, or on the same Wi-Fi, to meet and dance.",
+      "fr": "Jusqu’à 6 amis avec un code secret en ligne, ou sur le même Wi-Fi, pour se retrouver et danser."
+     }
+    },
+    {
+     "icon": "💃",
+     "title": {
+      "ar": "رقصات وألعاب مصغرة",
+      "en": "Dances and mini-games",
+      "fr": "Danses et mini-jeux"
+     },
+     "desc": {
+      "ar": "19 رقصة، وسباق ورقص وقفز ومعركة كعك.",
+      "en": "19 dances, plus racing, dancing, jumping and a pie fight.",
+      "fr": "19 danses, une course, un jeu de rythme, un jeu de saut et une bataille de tartes."
+     }
+    },
+    {
+     "icon": "🎯",
+     "title": {
+      "ar": "مهام متجددة",
+      "en": "Fresh missions",
+      "fr": "Missions renouvelées"
+     },
+     "desc": {
+      "ar": "مهام يومية وأسبوعية، وأهداف لكل مرحلة، وحرب موجات لا تنتهي.",
+      "en": "Daily and weekly missions, goals for every stage and endless wave battles.",
+      "fr": "Missions du jour et de la semaine, objectifs par niveau et combats par vagues sans fin."
+     }
+    }
+   ],
+   "captions": [
+    {
+     "ar": "الأخطبوط العملاق",
+     "en": "The giant octopus",
+     "fr": "La pieuvre géante"
+    },
+    {
+     "ar": "بداية الغابة",
+     "en": "The forest begins",
+     "fr": "L’entrée de la forêt"
+    },
+    {
+     "ar": "إمبراطور الفضاء",
+     "en": "The space emperor",
+     "fr": "L’empereur de l’espace"
+    },
+    {
+     "ar": "ملك الكعك",
+     "en": "The cake king",
+     "fr": "Le roi des gâteaux"
+    },
+    {
+     "ar": "القبطان الأسود",
+     "en": "The black captain",
+     "fr": "Le capitaine noir"
+    },
+    {
+     "ar": "صنم المعبد",
+     "en": "The temple idol",
+     "fr": "L’idole du temple"
+    },
+    {
+     "ar": "خريطة العالم",
+     "en": "The world map",
+     "fr": "La carte du monde"
+    },
+    {
+     "ar": "غرفة الأصدقاء",
+     "en": "A room with friends",
+     "fr": "Un salon entre amis"
+    }
+   ],
+   "trust": [
+    {
+     "ar": "لا تطلب اللعبة اسمك الحقيقي أو بريدك أو رقم هاتفك.",
+     "en": "The game never asks for your real name, e-mail or phone number.",
+     "fr": "Le jeu ne demande ni votre vrai nom, ni votre e-mail, ni votre numéro."
+    },
+    {
+     "ar": "تقدمك وصورك محفوظة على هاتفك فقط، وتحذفها بزر واحد.",
+     "en": "Your progress and pictures stay on your phone only, and one button deletes them.",
+     "fr": "Votre progression et vos images restent sur votre téléphone et un seul bouton les supprime."
+    },
+    {
+     "ar": "الغرف برمز سري ودون قائمة عامة، والصوت عبر الإنترنت للبالغين فقط ولا يُسجَّل.",
+     "en": "Rooms need a secret code and are never listed. Online voice is for adults only and is not recorded.",
+     "fr": "Les salons exigent un code secret et ne sont jamais listés. La voix en ligne est réservée aux adultes et n’est pas enregistrée."
+    }
+   ],
+   "note": {
+    "ar": "اللعبة لمن عمره 13 سنة فأكثر. واجهتها بالعربية، والصور من اللعبة نفسها. قد تتغير المزايا قبل الإطلاق.",
+    "en": "For ages 13 and up. The game’s interface is in Arabic, and the pictures are from the game itself. Features may change before launch.",
+    "fr": "À partir de 13 ans. L’interface du jeu est en arabe et les images proviennent du jeu. Les fonctionnalités peuvent évoluer avant le lancement."
+   },
+   "seo": {
+    "title": {
+     "ar": "WHSTO Adventure | لعبة مغامرات وقتال",
+     "en": "WHSTO Adventure | Action adventure game",
+     "fr": "WHSTO Adventure | Jeu d’action et d’aventure"
+    },
+    "description": {
+     "ar": "لعبة مغامرات لهواتف Android: 16 عالماً و46 مرحلة و30 سلاحاً وغرف خاصة مع الأصدقاء. تعمل دون إنترنت ودون حساب.",
+     "en": "An Android adventure game: 16 worlds, 46 stages, 30 weapons and private rooms with friends. Offline and without an account.",
+     "fr": "Un jeu d’aventure Android : 16 mondes, 46 niveaux, 30 armes et des salons privés entre amis. Hors ligne et sans compte."
+    }
+   },
+   "shots_wide": true
   }
  ],
  "buttons": [
@@ -2726,6 +2964,111 @@
      "ar": "كيف تحذف حسابك في WHSTO AI وبياناته، من التطبيق أو بالبريد.",
      "en": "How to delete your WHSTO AI account and its data, in the app or by email.",
      "fr": "Comment supprimer votre compte WHSTO AI et ses données, dans l’application ou par e-mail."
+    }
+   }
+  },
+  "whsto-adventure:privacy": {
+   "id": "whsto-adventure:privacy",
+   "title": {
+    "ar": "سياسة الخصوصية",
+    "en": "Privacy Policy",
+    "fr": "Politique de confidentialité"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "تخص لعبة WHSTO Adventure (com.whsto.adventure) التي تطورها WHSTO.",
+    "en": "Applies to the WHSTO Adventure game (com.whsto.adventure), developed by WHSTO.",
+    "fr": "S’applique au jeu WHSTO Adventure (com.whsto.adventure), développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. ما لا نطلبه</h2><p>لا تطلب اللعبة اسمك الحقيقي أو بريدك أو رقم هاتفك أو كلمة مرور، ولا تنشئ لك حساباً على خادم.</p><h2 id=\"s2\">2. ما يبقى على هاتفك</h2><p>اسمك المستعار وسنة ميلادك وتقدمك وصور اللعبة ورسائلك مع شخصيات اللعبة وتسجيلاتك الصوتية تُحفظ على هاتفك فقط. نستخدم سنة الميلاد لضبط المحتوى والإعلانات المناسبة للعمر.</p><h2 id=\"s3\">3. الغرف مع الأصدقاء</h2><ul><li><b>من في الغرفة</b> يصلهم اسمك المستعار وشكل شخصيتك وحركاتها، وصوتك إذا فتحت المايك.</li><li><b>غرف الواي فاي</b> تنقل ذلك بين الهواتف مباشرة.</li><li><b>غرف الإنترنت</b> تنقله عبر خادمنا المستضاف لدى Render باتصال مشفّر. يصل الخادم أيضاً عنوان IP الخاص بك وما إذا كان عمرك 18 سنة أو أكثر.</li><li><b>الصوت</b> في غرف الإنترنت للبالغين فقط، وينقله الخادم لحظياً دون تسجيل أو حفظ.</li></ul><h2 id=\"s4\">4. البلاغات</h2><p>عند الإبلاغ عن لاعب في غرفة إنترنت يُكتب في سجل الخادم سبب البلاغ ورمز الغرفة والاسمان المستعاران والوقت، ويبقى مدة احتفاظ Render بالسجلات. من يبلّغ عنه شخصان يُمنع عنوانه من الغرف مدة يوم.</p><h2 id=\"s5\">5. المايك</h2><p>لا يعمل إلا عندما تضغط زره، ويمكنك إلغاء الإذن من إعدادات الهاتف.</p><h2 id=\"s6\">6. الإعلانات</h2><p>قد تعرض اللعبة إعلانات من Google AdMob. قد تجمع Google معرّف الإعلانات وعنوان IP وبيانات عن الجهاز والتفاعل مع الإعلان. من هم دون 18 سنة يحصلون على إعلانات غير مخصصة. انظر <a href=\"https://policies.google.com/technologies/partner-sites\">كيف تستخدم Google البيانات</a>.</p><h2 id=\"s7\">7. الحذف</h2><p>من داخل اللعبة: الإعدادات ← الحساب ← «حذف كل بياناتي». إزالة اللعبة من الهاتف تحذفها أيضاً. <a href=\"/apps/whsto-adventure/delete-account/\">تفاصيل الحذف</a>.</p><h2 id=\"s8\">8. العمر</h2><p>اللعبة ليست موجهة لمن هم دون 13 سنة.</p><h2 id=\"s9\">9. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. What we do not ask for</h2><p>The game does not ask for your real name, e-mail, phone number or a password, and creates no account on a server.</p><h2 id=\"s2\">2. Kept on your phone</h2><p>Your nickname, birth year, progress, in-game pictures, messages with game characters and voice notes stay on your phone only. The birth year is used to choose age-appropriate content and ads.</p><h2 id=\"s3\">3. Rooms with friends</h2><ul><li><b>People in the room</b> receive your nickname, your character’s look and moves, and your voice if you turn the microphone on.</li><li><b>Wi-Fi rooms</b> send this directly between phones.</li><li><b>Internet rooms</b> pass it through our server, hosted by Render, over an encrypted connection. The server also receives your IP address and whether you are 18 or older.</li><li><b>Voice</b> in internet rooms is for adults only. The server relays it live and never records or stores it.</li></ul><h2 id=\"s4\">4. Reports</h2><p>Reporting a player in an internet room writes the reason, room code, both nicknames and the time to the server log, kept for as long as Render retains logs. The address of a player reported by two people is kept out of rooms for one day.</p><h2 id=\"s5\">5. Microphone</h2><p>Used only when you press its button. You can withdraw the permission in the phone settings.</p><h2 id=\"s6\">6. Ads</h2><p>The game may show Google AdMob ads. Google may collect the advertising ID, IP address, and device and ad interaction data. Players under 18 receive non-personalized ads. See <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses data</a>.</p><h2 id=\"s7\">7. Deletion</h2><p>In the game: Settings → Account (الحساب) → “Delete all my data” (حذف كل بياناتي). Uninstalling the game also deletes it. <a href=\"/apps/whsto-adventure/delete-account/\">Deletion details</a>.</p><h2 id=\"s8\">8. Age</h2><p>The game is not directed to children under 13.</p><h2 id=\"s9\">9. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Ce que nous ne demandons pas</h2><p>Le jeu ne demande ni votre vrai nom, ni votre e-mail, ni votre numéro, ni mot de passe, et ne crée aucun compte sur un serveur.</p><h2 id=\"s2\">2. Conservé sur votre téléphone</h2><p>Votre pseudo, votre année de naissance, votre progression, les images du jeu, vos messages avec les personnages et vos notes vocales restent uniquement sur votre téléphone. L’année de naissance sert à adapter le contenu et les publicités à l’âge.</p><h2 id=\"s3\">3. Salons entre amis</h2><ul><li><b>Les personnes du salon</b> reçoivent votre pseudo, l’apparence et les mouvements de votre personnage, et votre voix si vous activez le micro.</li><li><b>Les salons Wi-Fi</b> transmettent ces données directement entre téléphones.</li><li><b>Les salons en ligne</b> passent par notre serveur, hébergé par Render, via une connexion chiffrée. Le serveur reçoit aussi votre adresse IP et l’indication que vous avez 18 ans ou plus.</li><li><b>La voix</b> dans les salons en ligne est réservée aux adultes. Le serveur la relaie en direct sans l’enregistrer.</li></ul><h2 id=\"s4\">4. Signalements</h2><p>Signaler un joueur dans un salon en ligne inscrit le motif, le code du salon, les deux pseudos et l’heure dans le journal du serveur, conservé aussi longtemps que Render garde ses journaux. L’adresse d’un joueur signalé par deux personnes est exclue des salons pendant un jour.</p><h2 id=\"s5\">5. Microphone</h2><p>Utilisé uniquement lorsque vous appuyez sur son bouton. Vous pouvez retirer l’autorisation dans les réglages du téléphone.</p><h2 id=\"s6\">6. Publicités</h2><p>Le jeu peut afficher des publicités Google AdMob. Google peut collecter l’identifiant publicitaire, l’adresse IP et des données sur l’appareil et l’interaction avec l’annonce. Les moins de 18 ans reçoivent des publicités non personnalisées. Voir <a href=\"https://policies.google.com/technologies/partner-sites\">comment Google utilise les données</a>.</p><h2 id=\"s7\">7. Suppression</h2><p>Dans le jeu : Réglages → Compte (الحساب) → « Supprimer toutes mes données » (حذف كل بياناتي). Désinstaller le jeu les supprime aussi. <a href=\"/apps/whsto-adventure/delete-account/\">Détails de la suppression</a>.</p><h2 id=\"s8\">8. Âge</h2><p>Le jeu ne s’adresse pas aux enfants de moins de 13 ans.</p><h2 id=\"s9\">9. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "سياسة خصوصية WHSTO Adventure",
+     "en": "WHSTO Adventure Privacy Policy",
+     "fr": "Politique de confidentialité de WHSTO Adventure"
+    },
+    "description": {
+     "ar": "كيف تتعامل لعبة WHSTO Adventure مع بياناتك.",
+     "en": "How the WHSTO Adventure game handles your data.",
+     "fr": "Comment le jeu WHSTO Adventure traite vos données."
+    }
+   }
+  },
+  "whsto-adventure:terms": {
+   "id": "whsto-adventure:terms",
+   "title": {
+    "ar": "الشروط والأحكام",
+    "en": "Terms of Use",
+    "fr": "Conditions d’utilisation"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "باستخدامك لعبة WHSTO Adventure فأنت توافق على هذه الشروط.",
+    "en": "By using the WHSTO Adventure game you accept these terms.",
+    "fr": "En utilisant le jeu WHSTO Adventure, vous acceptez ces conditions."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. من يمكنه اللعب</h2><p>اللعبة لمن عمره 13 سنة فأكثر. أدخل سنة ميلادك الصحيحة، فبعض المزايا للبالغين فقط: الصوت في غرف الإنترنت والمحتوى الرومانسي.</p><h2 id=\"s2\">2. استخدامك للعبة</h2><p>نمنحك استخداماً شخصياً غير تجاري للعبة. لا تبع اللعبة أو تعد نشرها باسمك، ولا تعطّل خادمها أو تتجاوز حمايته. المكوّنات مفتوحة المصدر تبقى تحت تراخيصها.</p><h2 id=\"s3\">3. السلوك في الغرف</h2><ul><li>لا مضايقة ولا تهديد ولا كراهية ولا محتوى جنسي.</li><li>لا تطلب معلومات شخصية من أحد ولا تشارك معلوماتك.</li><li>الرقص الثنائي بموافقة الطرفين، والرفض حق للجميع.</li><li>أعطِ رمز الغرفة لمن تعرفه فقط.</li></ul><p>يمكنك الإبلاغ عن أي لاعب وإخفاؤه بزر العلم بجانب اسمه. من يبلّغ عنه شخصان يُمنع من الغرف مدة يوم، وقد نمنع من يكرر المخالفة.</p><h2 id=\"s4\">4. العملات والجواهر</h2><p>العملات والجواهر وجوائز العجلة افتراضية وتُكسب باللعب. ليست لها قيمة مالية، ولا تُستبدل بمال ولا تُنقل. لا يوجد شراء بمال حقيقي في هذا الإصدار، وإن أُضيف لاحقاً فسيكون عبر Google Play ووفق سياسته.</p><h2 id=\"s5\">5. التقدم المحفوظ</h2><p>تقدمك محفوظ على هاتفك فقط. إذا أزلت اللعبة أو حذفت بياناتها أو فقدت هاتفك فلا نستطيع استرجاعه.</p><h2 id=\"s6\">6. توفر الخدمة</h2><p>نقدّم اللعبة كما هي ونعمل على تحسينها، وقد تتغير مزاياها أو تتوقف غرف الإنترنت مؤقتاً. لا يحدّ هذا البند من حقوقك التي يضمنها القانون.</p><h2 id=\"s7\">7. الخصوصية وتعديل الشروط</h2><p>توضح <a href=\"/apps/whsto-adventure/privacy/\">سياسة الخصوصية</a> كيف نتعامل مع البيانات. إذا عدّلنا هذه الشروط ننشر النسخة الجديدة هنا مع تاريخها.</p><h2 id=\"s8\">8. التواصل</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "en": "<h2 id=\"s1\">1. Who can play</h2><p>The game is for ages 13 and up. Enter your real birth year: some features are for adults only, namely voice in internet rooms and romantic content.</p><h2 id=\"s2\">2. Your use of the game</h2><p>You may use the game for personal, non-commercial purposes. Do not sell it, republish it as your own, disrupt its server or bypass its protections. Open-source components remain under their own licences.</p><h2 id=\"s3\">3. Conduct in rooms</h2><ul><li>No harassment, threats, hate or sexual content.</li><li>Do not ask anyone for personal information, and do not share yours.</li><li>Dances for two need both players’ consent, and anyone may refuse.</li><li>Give a room code only to people you know.</li></ul><p>You can report and hide any player with the flag button beside their name. A player reported by two people is kept out of rooms for one day, and we may block repeat offenders.</p><h2 id=\"s4\">4. Coins and gems</h2><p>Coins, gems and wheel prizes are virtual and earned by playing. They have no monetary value and cannot be exchanged for money or transferred. This version has no real-money purchases; if they are added later, they will go through Google Play under its policy.</p><h2 id=\"s5\">5. Saved progress</h2><p>Your progress is saved on your phone only. If you uninstall the game, delete its data or lose your phone, we cannot restore it.</p><h2 id=\"s6\">6. Availability</h2><p>The game is provided as is and we keep improving it. Features may change, and internet rooms may be unavailable at times. Nothing here limits rights the law guarantees you.</p><h2 id=\"s7\">7. Privacy and changes</h2><p>The <a href=\"/apps/whsto-adventure/privacy/\">privacy policy</a> explains how data is handled. If we change these terms, the new version is posted here with its date.</p><h2 id=\"s8\">8. Contact</h2><p>Write to us at <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>",
+    "fr": "<h2 id=\"s1\">1. Qui peut jouer</h2><p>Le jeu est destiné aux personnes de 13 ans et plus. Indiquez votre véritable année de naissance : certaines fonctions sont réservées aux adultes, à savoir la voix dans les salons en ligne et le contenu romantique.</p><h2 id=\"s2\">2. Votre utilisation du jeu</h2><p>Vous pouvez utiliser le jeu à titre personnel et non commercial. Il est interdit de le vendre, de le republier sous votre nom, de perturber son serveur ou de contourner ses protections. Les composants open source restent soumis à leurs licences.</p><h2 id=\"s3\">3. Conduite dans les salons</h2><ul><li>Pas de harcèlement, de menaces, de haine ni de contenu sexuel.</li><li>Ne demandez pas d’informations personnelles et ne partagez pas les vôtres.</li><li>Les danses à deux exigent l’accord des deux joueurs, et chacun peut refuser.</li><li>Ne donnez le code d’un salon qu’à des personnes que vous connaissez.</li></ul><p>Le bouton drapeau à côté du nom d’un joueur permet de le signaler et de le masquer. Un joueur signalé par deux personnes est exclu des salons pendant un jour, et nous pouvons bloquer les récidivistes.</p><h2 id=\"s4\">4. Pièces et gemmes</h2><p>Les pièces, gemmes et prix de la roue sont virtuels et se gagnent en jouant. Ils n’ont aucune valeur monétaire et ne peuvent être ni échangés contre de l’argent ni transférés. Cette version ne comporte aucun achat réel ; s’il y en a plus tard, ils passeront par Google Play selon ses règles.</p><h2 id=\"s5\">5. Progression enregistrée</h2><p>Votre progression est enregistrée uniquement sur votre téléphone. Si vous désinstallez le jeu, supprimez ses données ou perdez votre téléphone, nous ne pouvons pas la restaurer.</p><h2 id=\"s6\">6. Disponibilité</h2><p>Le jeu est fourni en l’état et nous continuons à l’améliorer. Les fonctions peuvent changer et les salons en ligne être parfois indisponibles. Rien ici ne limite les droits que la loi vous garantit.</p><h2 id=\"s7\">7. Confidentialité et modifications</h2><p>La <a href=\"/apps/whsto-adventure/privacy/\">politique de confidentialité</a> explique le traitement des données. Si nous modifions ces conditions, la nouvelle version est publiée ici avec sa date.</p><h2 id=\"s8\">8. Contact</h2><p>Écrivez-nous à <a href=\"{{contact.email_link}}\">{{contact.email}}</a>.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "شروط وأحكام WHSTO Adventure",
+     "en": "WHSTO Adventure Terms of Use",
+     "fr": "Conditions d’utilisation de WHSTO Adventure"
+    },
+    "description": {
+     "ar": "شروط استخدام لعبة WHSTO Adventure وغرفها.",
+     "en": "Terms for using the WHSTO Adventure game and its rooms.",
+     "fr": "Conditions d’utilisation du jeu WHSTO Adventure et de ses salons."
+    }
+   }
+  },
+  "whsto-adventure:delete-account": {
+   "id": "whsto-adventure:delete-account",
+   "title": {
+    "ar": "حذف الحساب والبيانات",
+    "en": "Delete your account and data",
+    "fr": "Supprimer votre compte et vos données"
+   },
+   "updated": {
+    "ar": "آخر تحديث: 31 ديسمبر 2026",
+    "en": "Last updated: December 31, 2026",
+    "fr": "Dernière mise à jour : 31 décembre 2026"
+   },
+   "note": {
+    "ar": "كيف تحذف بياناتك في لعبة WHSTO Adventure التي تطورها WHSTO.",
+    "en": "How to delete your data in the WHSTO Adventure game, developed by WHSTO.",
+    "fr": "Comment supprimer vos données du jeu WHSTO Adventure, développé par WHSTO."
+   },
+   "body": {
+    "ar": "<h2 id=\"s1\">1. لا يوجد حساب على خادم</h2><p>لا تنشئ لعبة WHSTO Adventure حساباً على خادم. «حسابك» هو اسمك المستعار وتقدمك المحفوظان على هاتفك، ولذلك تحذفه بنفسك فوراً دون انتظارنا.</p><h2 id=\"s2\">2. من داخل اللعبة</h2><ol><li>افتح الإعدادات.</li><li>اختر «الحساب».</li><li>اضغط «حذف كل بياناتي»، ثم «حذف نهائي».</li></ol><p>لا يمكن التراجع عن الحذف. لحذف التسجيلات الصوتية وحدها اضغط «حذف التسجيلات الصوتية» في الصفحة نفسها.</p><h2 id=\"s3\">3. دون فتح اللعبة</h2><p>أزل اللعبة من هاتفك، فتُحذف بياناتها معها. لا نحتفظ بنسخة احتياطية منها.</p><h2 id=\"s4\">4. ما يُحذف</h2><p>الاسم المستعار وسنة الميلاد والتقدم والعملات والجواهر والأزياء وصور اللعبة والرسائل والتسجيلات الصوتية والإعدادات.</p><h2 id=\"s5\">5. ما قد يبقى مؤقتاً</h2><p>إن قُدِّم بلاغ في غرفة إنترنت، يبقى الاسم المستعار وسبب البلاغ والوقت في سجل الخادم مدة احتفاظ Render بالسجلات، ثم يُحذف تلقائياً. بيانات الإعلانات لدى Google تديرها من إعدادات الإعلانات في هاتفك.</p><h2 id=\"s6\">6. تحتاج مساعدة؟</h2><p>راسلنا على <a href=\"{{contact.email_link}}\">{{contact.email}}</a> بعنوان «حذف بيانات WHSTO Adventure». لا ترسل كلمات مرور أو وثائق هوية.</p>",
+    "en": "<h2 id=\"s1\">1. There is no server account</h2><p>WHSTO Adventure does not create an account on a server. Your “account” is the nickname and progress saved on your phone, so you can delete it yourself at once without waiting for us.</p><h2 id=\"s2\">2. In the game</h2><ol><li>Open Settings.</li><li>Choose Account (الحساب).</li><li>Tap “Delete all my data” (حذف كل بياناتي), then “Delete permanently” (حذف نهائي).</li></ol><p>This cannot be undone. To delete only voice notes, tap “Delete voice notes” (حذف التسجيلات الصوتية) on the same page.</p><h2 id=\"s3\">3. Without opening the game</h2><p>Uninstall the game and its data is removed with it. We keep no backup copy.</p><h2 id=\"s4\">4. What is deleted</h2><p>Nickname, birth year, progress, coins, gems, outfits, in-game pictures, messages, voice notes and settings.</p><h2 id=\"s5\">5. What may remain for a while</h2><p>If a report was made in an internet room, the nickname, reason and time stay in the server log for as long as Render retains logs, and are then removed automatically. Ad data held by Google is managed from your phone’s ads settings.</p><h2 id=\"s6\">6. Need help?</h2><p>Write to <a href=\"{{contact.email_link}}\">{{contact.email}}</a> with the subject “WHSTO Adventure data deletion”. Do not send passwords or identity documents.</p>",
+    "fr": "<h2 id=\"s1\">1. Aucun compte sur un serveur</h2><p>WHSTO Adventure ne crée aucun compte sur un serveur. Votre « compte » est le pseudo et la progression enregistrés sur votre téléphone : vous pouvez donc le supprimer vous-même, immédiatement.</p><h2 id=\"s2\">2. Dans le jeu</h2><ol><li>Ouvrez les réglages.</li><li>Choisissez Compte (الحساب).</li><li>Appuyez sur « Supprimer toutes mes données » (حذف كل بياناتي), puis « Supprimer définitivement » (حذف نهائي).</li></ol><p>Cette action est irréversible. Pour ne supprimer que les notes vocales, appuyez sur « Supprimer les notes vocales » (حذف التسجيلات الصوتية) sur la même page.</p><h2 id=\"s3\">3. Sans ouvrir le jeu</h2><p>Désinstallez le jeu : ses données sont supprimées en même temps. Nous n’en gardons aucune copie.</p><h2 id=\"s4\">4. Ce qui est supprimé</h2><p>Pseudo, année de naissance, progression, pièces, gemmes, tenues, images du jeu, messages, notes vocales et réglages.</p><h2 id=\"s5\">5. Ce qui peut rester un temps</h2><p>Si un signalement a été fait dans un salon en ligne, le pseudo, le motif et l’heure restent dans le journal du serveur aussi longtemps que Render garde ses journaux, puis sont supprimés automatiquement. Les données publicitaires détenues par Google se gèrent dans les réglages des annonces de votre téléphone.</p><h2 id=\"s6\">6. Besoin d’aide ?</h2><p>Écrivez à <a href=\"{{contact.email_link}}\">{{contact.email}}</a> avec l’objet « Suppression des données WHSTO Adventure ». N’envoyez ni mot de passe ni pièce d’identité.</p>"
+   },
+   "seo": {
+    "title": {
+     "ar": "حذف حساب WHSTO Adventure والبيانات",
+     "en": "Delete your WHSTO Adventure account and data",
+     "fr": "Supprimer votre compte et vos données WHSTO Adventure"
+    },
+    "description": {
+     "ar": "خطوات حذف بياناتك من لعبة WHSTO Adventure فوراً.",
+     "en": "Steps to delete your WHSTO Adventure data immediately.",
+     "fr": "Les étapes pour supprimer immédiatement vos données WHSTO Adventure."
     }
    }
   }

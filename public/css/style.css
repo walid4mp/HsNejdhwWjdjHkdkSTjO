@@ -372,6 +372,7 @@ html:not(.has-mascot) .mslot{display:none}
 .feat-grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .feat-ic{display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:var(--s3);border-radius:14px;background:linear-gradient(140deg,color-mix(in oklab,var(--c1) 40%,transparent),color-mix(in oklab,var(--c2) 30%,transparent));font-size:22px}
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(180px,22vw,260px);gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s3)}
+.shots-wide{grid-auto-columns:clamp(280px,46vw,600px)}
 .shots li{scroll-snap-align:start}.shots img{border-radius:var(--r);border:1px solid var(--line)}
 .vid-frame{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#000;max-width:960px}
 .vid-frame video{width:100%}
