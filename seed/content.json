@@ -2625,9 +2625,9 @@
    },
    "bullets": [
     {
-     "ar": "66 مركبة",
-     "en": "66 vehicles",
-     "fr": "66 véhicules"
+     "ar": "91 مركبة",
+     "en": "91 vehicles",
+     "fr": "91 véhicules"
     },
     {
      "ar": "مكالمات بين اللاعبين",
@@ -2653,7 +2653,7 @@
     "android"
    ],
    "website_url": "",
-   "version": "0.13.0",
+   "version": "0.15.0",
    "status": {
     "ar": "نسخة تجريبية",
     "en": "Test version",
@@ -2714,9 +2714,9 @@
     {
      "icon": "🚗",
      "title": {
-      "ar": "66 مركبة",
-      "en": "66 vehicles",
-      "fr": "66 véhicules"
+      "ar": "91 مركبة",
+      "en": "91 vehicles",
+      "fr": "91 véhicules"
      },
      "desc": {
       "ar": "سيارات ودراجات نارية وشاحنات وحافلات، مع ألوان وعجلات وتعديلات.",
@@ -2748,6 +2748,19 @@
       "ar": "غرف حتى 8 لاعبين عبر الإنترنت برمز، أو على شبكة Wi‑Fi نفسها.",
       "en": "Rooms for up to 8 players, online with a code or on the same Wi‑Fi.",
       "fr": "Des salons jusqu’à 8 joueurs, en ligne avec un code ou sur le même Wi‑Fi."
+     }
+    },
+    {
+     "icon": "💃",
+     "title": {
+      "ar": "رقصات وأزياء ورماية",
+      "en": "Dances, outfits and target shooting",
+      "fr": "Danses, tenues et tir sur cible"
+     },
+     "desc": {
+      "ar": "24 رقصة وحركة، وأزياء جديدة، ورماية على هدف ورقي.",
+      "en": "24 dances and moves, new outfits, and shooting at a paper target.",
+      "fr": "24 danses et figures, de nouvelles tenues et du tir sur cible."
      }
     },
     {
@@ -2853,9 +2866,9 @@
     }
    ],
    "note": {
-    "ar": "ملف APK تجريبي بحجم 272 ميغابايت، ويحتاج Android 7 أو أحدث. قد يطلب هاتفك السماح بالتثبيت من المتصفح. اللعبة لمن عمره 13 سنة فأكثر. الصور من اللعبة نفسها. أسماء السيارات والأماكن ملك لأصحابها، واللعبة غير تابعة لهم. بيانات الخرائط © مساهمو OpenStreetMap.",
-    "en": "The APK is a 272 MB test version and needs Android 7 or later. Your phone may ask you to allow installs from your browser. For ages 13 and up. The pictures are from the game itself. Vehicle and place names belong to their owners, and the game is not affiliated with them. Map data © OpenStreetMap contributors.",
-    "fr": "L’APK est une version de test de 272 Mo, pour Android 7 ou plus. Votre téléphone peut demander d’autoriser l’installation depuis le navigateur. À partir de 13 ans. Les images proviennent du jeu. Les noms de véhicules et de lieux appartiennent à leurs propriétaires, auxquels le jeu n’est pas affilié. Données cartographiques © les contributeurs d’OpenStreetMap."
+    "ar": "ملف APK تجريبي بحجم 314 ميغابايت، ويحتاج Android 7 أو أحدث. قد يطلب هاتفك السماح بالتثبيت من المتصفح. اللعبة لمن عمره 13 سنة فأكثر. الصور من اللعبة نفسها. أسماء السيارات والأماكن ملك لأصحابها، واللعبة غير تابعة لهم. بيانات الخرائط © مساهمو OpenStreetMap.",
+    "en": "The APK is a 314 MB test version and needs Android 7 or later. Your phone may ask you to allow installs from your browser. For ages 13 and up. The pictures are from the game itself. Vehicle and place names belong to their owners, and the game is not affiliated with them. Map data © OpenStreetMap contributors.",
+    "fr": "L’APK est une version de test de 314 Mo, pour Android 7 ou plus. Votre téléphone peut demander d’autoriser l’installation depuis le navigateur. À partir de 13 ans. Les images proviennent du jeu. Les noms de véhicules et de lieux appartiennent à leurs propriétaires, auxquels le jeu n’est pas affilié. Données cartographiques © les contributeurs d’OpenStreetMap."
    },
    "seo": {
     "title": {
@@ -2864,9 +2877,9 @@
      "fr": "DZ DRIVE | Conduite en monde ouvert en Algérie"
     },
     "description": {
-     "ar": "لعبة قيادة وعالم مفتوح في الجزائر لهواتف Android: وهران والعاصمة وقسنطينة، 66 مركبة، ومكالمات بين اللاعبين.",
-     "en": "An open-world driving game set in Algeria for Android: Oran, Algiers and Constantine, 66 vehicles and calls between players.",
-     "fr": "Un jeu de conduite en monde ouvert en Algérie pour Android : Oran, Alger, Constantine, 66 véhicules et des appels entre joueurs."
+     "ar": "لعبة قيادة وعالم مفتوح في الجزائر لهواتف Android: وهران والعاصمة وقسنطينة، 91 مركبة، ومكالمات بين اللاعبين.",
+     "en": "An open-world driving game set in Algeria for Android: Oran, Algiers and Constantine, 91 vehicles and calls between players.",
+     "fr": "Un jeu de conduite en monde ouvert en Algérie pour Android : Oran, Alger, Constantine, 91 véhicules et des appels entre joueurs."
     }
    }
   }
