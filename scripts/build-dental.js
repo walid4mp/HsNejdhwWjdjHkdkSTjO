@@ -1,12 +1,13 @@
 'use strict';
 /**
- * Builds the Elegancia Dental site (whsto.com/dental/) from dental-src/ into dental/. Zero dependencies.
+ * Builds the Elegancia Dental site (whsto.com/Elegancia-Dental/) from dental-src/ into Elegancia-Dental/.
+ * dental/ holds only redirects from the first address (printed QR codes and shared links keep working). Zero dependencies.
  *   node scripts/build-dental.js
  * Facts and text: dental-src/site.js. Clinic photos: dental-src/photos/ (see dental-src/README.md); photo sections only appear when photos exist.
- * Like hako-phone/, the folder dental/ is standalone: scripts/export-static.js and the panel's publish job never touch it.
+ * Like hako-phone/, both folders are standalone: scripts/export-static.js and the panel's publish job never touch it.
  */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'dental-src'), BASE = '/dental', ORIGIN = 'https://whsto.com';
+const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'dental-src'), BASE = '/Elegancia-Dental', ORIGIN = 'https://whsto.com';
 const { CLINIC: C, WEEK, DAYS, NEEDS, OTHER, KINDS, T, MSG } = require('../dental-src/site');
 const LANGS = ['fr', 'ar', 'en'], PRE = ['', 'ar/', 'en/'], PAGES = { home: '', book: 'rendez-vous/', priv: 'confidentialite/' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -23,7 +24,7 @@ const IC = {
 const waLink = l => `https://wa.me/${C.wa}?text=${encodeURIComponent(T.hello[l])}`;
 const ext = 'target="_blank" rel="noopener noreferrer"';
 
-function buildDental({ out = path.join(ROOT, 'dental'), photos = JSON.parse(fs.readFileSync(path.join(SRC, 'photos/photos.json'), 'utf8')), photoDir = path.join(SRC, 'photos') } = {}) {
+function buildDental({ out = path.join(ROOT, 'Elegancia-Dental'), photos = JSON.parse(fs.readFileSync(path.join(SRC, 'photos/photos.json'), 'utf8')), photoDir = path.join(SRC, 'photos') } = {}) {
   fs.rmSync(out, { recursive: true, force: true });
   const files = {}, put = (f, d) => { files[f] = d; };
   const bars = WEEK.filter(d => C.hours[d]).map(d => `.d${d}{--o:${(C.hours[d][0] - 540) / 6}%;--w:${(C.hours[d][1] - C.hours[d][0]) / 6}%}`).join('');
@@ -65,7 +66,7 @@ function buildDental({ out = path.join(ROOT, 'dental'), photos = JSON.parse(fs.r
 <script type="application/json" id="data">${json({ lang, hours: C.hours, days: DAYS[l], msgDays: DAYS.slice(0, 2), wa: C.wa, t: { open: t('open'), shut: t('shut'), shutToday: t('shutToday'), hm: t('hm'), mm: t('mm'), copied: t('copied'), close: t('close') }, ...(pg === 'book' ? { any: t('anyTime'), pick: t('pickDay'), today: t('today'), err: Object.fromEntries(Object.entries(T.err).map(([k, x]) => [k, x[l]])), msg: MSG, needs: Object.fromEntries([...NEEDS, ...OTHER].map(n => [n.id, n.t.slice(0, 2)])) } : {}) })}</script></body></html>
 `);
 
-    page('home', { title: t('title'), desc: t('desc'), ld: { '@context': 'https://schema.org', '@type': 'Dentist', '@id': `${ORIGIN}${BASE}/#clinic`, name: C.name, url: ORIGIN + url('home'), telephone: C.tel, image: `${ORIGIN}${BASE}/assets/og.jpg`, hasMap: C.maps, address: { '@type': 'PostalAddress', addressLocality: 'Es Senia', addressRegion: 'Oran', addressCountry: 'DZ' }, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] }, availableService: NEEDS.map(n => ({ '@type': 'MedicalProcedure', name: n.t[l] })), openingHoursSpecification: WEEK.filter(d => C.hours[d]).map(d => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + DAYS[2][d], opens: hm(C.hours[d][0]), closes: hm(C.hours[d][1]) })) } },
+    page('home', { title: t('title'), desc: t('desc'), ld: { '@context': 'https://schema.org', '@type': 'Dentist', '@id': `${ORIGIN}${BASE}/#clinic`, name: C.name, alternateName: ['Elegancia-Dental', 'Elegancìa Dental'], url: ORIGIN + url('home'), telephone: C.tel, image: `${ORIGIN}${BASE}/assets/og.jpg`, hasMap: C.maps, address: { '@type': 'PostalAddress', addressLocality: 'Es Senia', addressRegion: 'Oran', addressCountry: 'DZ' }, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] }, availableService: NEEDS.map(n => ({ '@type': 'MedicalProcedure', name: n.t[l] })), openingHoursSpecification: WEEK.filter(d => C.hours[d]).map(d => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + DAYS[2][d], opens: hm(C.hours[d][0]), closes: hm(C.hours[d][1]) })) } },
 `<section class="hero${heroP ? ' has-photo' : ''}"><div class="silk" aria-hidden="true"><canvas data-silk></canvas></div>${heroP ? `<div class="hero-ph">${pic(heroP, l, '(min-width:821px) 50vw, 100vw', true)}</div>` : ''}
 <div class="hero-in"><h1>${t('h1')}</h1><p class="lead">${t('sub')}</p><div class="row"><a class="btn" href="${url('book')}">${t('book')}</a><a class="btn line" href="#clinique">${t('discover')}</a></div>
 <div class="facts"><a class="rate" href="${C.maps}" ${ext}>${IC.star}<span>${ltr(rate + '/5')} ${t('rate')}</span></a>${status}</div></div></section>
@@ -98,5 +99,13 @@ ${rooms.length ? `<section class="photos w" id="photos"><h2>${t('photosT')}</h2>
   for (const [f, d] of Object.entries(files)) { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, d); }
   return Object.keys(files);
 }
-module.exports = { buildDental };
-if (require.main === module) console.log('built ' + buildDental().length + ' files into dental/');
+/** The first address, /dental/: each page forwards to the same page at the new address (GitHub Pages has no server redirects). */
+function buildRedirects({ out = path.join(ROOT, 'dental') } = {}) {
+  fs.rmSync(out, { recursive: true, force: true });
+  const write = (f, d) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, d); };
+  write('go.js', "location.replace(document.querySelector('link[rel=canonical]').href + location.search + location.hash);\n");
+  LANGS.forEach((lang, l) => { for (const p of Object.values(PAGES)) { const u = `${ORIGIN}${BASE}/${PRE[l]}${p}`;
+    write(PRE[l] + p + 'index.html', `<!doctype html><html lang="${lang}"${l === 1 ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${C.name}</title><link rel="canonical" href="${u}"><script src="/dental/go.js"></script><meta http-equiv="refresh" content="0; url=${u}"></head><body><p><a href="${u}">${C.name}</a></p></body></html>\n`); } });
+}
+module.exports = { buildDental, buildRedirects };
+if (require.main === module) { console.log('built ' + buildDental().length + ' files into Elegancia-Dental/'); buildRedirects(); }

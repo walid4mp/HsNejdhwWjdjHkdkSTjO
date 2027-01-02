@@ -1,10 +1,10 @@
 'use strict';
-// Elegancia Dental (/dental/): the committed pages match their source, have no dead links, and hours / booking / languages work in a real browser.
+// Elegancia Dental (/Elegancia-Dental/): the committed pages match their source, have no dead links, and hours / booking / languages work in a real browser.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
-const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'dental'), { buildDental } = require('../scripts/build-dental');
+const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'Elegancia-Dental'), { buildDental, buildRedirects } = require('../scripts/build-dental');
 const walk = (d, b = d, o = []) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); e.isDirectory() ? walk(p, b, o) : o.push(path.relative(b, p)); } return o.sort(); };
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png' };
-async function serve(t, dir = OUT) { const s = http.createServer((q, r) => { let f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/dental/, '')); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(e ? 'no' : b); }); }); await new Promise(k => s.listen(0, '127.0.0.1', k)); t.after(() => s.close()); return 'http://127.0.0.1:' + s.address().port + '/dental/'; }
+async function serve(t, dir = OUT) { const s = http.createServer((q, r) => { let f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/Elegancia-Dental/, '')); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(e ? 'no' : b); }); }); await new Promise(k => s.listen(0, '127.0.0.1', k)); t.after(() => s.close()); return 'http://127.0.0.1:' + s.address().port + '/Elegancia-Dental/'; }
 async function browser(t) { let chromium; try { ({ chromium } = require('playwright')); } catch { t.skip('playwright is not installed'); return; } let b; try { b = await chromium.launch(); } catch { t.skip('no browser'); return; } t.after(() => b.close()); return b; }
 const L = ['', 'ar/', 'en/'], P = ['', 'rendez-vous/', 'confidentialite/'], tmp = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'dental-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 
@@ -12,14 +12,20 @@ test('dental: committed pages equal a fresh build', t => {
   const out = tmp(t); buildDental({ out }); assert.deepEqual(walk(OUT), walk(out));
   for (const f of walk(out)) assert.ok(fs.readFileSync(path.join(out, f)).equals(fs.readFileSync(path.join(OUT, f))), f + ' drifted: run node scripts/build-dental.js');
 });
-test('dental: no dead links, one phone number, right hours, complete metadata, stays inside /dental/', () => {
+test('dental: every old /dental/ page forwards to the same page at the new address', async t => {
+  const out = tmp(t), old = path.join(ROOT, 'dental'); buildRedirects({ out }); assert.deepEqual(walk(old), walk(out)); for (const f of walk(out)) assert.equal(fs.readFileSync(path.join(old, f), 'utf8'), fs.readFileSync(path.join(out, f), 'utf8'));
+  assert.deepEqual(walk(old).filter(f => f.endsWith('.html')), walk(OUT).filter(f => f.endsWith('.html')));
+  const b = await browser(t); if (!b) return; const p = await b.newPage(); await p.route('https://whsto.com/**', r => { const u = new URL(r.request().url()); let f = path.join(ROOT, u.pathname); if (f.endsWith('/')) f += 'index.html'; r.fulfill({ path: f, contentType: TYPES[path.extname(f)] }); });
+  for (const f of ['', 'ar/', 'en/confidentialite/', 'ar/rendez-vous/?besoin=implants']) { await p.goto('https://whsto.com/dental/' + f).catch(() => {}); await p.waitForURL('https://whsto.com/Elegancia-Dental/' + f); }
+});
+test('dental: no dead links, one phone number, right hours, complete metadata, stays inside its folder', () => {
   const pages = walk(OUT).filter(f => f.endsWith('.html')); assert.equal(pages.length, 9);
   for (const f of pages) { const h = fs.readFileSync(path.join(OUT, f), 'utf8'), body = h.replace(/<script[\s\S]*?<\/script>/g, '');
     assert.ok(!/undefined|NaN|\[object/.test(body), f); assert.ok(!/ style="| on\w+="/.test(h), f + ': inline code would be blocked by the CSP');
     for (const m of h.matchAll(/wa\.me\/(\d+)/g)) assert.equal(m[1], '213776111812'); for (const m of h.matchAll(/href="tel:([^"]+)"/g)) assert.equal(m[1], '+213776111812');
-    for (const m of h.matchAll(/\s(?:href|src)="([^"]*)"/g)) { const u = m[1]; if (/^(https:\/\/(whsto\.com\/dental\/|wa\.me\/|maps\.app\.goo\.gl\/LHnPP47eCbHkF16p6)|tel:)/.test(u)) continue;
+    for (const m of h.matchAll(/\s(?:href|src)="([^"]*)"/g)) { const u = m[1]; if (/^(https:\/\/(whsto\.com\/Elegancia-Dental\/|wa\.me\/|maps\.app\.goo\.gl\/LHnPP47eCbHkF16p6)|tel:)/.test(u)) continue;
       if (u.startsWith('#')) { assert.ok(h.includes(`id="${u.slice(1)}"`), f + ' -> ' + u); continue; }
-      assert.ok(u.startsWith('/dental/'), f + ' leaves the folder: ' + u); const [p, a] = u.split('#'), q = p.split('?')[0].slice(8), file = path.join(OUT, q === '' || q.endsWith('/') ? q + 'index.html' : q); assert.ok(fs.existsSync(file), f + ' -> ' + u); if (a) assert.ok(fs.readFileSync(file, 'utf8').includes(`id="${a}"`), f + ' -> ' + u); }
+      assert.ok(u.startsWith('/Elegancia-Dental/'), f + ' leaves the folder: ' + u); const [p, a] = u.split('#'), q = p.split('?')[0].slice(18), file = path.join(OUT, q === '' || q.endsWith('/') ? q + 'index.html' : q); assert.ok(fs.existsSync(file), f + ' -> ' + u); if (a) assert.ok(fs.readFileSync(file, 'utf8').includes(`id="${a}"`), f + ' -> ' + u); }
     for (const x of ['rel="canonical"', 'hreflang="x-default"', 'og:image', 'name="description"']) assert.ok(h.includes(x), f + ' ' + x); }
   for (const l of L) { const h = fs.readFileSync(path.join(OUT, l, 'index.html'), 'utf8'), d = JSON.parse(h.match(/ld\+json">(.*?)<\/script>/)[1]); assert.equal(d['@type'], 'Dentist'); assert.equal(d.aggregateRating, undefined);
     assert.deepEqual(d.openingHoursSpecification.map(x => [x.dayOfWeek.split('/').pop(), x.opens, x.closes]), [['Saturday', '09:00', '18:00'], ['Sunday', '13:30', '18:00'], ['Monday', '09:00', '17:00'], ['Tuesday', '09:30', '19:00'], ['Wednesday', '09:00', '17:00'], ['Thursday', '09:00', '18:30']]); }

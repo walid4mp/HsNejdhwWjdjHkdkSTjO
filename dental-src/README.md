@@ -1,6 +1,6 @@
-# Elegancia Dental — `whsto.com/dental/`
+# Elegancia Dental — `whsto.com/Elegancia-Dental/`
 
-موقع مستقل بثلاث لغات (الفرنسية `/dental/`، العربية `/dental/ar/`، الإنجليزية `/dental/en/`). صفحات ثابتة بلا خادم ولا قاعدة بيانات. المجلد `dental/` مُولَّد، فلا يُعدَّل يدوياً.
+موقع مستقل بثلاث لغات (الفرنسية `/Elegancia-Dental/`، العربية `/Elegancia-Dental/ar/`، الإنجليزية `/Elegancia-Dental/en/`). صفحات ثابتة بلا خادم ولا قاعدة بيانات. المجلدان `Elegancia-Dental/` و`dental/` مُولَّدان، فلا يُعدَّلان يدوياً. `dental/` هو العنوان الأول ولا يحتوي إلا تحويلات: لا تحذفه.
 
 | الملف | المحتوى |
 |---|---|
