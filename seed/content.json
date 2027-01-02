@@ -218,11 +218,11 @@
     "en": "Growth & rewards",
     "fr": "Croissance et récompenses"
    },
-   "version": "1.4",
+   "version": "",
    "status": {
-    "ar": "الإطلاق الرسمي 5 جانفي 2027 · الإصدار 1.4",
-    "en": "Official launch: January 5, 2027 · Version 1.4",
-    "fr": "Lancement officiel : 5 janvier 2027 · Version 1.4"
+    "ar": "متاح الآن على Google Play",
+    "en": "Now available on Google Play",
+    "fr": "Disponible sur Google Play"
    },
    "icon": "/assets/img/tikboz-icon.webp",
    "poster": "/assets/img/tikboz-hero.webp",
@@ -232,7 +232,7 @@
    "video": "",
    "video_poster": "",
    "apk_url": "",
-   "play_url": "",
+   "play_url": "https://play.google.com/store/apps/details?id=com.whsto.tikboz",
    "show_download": true,
    "show": true,
    "featured": false,
@@ -312,9 +312,9 @@
       "fr": "Boutique et paiements"
      },
      "desc": {
-      "ar": "باقات نقاط عبر Google Play وطرق أخرى تُفعَّل من الإدارة مع تتبع حالة كل طلب.",
-      "en": "Point packages via Google Play and other methods enabled by the admins, with order status tracking.",
-      "fr": "Des packs de points via Google Play et d’autres moyens activés par les administrateurs, avec suivi de chaque commande."
+      "ar": "باقات نقاط واشتراكات VIP بالدفع الآمن عبر Google Play، مع عروض وخصومات تلقائية.",
+      "en": "Point packages and VIP subscriptions with secure Google Play payments, plus automatic offers and discounts.",
+      "fr": "Des packs de points et des abonnements VIP payés en toute sécurité via Google Play, avec des offres et des réductions automatiques."
      }
     },
     {
@@ -325,9 +325,9 @@
       "fr": "Notifications instantanées"
      },
      "desc": {
-      "ar": "تنبيهات بالمكافآت ونتائج الدفع.",
-      "en": "Alerts for rewards and payment results.",
-      "fr": "Des alertes pour les récompenses et les résultats de paiement."
+      "ar": "تنبيهات بالمكافآت والعروض ونتائج الشراء، ويمكن إيقاف إشعارات العروض من الإعدادات.",
+      "en": "Alerts for rewards, offers and purchases; offer notifications can be turned off in Settings.",
+      "fr": "Des alertes pour les récompenses, les offres et les achats ; les notifications d’offres se désactivent dans les réglages."
      }
     },
     {
@@ -3037,9 +3037,72 @@
    "order": 2,
    "primary": false,
    "kind": "details"
+  },
+  {
+   "id": "b-home-tikboz-play",
+   "scope": "home",
+   "placement": "hero",
+   "label": {
+    "ar": "حمّل TIKBOZ من Google Play",
+    "en": "Get TIKBOZ on Google Play",
+    "fr": "Télécharger TIKBOZ sur Google Play"
+   },
+   "icon": "🚀",
+   "url": "https://play.google.com/store/apps/details?id=com.whsto.tikboz",
+   "mode": "new",
+   "enabled": true,
+   "order": 1,
+   "primary": true,
+   "kind": "download"
   }
  ],
  "news": [
+  {
+   "id": "n-tikboz-google-play",
+   "label": "TIKBOZ",
+   "date": "2027-01-02",
+   "title": {
+    "ar": "🚀 تم إطلاق TIKBOZ رسمياً على Google Play",
+    "en": "🚀 TIKBOZ is officially live on Google Play",
+    "fr": "🚀 TIKBOZ est officiellement disponible sur Google Play"
+   },
+   "items": [
+    {
+     "ar": "حمّل التطبيق الآن من Google Play مجاناً",
+     "en": "Download the app now for free on Google Play",
+     "fr": "Téléchargez l’application gratuitement sur Google Play"
+    },
+    {
+     "ar": "أنجز المهام واربح النقاط، وأنشئ حملاتك لزيادة متابعيك",
+     "en": "Complete tasks to earn points and create campaigns to grow your audience",
+     "fr": "Accomplissez des tâches pour gagner des points et créez vos campagnes pour développer votre audience"
+    },
+    {
+     "ar": "باقات نقاط واشتراكات VIP بالدفع الآمن عبر Google Play",
+     "en": "Point packages and VIP subscriptions with secure Google Play payments",
+     "fr": "Packs de points et abonnements VIP payés en toute sécurité via Google Play"
+    },
+    {
+     "ar": "عجلة الحظ، مستويات ومهام يومية، وعروض تلقائية",
+     "en": "Lucky wheel, levels, daily missions and automatic offers",
+     "fr": "Roue de la chance, niveaux, missions quotidiennes et offres automatiques"
+    },
+    {
+     "ar": "ثلاث لغات: العربية، English، Français",
+     "en": "Three languages: Arabic, English, Français",
+     "fr": "Trois langues : arabe, anglais, français"
+    }
+   ],
+   "published": true,
+   "slug": "tikboz-google-play",
+   "app": "tikboz",
+   "image": "",
+   "summary": {
+    "ar": "TIKBOZ متاح الآن على Google Play: حمّله مجاناً وابدأ بكسب النقاط وزيادة متابعيك.",
+    "en": "TIKBOZ is now on Google Play: download it for free and start earning points and growing your audience.",
+    "fr": "TIKBOZ est maintenant sur Google Play : téléchargez-la gratuitement et commencez à gagner des points et à développer votre audience."
+   }
+  },
   {
    "id": "n-launch-jan-2027",
    "label": "2027",
